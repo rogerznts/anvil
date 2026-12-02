@@ -196,3 +196,19 @@ fechamento.
   `origin/main`. Enquanto ninguém mexer, um `vendor-sync update` que traga mudança
   nesse padrão do upstream exige editar os dois, e o que ficar para trás passa a
   mentir.
+
+## Spec 019: as skills do anvil criam o card do Iron
+
+Origem: `docs/specs/archive/019-feature-card-do-iron-nas-skills/`, ticket 06,
+lacuna do harness registrada no `## Comments` dele.
+
+- **A40 · o `dev-link.sh` não põe a rule das diretivas no HOME dev.** Ticket 06,
+  prova no harness real, sem classe: é lacuna do ambiente de prova, não achado de
+  review. O `reset-install.sh` gera `rules/anvil-directives.md` na camada omp a
+  partir do `claude_boot.md`, com o frontmatter `alwaysApply: true`; o
+  `dev-link.sh` não gera, e o `workspace/anvil-dev/home/.omp/agent/rules/` fica sem
+  ela. A prova da spec 019 só levou a diretiva "Card do Iron" à sessão porque o
+  `prove.sh` dela gerou a rule à mão. Enquanto ninguém mexer, uma sessão aberta
+  por `dev-run.sh -- omp` roda sem as diretivas do anvil, e uma prova de
+  comportamento que depende delas mede o payload sem a diretiva e pode sair
+  vermelha, ou verde por motivo errado.
