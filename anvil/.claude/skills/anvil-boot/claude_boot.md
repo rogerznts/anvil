@@ -180,7 +180,8 @@ por subagente, ela roda quando recebe o caminho dele.
 O script sai `0` em todo caso, e a skill segue como sempre: sem `.iron/` no
 projeto ele não imprime nada; com o Iron, imprime uma linha, o resultado do card
 ou o motivo de ele não ter sido criado. A linha vai para o relatório final da
-skill, e só quando houver uma.
+skill. Sem linha impressa, o relatório final não menciona o card, o Iron nem o
+script: nem que ele rodou, nem que ficou em silêncio, nem por quê.
 
 Fora da lista fica o `anvil-to-tickets`: o Iron lê `issues/` a cada pedido, e
 ticket não ganha card. Esta lista é o único lugar a editar para mudar quais

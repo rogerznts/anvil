@@ -107,4 +107,5 @@ falha vira uma linha de "card do Iron não criado", e nunca interrompe a
 destilação.
 
 Depois mostre o caminho, o resumo de três linhas que ele devolveu e a linha do
-script do card, se ele imprimiu uma.
+script do card, se ele imprimiu uma. Sem linha impressa, não mencione o card, o
+Iron nem o script.

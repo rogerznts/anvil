@@ -54,7 +54,8 @@ card é do Iron, e o script do anvil só o chama e repassa o que ele diz. Sem
 `.iron/` no projeto, o script não imprime nada, e o verbo segue e reporta como
 sempre. Ele sai `0` em todo caso: uma falha vira uma linha de "card do Iron não
 criado", e nunca interrompe o `security`. A linha que ele imprimir, quando houver,
-entra no relatório final, ao lado da linha `record:`.
+entra no relatório final, ao lado da linha `record:`. Sem linha impressa, o
+relatório não menciona o card, o Iron nem o script.
 
 ## Recusas
 

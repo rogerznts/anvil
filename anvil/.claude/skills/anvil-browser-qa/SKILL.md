@@ -63,7 +63,7 @@ Num projeto aberto no Iron, a checklist ganha o seu card no Workspace; a regra d
 
 ## 3. Escolha o modo
 
-Depois de escrever o arquivo, informe seu caminho, com a linha do script do card do Iron se ele imprimiu uma, e apresente um único menu:
+Depois de escrever o arquivo, informe seu caminho, com a linha do script do card do Iron se ele imprimiu uma, e apresente um único menu. Sem linha impressa, não mencione o card, o Iron nem o script. O menu:
 
 1. **Acompanhar passo a passo** — o usuário opera o navegador; apresente um caso por vez, peça o observado e atualize resultado e evidência antes de avançar.
 2. **Assumir os testes** — controle o navegador, execute os casos e atualize o documento. Recomende esta opção quando houver um navegador controlável e o fluxo não exigir efeitos destrutivos; nos demais casos, recomende acompanhamento.
