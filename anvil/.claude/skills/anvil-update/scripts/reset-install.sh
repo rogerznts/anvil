@@ -184,6 +184,7 @@ done
 # fonte do bloco do CLAUDE.md, e entra na camada como qualquer arquivo dela.
 CAMADA_OMP="$FROM_ABS/.claude/skills/anvil-update/.omp-layer"
 DIRETIVAS="$FROM_ABS/.claude/skills/anvil-boot/claude_boot.md"
+CABECALHO_REGRA="$FROM_ABS/.claude/skills/anvil-update/scripts/directives-rule-header.txt"
 REGRA_DIRETIVAS="rules/anvil-directives.md"
 novo_omp=""
 if [ -d "$CAMADA_OMP" ]; then
@@ -584,10 +585,10 @@ conteudo_lock() {
     if [ "$instala_omp" -eq 1 ]; then omp_lock="$novo_omp"; else omp_lock="$possui_omp"; fi
     for f in $omp_lock; do echo "omp: $f"; done
 }
-# A rule de diretivas do omp: o claude_boot.md com o frontmatter de rule
+# A rule de diretivas do omp: o claude_boot.md com o frontmatter de rule, que
+# mora em directives-rule-header.txt, a fonte unica que o dev-link.sh tambem le
 regra_diretivas() {
-    printf -- '---\ndescription: "Diretivas do anvil: o mesmo texto do bloco ANVIL:DIRECTIVES do ~/.claude/CLAUDE.md."\nalwaysApply: true\n---\n\n'
-    cat "$DIRETIVAS"
+    cat "$CABECALHO_REGRA" "$DIRETIVAS"
 }
 
 [ "$DRY" -eq 1 ] && exit 0

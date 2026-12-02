@@ -207,15 +207,16 @@ anvil-commit'
             add_link "$DEV_HOME/.omp/agent/${source#"$LAYER"/}" "$source"
         done < <(find "$LAYER" -type f -print0)
     fi
-    # A rule de diretivas nao e link: o omp exige o frontmatter alwaysApply, e o
-    # texto e o do claude_boot.md, como no regra_diretivas do reset-install.sh.
+    # A rule de diretivas nao e link: o omp exige o frontmatter alwaysApply. O
+    # cabecalho e o mesmo arquivo que o regra_diretivas do reset-install.sh le.
     DIRETIVAS="$PAYLOAD/anvil-boot/claude_boot.md"
+    CABECALHO="$PAYLOAD/anvil-update/scripts/directives-rule-header.txt"
     REGRA="$DEV_HOME/.omp/agent/rules/anvil-directives.md"
-    REGRA_CABECALHO='---\ndescription: "Diretivas do anvil: o mesmo texto do bloco ANVIL:DIRECTIVES do ~/.claude/CLAUDE.md."\nalwaysApply: true\n---\n\n'
-    regra_diretivas() { printf -- "$REGRA_CABECALHO"; cat "$DIRETIVAS"; }
+    regra_diretivas() { cat "$CABECALHO" "$DIRETIVAS"; }
     [ -f "$DIRETIVAS" ] || fail "diretivas nao encontradas: $DIRETIVAS"
+    [ -f "$CABECALHO" ] || fail "cabecalho da rule nao encontrado: $CABECALHO"
     check_dir "${REGRA%/*}"
-    if [ -L "$REGRA" ] || { [ -e "$REGRA" ] && ! head -n 4 "$REGRA" | cmp -s - <(printf -- "$REGRA_CABECALHO" | head -n 4); }; then
+    if [ -L "$REGRA" ] || { [ -e "$REGRA" ] && ! head -c "$(wc -c < "$CABECALHO")" "$REGRA" | cmp -s - "$CABECALHO"; }; then
         fail "destino nao gerenciado ja existe: $REGRA"
     fi
     # Recusa qualquer colisao antes de criar o primeiro diretorio ou link.

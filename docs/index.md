@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-02T19:00:00Z
+Last updated: 2026-12-02T20:00:00Z
 
 ## Visão geral
 
@@ -35,6 +35,7 @@ Nenhuma.
 
 ## Specs arquivadas
 
+- [021 — O cabeçalho da rule das diretivas tem uma fonte só](./specs/archive/021-extension-directives-rule-header/spec.md) — `extension/021-directives-rule-header`, 1 ticket
 - [020 — O `dev-link.sh` gera a rule das diretivas no HOME dev](./specs/archive/020-extension-dev-link-directives-rule/spec.md) — `extension/020-dev-link-directives-rule`, 1 ticket
 - [019 — As skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima](./specs/archive/019-feature-card-do-iron-nas-skills/spec.md) — `feature/019-card-do-iron-nas-skills`, 6 tickets
 - [018 — O workz prepara os worktrees dos implementers, e o anvil o instala e o configura](./specs/archive/018-feature-workz-worktrees/spec.md) — `feature/018-workz-worktrees`, 5 tickets
