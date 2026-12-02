@@ -2,7 +2,7 @@
 
 **Status:** ready-for-agent
 
-Extensão da [spec 019](../archive/019-feature-card-do-iron-nas-skills/spec.md),
+Extensão da [spec 019](../019-feature-card-do-iron-nas-skills/spec.md),
 que achou a lacuna na prova do ticket 06. Resolve a linha A40 de
 `docs/project/acompanhamento.md`.
 
