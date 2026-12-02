@@ -196,3 +196,19 @@ fechamento.
   `origin/main`. Enquanto ninguém mexer, um `vendor-sync update` que traga mudança
   nesse padrão do upstream exige editar os dois, e o que ficar para trás passa a
   mentir.
+
+## Spec 020: o `dev-link.sh` gera a rule das diretivas no HOME dev
+
+Origem: `docs/specs/archive/020-extension-dev-link-directives-rule/`, observado
+no fechamento, sem classe: não houve review na spec mínima.
+
+- **A41 · o cabeçalho da rule das diretivas está em dois scripts.** Possível
+  Duplicated Code. O frontmatter de `rules/anvil-directives.md` (`description` e
+  `alwaysApply: true`) está no `regra_diretivas` do `reset-install.sh` e no
+  `REGRA_CABECALHO` do `dev-link.sh`, sem nada que force a sincronia; a igualdade
+  só foi conferida à mão, por `cmp`, no fechamento da 020. Enquanto ninguém mexer,
+  uma mudança no cabeçalho feita só num deles faz o HOME dev carregar a rule de
+  um jeito e a instalação de usuário de outro, e uma prova no HOME dev deixa de
+  medir o que o usuário recebe. Como o `dev-link.sh` não reconhece um cabeçalho
+  diferente do seu, ele também passa a recusar a rule antiga como destino não
+  gerenciado.
