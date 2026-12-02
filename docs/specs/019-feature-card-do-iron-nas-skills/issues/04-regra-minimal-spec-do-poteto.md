@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] O `ADAPT-RULES.md` tem a seção `minimal-spec` com o delta, o motivo, por que não é outra regra e o escopo estreito
-- [ ] O `anvil-skills.yaml` registra a regra no `anvil-poteto`
-- [ ] O `anvil-poteto` do payload traz o delta na primeira mensagem e no fechamento, e o resto bate com o upstream
-- [ ] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0
+- [x] O `ADAPT-RULES.md` tem a seção `minimal-spec` com o delta, o motivo, por que não é outra regra e o escopo estreito
+- [x] O `anvil-skills.yaml` registra a regra no `anvil-poteto`
+- [x] O `anvil-poteto` do payload traz o delta na primeira mensagem e no fechamento, e o resto bate com o upstream
+- [x] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0

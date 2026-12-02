@@ -15,6 +15,7 @@ O catálogo é fechado de propósito. Regra nova exige entrada aqui e um motivo.
 | `tracker-profile` | julgamento | você, lendo o arquivo |
 | `verification-profile` | julgamento | você, lendo o arquivo |
 | `ask-rounds` | julgamento | você, lendo o arquivo |
+| `minimal-spec` | julgamento | você, lendo o arquivo |
 | `keep` / `strip` | declarativa | o script, pelo manifesto |
 
 ---
@@ -289,6 +290,59 @@ critério de término ficam verbatim, e o resto do arquivo também. O `anvil-gri
 e o `anvil-grill-me` só chamam o `anvil-grilling` e não declaram a regra. Num
 merge em que o upstream mexa nesse seam, a versão do anvil ganha. Se o upstream
 adotar a mudança, a regra sai do manifesto no sync seguinte.
+
+---
+
+## `minimal-spec` — julgamento
+
+Só no `anvil-poteto`. Dá trilha ao trabalho rápido: a primeira mensagem, além de
+reformular o objetivo, propõe onde o trabalho fica registrado e segue sem
+esperar, e o fechamento marca o ticket e arquiva a spec mínima antes do PR.
+
+O delta são dois gatilhos novos na lista "The remaining triggers live only
+here", um logo depois do gatilho da primeira mensagem e outro logo antes do
+"Landing a green stack". As linhas do upstream ficam como estão:
+
+```diff
+ - First message → restate the user's goal and the smallest change that meets it, then proceed. …
++- First message, also → propose where the work leaves its trail, then proceed
++  without waiting. On an open spec's branch (`{type}/{NNN}-…`), propose a new
++  ticket in that spec. On any other branch, propose a minimal spec, with the type
++  you suggest among `new-spec.sh`'s. The user may correct the destination or the
++  type, or decline the trail; declined, work with no spec and no ticket. A minimal
++  spec is born through `new-spec.sh`, as `docs/agents/issue-tracker.md` says,
++  with one ticket and a `spec.md` holding the `## Why` and the decision trail,
++  kept as you go. No **anvil-to-tickets**, no **anvil-implement**.
+ …
+ - A number you measured → **anvil-benchmark-checklist**.
++- Closing the trail → only after the user validates the work, tick the ticket's
++  boxes the work delivered and set its `Status: resolved`. On a minimal spec,
++  then run `/anvil-docs archive` on the same branch, before the PR.
+ - Landing a green stack → the **Shipping** playbook (the **anvil-open-pr** skill).
+```
+
+**Por que existe.** A spec 019 — as skills do anvil criam o card do Iron, e o
+poteto abre ticket ou spec mínima — decide que o hotfix, o bugfix e a tarefa
+curta feitos pelo poteto deixam trilha em `docs/specs/`, com um custo à altura do
+trabalho: o "Why", a trilha de decisões e um ticket, sem `anvil-to-tickets` nem
+`anvil-implement`. O `adr-0026` — o card do Iron sai por diretiva, e as skills
+vendorizadas não mudam — registra por que só o poteto ganha regra: as outras
+skills recebem um passo a mais, e isso cabe numa diretiva; o poteto muda de
+fluxo justo na primeira mensagem e no fechamento, que a skill prescreve. Uma
+diretiva que pedisse outra coisa nesses dois pontos disputaria com o gatilho
+colado na skill, e diretiva que a skill contradiz perde: é o argumento do
+`verification-profile` e do `ask-rounds`.
+
+**Por que não é `tracker-profile`.** O `tracker-profile` só faz o setup oferecer
+o perfil de tracker do anvil. Aqui o poteto passa a **usar** o perfil, sem
+copiá-lo: o `new-spec.sh`, a pasta, o formato do ticket e o fechamento da spec
+continuam no `docs/agents/issue-tracker.md` e no `anvil-docs`.
+
+**Estreita.** Os dois gatilhos são o delta inteiro: os outros gatilhos, os
+princípios, a autonomia, os subagentes e os playbooks ficam verbatim, e o resto
+do arquivo também. Quem recusa a trilha usa o poteto como o upstream escreveu. O
+card do Iron da spec mínima sai pela diretiva do `claude_boot.md`, não por esta
+regra. Num merge em que o upstream mexa nesse trecho, a versão do anvil ganha.
 
 ---
 
