@@ -91,14 +91,9 @@ bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh docs/specs/archive/{id}/sp
 ```
 
 Num projeto aberto no Iron, o card da spec passa a apontar para o arquivo, e o
-Workspace não mostra "arquivo ausente". A regra do card é do Iron; o script do
-anvil só o chama e repassa o que ele diz.
-
-Sem `.iron/` no projeto, o script não imprime nada, e o verbo segue e reporta
-como sempre. Ele sai `0` em todo caso: uma falha vira uma linha de "card do Iron
-não criado", e nunca interrompe o `archive`. A linha que ele imprimir, quando
-houver, entra no relatório final. Sem linha impressa, o relatório não menciona o
-card, o Iron nem o script.
+Workspace não mostra "arquivo ausente". Sem `.iron/` o script não diz nada, e
+uma falha dele nunca interrompe o `archive`; o que fazer com a saída está na
+seção "Card do Iron" das diretivas do anvil.
 
 ## 6. Índice e relatório
 

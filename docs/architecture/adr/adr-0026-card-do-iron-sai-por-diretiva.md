@@ -36,11 +36,13 @@ Importar do Iron cobre depois. É o único lugar do anvil que conhece o contrato
 
 **Quem chama, uma diretiva diz.** A seção "Card do Iron" das diretivas do anvil,
 no `claude_boot.md`, lista as skills que gravam documento e o momento da chamada,
-no molde da "Cauda de roteamento". Ela é o único lugar a editar para mudar a
-lista, e chega a todo projeto no próximo `/anvil-update`, nos três harnesses. As
-skills vendorizadas recebem o passo só por ela, e nenhuma regra de catálogo é
-criada para o card. As autorais ganham o passo também no próprio texto, no ponto
-em que gravam o documento.
+no molde da "Cauda de roteamento", e chega a todo projeto no próximo
+`/anvil-update`, nos três harnesses. As skills vendorizadas recebem o passo só
+por ela, e nenhuma regra de catálogo é criada para o card. As autorais ganham o
+passo também no próprio texto, no ponto em que gravam o documento: o comando e o
+momento ficam nelas, e o que fazer com a saída do script fica só na diretiva.
+Acrescentar ou tirar uma vendorizada é editar só a lista; tirar uma autoral é
+editar a lista e apagar o passo do texto dela.
 
 **O poteto ganha regra própria, `minimal-spec`.** Ele não ganha só um passo a
 mais: muda de fluxo, propondo na primeira mensagem um ticket na spec aberta ou
@@ -48,9 +50,11 @@ uma spec mínima, e fechando a trilha depois da validação do usuário. A prime
 mensagem e o fechamento são justo os pontos que a skill prescreve, e uma diretiva
 que pedisse outra coisa ali disputaria com o gatilho colado na skill. Diretiva que
 a skill contradiz perde: é o argumento do
-[ADR-0010](./adr-0010-verificacao-tem-criterio-de-parada.md), para a regra
+[ADR-0010](./adr-0010-verificacao-tem-criterio-de-parada.md) — a verificação
+tem critério de parada, e ele é ausência de P1 —, para a regra
 `verification-profile`, e do
-[ADR-0021](./adr-0021-grill-pergunta-pela-ferramenta-do-harness.md), para a
+[ADR-0021](./adr-0021-grill-pergunta-pela-ferramenta-do-harness.md) — o grill
+pergunta pela ferramenta de pergunta do harness, em blocos de até 10 —, para a
 `ask-rounds`. O card da spec mínima continua saindo pela diretiva, não pela regra.
 
 **O ADR-0001 não é revogado.** As quatro outras vendorizadas ficam como o
@@ -76,8 +80,8 @@ upstream. A `minimal-spec` é uma exceção nomeada, com o delta declarado no
 ## Consequências
 
 **A favor.** As skills vendorizadas não ganham diff de adaptação pelo card, e o
-sync com o upstream segue barato. Acrescentar uma skill à lista é editar a
-diretiva. Quem usa o anvil sem o Iron não vê diferença: sem `.iron/`, o script
+sync com o upstream segue barato. Acrescentar uma vendorizada à lista é editar
+só a diretiva. Quem usa o anvil sem o Iron não vê diferença: sem `.iron/`, o script
 não faz nada e não diz nada. Uma mudança no contrato do Iron mexe só no
 `iron-card.sh` e no teste dele.
 

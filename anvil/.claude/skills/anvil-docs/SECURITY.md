@@ -49,13 +49,10 @@ caminho da linha `record:`, e o verbo [`index`](INDEX.md), que o lista no domín
 bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh docs/security/audit-<data>-run-<N>.md
 ```
 
-Num projeto aberto no Iron, o registro ganha o seu card no Workspace; a regra do
-card é do Iron, e o script do anvil só o chama e repassa o que ele diz. Sem
-`.iron/` no projeto, o script não imprime nada, e o verbo segue e reporta como
-sempre. Ele sai `0` em todo caso: uma falha vira uma linha de "card do Iron não
-criado", e nunca interrompe o `security`. A linha que ele imprimir, quando houver,
-entra no relatório final, ao lado da linha `record:`. Sem linha impressa, o
-relatório não menciona o card, o Iron nem o script.
+Num projeto aberto no Iron, o registro ganha o seu card no Workspace. Sem
+`.iron/` o script não diz nada, e uma falha dele nunca interrompe o `security`;
+o que fazer com a saída está na seção "Card do Iron" das diretivas do anvil, e a
+linha que ele imprimir entra no relatório final ao lado da linha `record:`.
 
 ## Recusas
 

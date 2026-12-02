@@ -184,8 +184,10 @@ skill. Sem linha impressa, o relatório final não menciona o card, o Iron nem o
 script: nem que ele rodou, nem que ficou em silêncio, nem por quê.
 
 Fora da lista fica o `anvil-to-tickets`: o Iron lê `issues/` a cada pedido, e
-ticket não ganha card. Esta lista é o único lugar a editar para mudar quais
-skills criam card.
+ticket não ganha card. Para acrescentar ou tirar uma skill, edite esta lista. As
+autorais — `anvil-distill`, `anvil-browser-qa` e `anvil-docs` — trazem também o
+passo no próprio texto, com o comando e o momento, e tirar uma delas é apagar o
+passo junto. O que fazer com a linha do script vale para todas e mora só aqui.
 
 ## Integração na `anvil-implement-spec`
 
