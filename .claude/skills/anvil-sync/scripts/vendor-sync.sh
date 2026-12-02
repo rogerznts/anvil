@@ -202,6 +202,18 @@ apply_invocable() {  # <dir-da-skill>
     sed -i.bak '1,10{/^disable-model-invocation: *true *$/d;}' "$sk" && rm -f "$sk.bak"
 }
 
+# As regras de julgamento do catálogo, numa lista só: o `vendor` e o `update` as
+# sinalizam, e quem as aplica é a skill anvil-sync.
+JUDGMENT_RULES="docs-remap decursor tracker-profile verification-profile ask-rounds minimal-spec"
+
+judgment_rules() {  # <adapt-csv> — as declaradas, cada uma precedida de espaço
+    local r j=""
+    for r in $JUDGMENT_RULES; do
+        case ",$1," in *,"$r",*) j="$j $r" ;; esac
+    done
+    printf '%s' "$j"
+}
+
 # --- status -------------------------------------------------------------------
 
 cmd_status() {
@@ -307,13 +319,7 @@ cmd_vendor() {
     echo "  origem : $sub/$path @ ${head:0:7}"
     echo "  copiados: $n arquivo(s); ignorados por strip: $nskip; extras: $nextra"
     [ -n "$keep" ] && echo "  keep   : $keep"
-    local j=""
-    case ",$adapt," in *,docs-remap,*) j="$j docs-remap" ;; esac
-    case ",$adapt," in *,decursor,*)   j="$j decursor" ;; esac
-    case ",$adapt," in *,tracker-profile,*) j="$j tracker-profile" ;; esac
-    case ",$adapt," in *,verification-profile,*) j="$j verification-profile" ;; esac
-    case ",$adapt," in *,ask-rounds,*) j="$j ask-rounds" ;; esac
-    case ",$adapt," in *,minimal-spec,*) j="$j minimal-spec" ;; esac
+    local j; j="$(judgment_rules "$adapt")"
     if [ -n "$j" ]; then
         echo
         echo "  FALTA APLICAR À MÃO:$j"
@@ -395,13 +401,7 @@ update_one() {
         set_pin "$name" "$head"
         gerar_lock >/dev/null
         echo "    pin atualizado para ${head:0:7}"
-        local j=""
-        case ",$adapt," in *,docs-remap,*) j="$j docs-remap" ;; esac
-        case ",$adapt," in *,decursor,*)   j="$j decursor" ;; esac
-        case ",$adapt," in *,tracker-profile,*) j="$j tracker-profile" ;; esac
-        case ",$adapt," in *,verification-profile,*) j="$j verification-profile" ;; esac
-        case ",$adapt," in *,ask-rounds,*) j="$j ask-rounds" ;; esac
-        case ",$adapt," in *,minimal-spec,*) j="$j minimal-spec" ;; esac
+        local j; j="$(judgment_rules "$adapt")"
         [ -n "$j" ] && echo "    revise as regras de julgamento:$j"
     else
         echo "    pin NÃO atualizado — resolva os marcadores e rode 'resolved $name'."
