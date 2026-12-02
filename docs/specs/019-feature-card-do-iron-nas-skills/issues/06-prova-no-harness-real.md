@@ -4,7 +4,7 @@
 
 **Blocked by:** 02, 03, 04
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] A `anvil-to-spec` deixa o card da spec no `.iron/workspace.json` do projeto de prova
 - [x] O `anvil-docs archive` deixa o card reapontado para `docs/specs/archive/`

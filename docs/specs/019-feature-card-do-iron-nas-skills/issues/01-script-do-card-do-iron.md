@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] Sem `.iron/`, o script sai 0 sem imprimir nada e sem chamar o `iron-card.mjs`
 - [x] Com `.iron/` e `IRON_STATE`, ele chama o `iron-card.mjs` dessa pasta com a pasta do projeto e o documento, e repassa a linha JSON; sem `IRON_STATE`, usa `~/.iron-workspace` do HOME

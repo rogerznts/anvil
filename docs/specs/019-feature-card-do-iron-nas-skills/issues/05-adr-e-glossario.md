@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] O ADR-0026 existe em `docs/architecture/adr/`, com as opções consideradas e as consequências
 - [x] O glossário tem o termo **Card do Iron**

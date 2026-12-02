@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] O `claude_boot.md` tem a seção "Card do Iron" com a lista, o momento de cada skill, quem roda e a exceção do `anvil-to-tickets`
 - [x] O bloco `ANVIL:DIRECTIVES` do `CLAUDE.md` deste repositório tem a seção nova, igual à fonte

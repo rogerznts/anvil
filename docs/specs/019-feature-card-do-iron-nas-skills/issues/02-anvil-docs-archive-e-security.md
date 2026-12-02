@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] O `ARCHIVE.md` manda rodar o script com o `spec.md` arquivado entre o move e o `index`, e levar a linha impressa ao relatório
 - [x] O `SECURITY.md` manda rodar o script com o caminho da linha `record:` depois de gravar o registro, e levar a linha impressa ao relatório

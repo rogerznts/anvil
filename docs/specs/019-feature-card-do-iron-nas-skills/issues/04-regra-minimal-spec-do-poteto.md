@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] O `ADAPT-RULES.md` tem a seção `minimal-spec` com o delta, o motivo, por que não é outra regra e o escopo estreito
 - [x] O `anvil-skills.yaml` registra a regra no `anvil-poteto`
