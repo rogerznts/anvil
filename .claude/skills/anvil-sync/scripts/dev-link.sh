@@ -21,9 +21,10 @@ Uso: bash dev-link.sh [--all] [--dry-run]
      bash dev-link.sh --unlink [--dry-run]
 
 Prepara workspace/anvil-dev/home, sem tocar a instalacao pessoal. Por padrao
-liga o roster de fluxo; --all liga todas as skills. Agentes, espelho Codex e
-camada omp entram em ambos. Colisoes e ancestrais symlink sao recusados antes
-de qualquer escrita. --dry-run nao cria nem altera arquivos/diretorios.
+liga o roster de fluxo; --all liga todas as skills. Agentes, espelho Codex,
+camada omp e a rule das diretivas, gerada do claude_boot.md, entram em ambos.
+Colisoes e ancestrais symlink sao recusados antes de qualquer escrita.
+--dry-run nao cria nem altera arquivos/diretorios.
 
 --unlink remove somente links globais deste checkout e links historicos do
 projeto reconhecidos. Nao toca o HOME dev nem restaura a instalacao publicada.
@@ -206,6 +207,17 @@ anvil-commit'
             add_link "$DEV_HOME/.omp/agent/${source#"$LAYER"/}" "$source"
         done < <(find "$LAYER" -type f -print0)
     fi
+    # A rule de diretivas nao e link: o omp exige o frontmatter alwaysApply, e o
+    # texto e o do claude_boot.md, como no regra_diretivas do reset-install.sh.
+    DIRETIVAS="$PAYLOAD/anvil-boot/claude_boot.md"
+    REGRA="$DEV_HOME/.omp/agent/rules/anvil-directives.md"
+    REGRA_CABECALHO='---\ndescription: "Diretivas do anvil: o mesmo texto do bloco ANVIL:DIRECTIVES do ~/.claude/CLAUDE.md."\nalwaysApply: true\n---\n\n'
+    regra_diretivas() { printf -- "$REGRA_CABECALHO"; cat "$DIRETIVAS"; }
+    [ -f "$DIRETIVAS" ] || fail "diretivas nao encontradas: $DIRETIVAS"
+    check_dir "${REGRA%/*}"
+    if [ -L "$REGRA" ] || { [ -e "$REGRA" ] && ! head -n 4 "$REGRA" | cmp -s - <(printf -- "$REGRA_CABECALHO" | head -n 4); }; then
+        fail "destino nao gerenciado ja existe: $REGRA"
+    fi
     # Recusa qualquer colisao antes de criar o primeiro diretorio ou link.
     for ((i=0; i<LINK_COUNT; i++)); do
         link="${LINKS[$i]}"
@@ -246,6 +258,14 @@ for ((i=0; i<LINK_COUNT; i++)); do
         ln -s "$target" "$link"
     fi
 done
+if [ "$MODE" != unlink ] && ! regra_diretivas | cmp -s - "$REGRA" 2>/dev/null; then
+    if [ "$DRY" -eq 1 ]; then
+        printf 'geraria %s <- %s\n' "$REGRA" "$DIRETIVAS"
+    else
+        mkdir -p "${REGRA%/*}"
+        regra_diretivas > "$REGRA"
+    fi
+fi
 if [ "$MODE" = unlink ]; then
     printf '%s link(s) globais/historicos; HOME dev intocado. Nenhuma instalacao publicada foi feita.\n' "$REMOVE_COUNT"
 else
