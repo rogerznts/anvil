@@ -12,7 +12,9 @@
 # Saida, no maximo uma linha, para o relatorio final da skill:
 #   - projeto sem .iron/: nada, e o script do Iron nao e chamado;
 #   - com .iron/: a linha JSON do iron-card.mjs, achado em $IRON_STATE/bin/,
-#     senao em ~/.iron-workspace/bin/, e rodado pelo node do PATH;
+#     senao em ~/.iron-workspace/bin/, e rodado pelo node do PATH. Como no Iron,
+#     um ~ no inicio do $IRON_STATE e o HOME, e um caminho relativo vale a partir
+#     do diretorio corrente;
 #   - sem o documento, sem o iron-card.mjs, sem node ou com erro do script: uma
 #     linha "card do Iron nao criado (<motivo>); o Importar do Iron cobre depois".
 # Sai 0 em todos os casos: o documento e o produto, e o card nunca falha a skill.
@@ -27,7 +29,9 @@ root="$(git rev-parse --show-toplevel 2>/dev/null)" || root="$PWD"
 [ -d "$root/.iron" ] || exit 0
 
 [ $# -ge 1 ] && [ -n "$1" ] || not_created "faltou o caminho do documento"
-script="${IRON_STATE:-$HOME/.iron-workspace}/bin/iron-card.mjs"
+state="${IRON_STATE:-$HOME/.iron-workspace}"
+case "$state" in "~" | "~/"*) state="$HOME${state#\~}" ;; esac
+script="$state/bin/iron-card.mjs"
 [ -f "$script" ] || not_created "sem $script (o Iron ainda não abriu nesta máquina?)"
 command -v node >/dev/null 2>&1 || not_created "sem node no PATH"
 

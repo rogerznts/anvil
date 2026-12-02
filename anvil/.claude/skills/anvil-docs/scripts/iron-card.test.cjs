@@ -92,6 +92,15 @@ test("without IRON_STATE uses ~/.iron-workspace of the HOME", (t) => {
   assert.deepEqual(calls(state), [project, DOC]);
 });
 
+test("an IRON_STATE starting with ~ means the HOME, as the Iron reads it", (t) => {
+  const { project, home } = sandbox(t);
+  const state = fakeState(path.join(home, "iron-dev"));
+  const r = run(project, [DOC], { HOME: home, IRON_STATE: "~/iron-dev" });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, CREATED + "\n");
+  assert.deepEqual(calls(state), [project, DOC]);
+});
+
 test("without the Iron script exits 0 with the not-created line", (t) => {
   const { dir, project, home } = sandbox(t);
   const r = run(project, [DOC], { HOME: home, IRON_STATE: path.join(dir, "empty") });
