@@ -1,0 +1,5 @@
+---
+description: "Diretivas do anvil: o mesmo texto do bloco ANVIL:DIRECTIVES do ~/.claude/CLAUDE.md."
+alwaysApply: true
+---
+
