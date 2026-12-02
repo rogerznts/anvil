@@ -6,6 +6,6 @@
 
 **Status:** ready-for-agent
 
-- [ ] O ADR-0026 existe em `docs/architecture/adr/`, com as opções consideradas e as consequências
-- [ ] O glossário tem o termo **Card do Iron**
-- [ ] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0
+- [x] O ADR-0026 existe em `docs/architecture/adr/`, com as opções consideradas e as consequências
+- [x] O glossário tem o termo **Card do Iron**
+- [x] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0

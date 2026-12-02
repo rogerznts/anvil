@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-02T08:50:54Z
+Last updated: 2026-12-02T09:01:30Z
 
 ## Visão geral
 
@@ -70,14 +70,14 @@ Relatório da execução: [report.md](./specs/report.md)
 ### Architecture
 
 - [glossary.md](./architecture/glossary.md) — o glossário: curadoria, harness, git
-  e forge, referências, segurança, tickets e verificação, com os termos a evitar.
+  e forge, referências, Iron, segurança, tickets e verificação, com os termos a evitar.
 - [overview.md](./architecture/overview.md) — as quatro camadas, o que o anvil
   impõe, como o estado é lido do disco, os três harnesses, com a
   `anvil-implement-spec` conduzindo a spec nos três, e a camada omp, com o
   piloto automático, e a herança do mosk.
 - **ADRs**
   - [adr-0001](./architecture/adr/adr-0001-skills-vendorizadas-seguem-o-padrao-original.md)
-    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021**
+    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021 e no adr-0026**
   - [adr-0002](./architecture/adr/adr-0002-organizacao-documental-e-um-perfil-de-tracker.md)
     — a organização documental é um perfil de issue tracker
   - [adr-0003](./architecture/adr/adr-0003-sem-maquina-de-fases.md)
@@ -126,6 +126,8 @@ Relatório da execução: [report.md](./specs/report.md)
     — o bench sai do anvil, com o material de terceiro dele, o starter e os scripts do `anvil-stack-payload`, o modo bench do piloto e o `--infra` da prova; revê em parte os adr-0003, adr-0006, adr-0014, adr-0017, adr-0021 e adr-0023
   - [adr-0025](./architecture/adr/adr-0025-gancho-de-worktree-por-projeto.md)
     — o gancho de worktree do workz fica no `.claude/settings.json` do projeto, só no projeto que usa o workz; revê em parte o adr-0013
+  - [adr-0026](./architecture/adr/adr-0026-card-do-iron-sai-por-diretiva.md)
+    — o card do Iron sai por uma diretiva e pela costura única do `iron-card.sh`; as skills vendorizadas não mudam, e só o poteto, que muda de fluxo, ganha a regra `minimal-spec`; exceção nomeada ao adr-0001
 
 ### Project
 

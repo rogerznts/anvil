@@ -125,6 +125,13 @@ O documento que mapeia um sistema de referência para a stack corrente, com
 ponteiros verificáveis, sem implementar nada.
 _Avoid_: port, análise, estudo
 
+### Iron
+
+**Card do Iron**:
+A entrada do Workspace do Iron para um documento de `docs/`, criada pelo script
+do Iron, que o anvil chama e nunca escreve.
+_Avoid_: cartão, card do anvil
+
 ### Segurança
 
 **Execução da auditoria**:
