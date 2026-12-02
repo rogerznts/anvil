@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] O `ARCHIVE.md` manda rodar o script com o `spec.md` arquivado entre o move e o `index`, e levar a linha impressa ao relatório
-- [ ] O `SECURITY.md` manda rodar o script com o caminho da linha `record:` depois de gravar o registro, e levar a linha impressa ao relatório
-- [ ] Os dois deixam claro que sem `.iron/` o script não diz nada e que uma falha não interrompe o verbo
-- [ ] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0
+- [x] O `ARCHIVE.md` manda rodar o script com o `spec.md` arquivado entre o move e o `index`, e levar a linha impressa ao relatório
+- [x] O `SECURITY.md` manda rodar o script com o caminho da linha `record:` depois de gravar o registro, e levar a linha impressa ao relatório
+- [x] Os dois deixam claro que sem `.iron/` o script não diz nada e que uma falha não interrompe o verbo
+- [x] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0
