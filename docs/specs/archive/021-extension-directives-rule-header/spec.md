@@ -2,7 +2,7 @@
 
 **Status:** ready-for-agent
 
-Extensão da [spec 020](../archive/020-extension-dev-link-directives-rule/spec.md).
+Extensão da [spec 020](../020-extension-dev-link-directives-rule/spec.md).
 Resolve a linha A41 de `docs/project/acompanhamento.md`.
 
 ## Why
