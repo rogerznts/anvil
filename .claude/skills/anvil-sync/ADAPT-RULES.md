@@ -299,7 +299,8 @@ Só no `anvil-poteto`. Dá trilha ao trabalho rápido: a primeira mensagem, alé
 reformular o objetivo, propõe onde o trabalho fica registrado e segue sem
 esperar, e o fechamento marca o ticket e arquiva a spec mínima antes do PR. A
 proposta é o primeiro texto da resposta, antes de qualquer chamada de ferramenta,
-salvo uma leitura do branch atual quando o contexto não o traz.
+inclusive a que lê o branch; o branch lido depois só a corrige, antes de a trilha
+nascer.
 
 O delta são dois gatilhos novos na lista "The remaining triggers live only
 here", um logo depois do gatilho da primeira mensagem e outro logo antes do
@@ -308,17 +309,19 @@ here", um logo depois do gatilho da primeira mensagem e outro logo antes do
 ```diff
  - First message → restate the user's goal and the smallest change that meets it, then proceed. …
 +- First message, also → propose where the work leaves its trail, then proceed
-+  without waiting. The proposal is the first text of your reply, written before
-+  any tool call: the destination and, for a minimal spec, its type. The one thing
-+  you may run before it is a lone read of the current branch, when your context
-+  doesn't give it. Only after the proposal, proceed. On an open spec's branch
-+  (`{type}/{NNN}-…`), propose a new ticket in that spec. On any other branch,
-+  propose a minimal spec, with the type you suggest among `new-spec.sh`'s. The
-+  user may correct the destination or the type, or decline the trail; declined,
-+  work with no spec and no ticket. A minimal spec is born through `new-spec.sh`,
-+  as `docs/agents/issue-tracker.md` says, with one ticket and a `spec.md` holding
-+  the `## Why` and the decision trail, kept as you go. No **anvil-to-tickets**, no
-+  **anvil-implement**.
++  without waiting. The proposal is the first text you write, before your first
++  tool call — before reading the branch, the code or a playbook: one line naming
++  the destination and, for a minimal spec, its type, like "Trail: minimal spec,
++  type `fix`.", in the language you report in. Not knowing the branch yet,
++  propose as if it were no spec's; if the branch you then read is an open spec's,
++  correct the proposal to a ticket before creating anything. On an open spec's
++  branch (`{type}/{NNN}-…`), propose a new ticket in that spec. On any other
++  branch, propose a minimal spec, with the type you suggest among `new-spec.sh`'s.
++  The user may correct the destination or the type, or decline the trail;
++  declined, work with no spec and no ticket. A minimal
++  spec is born through `new-spec.sh`, as `docs/agents/issue-tracker.md` says,
++  with one ticket and a `spec.md` holding the `## Why` and the decision trail,
++  kept as you go. No **anvil-to-tickets**, no **anvil-implement**.
  …
  - A number you measured → **anvil-benchmark-checklist**.
 +- Closing the trail → only after the user validates the work, tick the ticket's
