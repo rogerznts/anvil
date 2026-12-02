@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-10-28T22:48:55Z
+Last updated: 2026-12-02T08:44:03Z
 
 ## Visão geral
 
@@ -31,7 +31,7 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs ativas
 
-Nenhuma.
+- [019 — As skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima](./specs/019-feature-card-do-iron-nas-skills/) — especificado, `feature/019-card-do-iron-nas-skills`
 
 ## Specs arquivadas
 
