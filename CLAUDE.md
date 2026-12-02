@@ -155,6 +155,38 @@ por exemplo —, o `anvil-next` roda só a pedido do usuário, e a skill termina
 prompt nem sugestão de próxima sessão. Esta lista é o único lugar a editar para
 mudar quais skills têm cauda.
 
+## Card do Iron
+
+Num projeto aberto no Iron, o documento que uma destas skills grava em `docs/`
+ganha o seu card no Workspace do Iron. Quem cria o card é o script do Iron, que
+decide sozinho o que ganha card; o anvil só o chama, pelo script do `anvil-docs`,
+da raiz do projeto, com o caminho do documento:
+
+```bash
+bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <documento>
+```
+
+Quem roda é a sessão principal, no momento que a lista dá. Num documento gravado
+por subagente, ela roda quando recebe o caminho dele.
+
+- `anvil-to-spec` — depois de gravar o `spec.md`
+- `anvil-grilling` — depois do primeiro bloco gravado no registro do grill
+- `anvil-domain-modeling` — depois de cada ADR, e na primeira gravação do
+  glossário
+- `anvil-research` e `anvil-distill` — quando o subagente devolve o caminho
+- `anvil-browser-qa` — depois de gravar o checklist
+- `anvil-docs`, nos verbos `security` e `archive`
+- `anvil-poteto` — depois de criar a spec mínima
+
+O script sai `0` em todo caso, e a skill segue como sempre: sem `.iron/` no
+projeto ele não imprime nada; com o Iron, imprime uma linha, o resultado do card
+ou o motivo de ele não ter sido criado. A linha vai para o relatório final da
+skill, e só quando houver uma.
+
+Fora da lista fica o `anvil-to-tickets`: o Iron lê `issues/` a cada pedido, e
+ticket não ganha card. Esta lista é o único lugar a editar para mudar quais
+skills criam card.
+
 ## Integração na `anvil-implement-spec`
 
 A guarda de merge bloqueia `git merge` enquanto a spec está aberta e deixa passar

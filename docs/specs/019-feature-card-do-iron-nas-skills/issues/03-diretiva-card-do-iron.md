@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] O `claude_boot.md` tem a seção "Card do Iron" com a lista, o momento de cada skill, quem roda e a exceção do `anvil-to-tickets`
-- [ ] O bloco `ANVIL:DIRECTIVES` do `CLAUDE.md` deste repositório tem a seção nova, igual à fonte
-- [ ] A `anvil-distill` roda o script quando o subagente devolve o caminho, e a `anvil-browser-qa` depois de gravar o checklist
-- [ ] Nenhuma skill vendorizada muda
-- [ ] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0
+- [x] O `claude_boot.md` tem a seção "Card do Iron" com a lista, o momento de cada skill, quem roda e a exceção do `anvil-to-tickets`
+- [x] O bloco `ANVIL:DIRECTIVES` do `CLAUDE.md` deste repositório tem a seção nova, igual à fonte
+- [x] A `anvil-distill` roda o script quando o subagente devolve o caminho, e a `anvil-browser-qa` depois de gravar o checklist
+- [x] Nenhuma skill vendorizada muda
+- [x] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0
