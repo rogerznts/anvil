@@ -6,8 +6,8 @@ pt-BR.
 
 ## Comando de verificação
 
-Não há suíte de teste. O que faz as vezes é a conferência do payload e o teste
-do script do card do Iron, `iron-card.sh`, a única costura com outro repositório:
+A verificação é a conferência do payload e os testes `node --test` dos scripts
+do `anvil-docs`, hoje o do script do card do Iron, `iron-card.sh`:
 
 ```bash
 bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify

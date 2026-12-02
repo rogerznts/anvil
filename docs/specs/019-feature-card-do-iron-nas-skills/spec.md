@@ -38,7 +38,7 @@ Importar (ADR 0009 do Iron). Falta o anvil chamá-lo.
   skill segue, e o Importar do Iron cobre depois.
 - **Uma diretiva diz quem chama.** A seção nova "Card do Iron" das diretivas do
   anvil lista as skills que gravam documento e o momento da chamada, no molde da
-  "Cauda de roteamento". Ela é o único lugar a editar para mudar a lista, e chega
+  "Cauda de roteamento". É nela que se acrescenta ou tira uma skill, e ela chega
   a todos os projetos no próximo `/anvil-update`, no Claude Code, no Codex e no
   omp.
 - **As skills autorais também dizem isso no próprio texto.** O `anvil-docs`
@@ -101,7 +101,7 @@ nada e não diz nada.
   - **Lista:** `anvil-to-spec`, depois de gravar o `spec.md`; o grill (`anvil-grilling`, que grava o registro), depois do primeiro bloco gravado; `anvil-domain-modeling`, depois de cada ADR e na primeira gravação do glossário; `anvil-research` e `anvil-distill`, quando o subagente devolve o caminho; `anvil-browser-qa`, depois do checklist; `anvil-docs`, nos verbos `security` e `archive`; `anvil-poteto`, depois de criar a spec mínima.
   - **Quem chama:** a sessão principal. Num documento gravado por subagente, ela chama quando recebe o caminho.
   - **O que diz:** a linha que o script imprime vai para o relatório final, e só quando houver uma.
-  - **Fora da lista:** o `anvil-to-tickets`, porque o Iron lê `issues/` a cada pedido. A lista é o único lugar a editar.
+  - **Fora da lista:** o `anvil-to-tickets`, porque o Iron lê `issues/` a cada pedido. Acrescentar ou tirar uma skill é editar a lista; numa autoral, o passo no texto dela sai junto.
 - **As skills autorais.** Ganham o passo no próprio texto, apontando para o script:
   - `anvil-docs archive`: depois do move e antes do `index`, com o `spec.md` arquivado;
   - `anvil-docs security`: depois do registro gravado, com o caminho da linha `record:`, ao lado do `index`;
@@ -109,7 +109,7 @@ nada e não diz nada.
   - `anvil-browser-qa`: depois de gravar o checklist.
 - **As skills vendorizadas não mudam.** `anvil-to-spec`, `anvil-grilling`, `anvil-domain-modeling` e `anvil-research` ficam como o upstream e recebem o passo só pela diretiva. Nenhuma regra de catálogo é criada para o card.
 - **O poteto ganha uma regra de catálogo, `minimal-spec`.** É de julgamento, só no `anvil-poteto`, no molde do `ask-rounds`, com a seção no `ADAPT-RULES.md` e o registro no `anvil-skills.yaml`. O delta acrescenta ao gatilho da primeira mensagem e ao fechamento:
-  - **Primeira mensagem:** além de reformular o objetivo, o poteto propõe o destino e segue sem esperar. No branch de uma spec aberta (`{tipo}/{NNN}-…`), propõe um ticket novo nela. Em qualquer outro branch, propõe uma spec mínima, com o tipo que ele sugere entre os do `new-spec.sh`. Quem desenvolve corrige o destino ou o tipo, ou recusa a trilha e o poteto trabalha como hoje.
+  - **Primeira mensagem:** além de reformular o objetivo, o poteto propõe o destino e segue sem esperar. A proposta é o primeiro texto da resposta, antes da primeira chamada de ferramenta e antes de ler o branch, numa linha com o destino e, na spec mínima, o tipo que ele sugere entre os do `new-spec.sh`. Sem conhecer o branch, ele propõe como fora de spec, uma spec mínima. Se o branch lido depois for o de uma spec aberta (`{tipo}/{NNN}-…`), a proposta vira um ticket novo nela, antes de a trilha nascer. Quem desenvolve corrige o destino ou o tipo, ou recusa a trilha e o poteto trabalha como hoje.
   - **Spec mínima:** nasce pelo `new-spec.sh` do perfil do tracker, com um `spec.md` que traz o "Why" e a trilha de decisões, e um ticket só. Não usa `anvil-to-tickets` nem `anvil-implement`.
   - **Fechamento:** depois da validação do usuário, o poteto marca as caixas e o `Status: resolved` do ticket e, na spec mínima, roda o `anvil-docs archive` no mesmo branch, antes do PR.
   - **Estreita:** o resto da skill fica verbatim, e num merge em que o upstream mexa nesse trecho a versão do anvil ganha.
@@ -131,7 +131,7 @@ nada e não diz nada.
 - **A diretiva e a regra do poteto, por prova no harness real** (ADR-0017, `proof.sh`), num projeto de `workspace/` com `.iron/` e o `iron-card.mjs` verdadeiro do Iron num `IRON_STATE` temporário:
   - a `anvil-to-spec` deixa o card da spec no `.iron/workspace.json`;
   - o `anvil-docs archive` deixa o card reapontado para `archive/`;
-  - o `anvil-poteto`, fora de branch de spec, propõe a spec mínima na primeira mensagem.
+  - o `anvil-poteto`, fora de branch de spec, propõe a spec mínima como o primeiro texto da resposta, antes da primeira chamada de ferramenta.
 - **O `vendor-sync.sh verify`** passa com a regra nova registrada, e o `anvil-poteto` vendorizado bate com o upstream mais o delta da `minimal-spec`.
 
 ## Out of Scope

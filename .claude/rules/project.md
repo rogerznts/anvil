@@ -99,9 +99,9 @@ edita direto no payload.
 
 ## Como se verifica
 
-Não há suíte: o repositório não é um pacote de código, e não existe
-`package.json`. O que faz as vezes, e roda antes de commitar, é o comando de
-verificação do `.claude/rules/anvil.md`:
+O repositório não é um pacote de código, e não existe `package.json`. A
+verificação, que roda antes de commitar, é o comando do
+`.claude/rules/anvil.md`:
 
 ```bash
 bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify
