@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Sem `.iron/`, o script sai 0 sem imprimir nada e sem chamar o `iron-card.mjs`
-- [ ] Com `.iron/` e `IRON_STATE`, ele chama o `iron-card.mjs` dessa pasta com a pasta do projeto e o documento, e repassa a linha JSON; sem `IRON_STATE`, usa `~/.iron-workspace` do HOME
-- [ ] Sem o `iron-card.mjs` ou sem `node`, sai 0 com a linha de "card não criado"; com o script saindo 1, sai 0 com a mensagem dele; sem argumento, sai 0
-- [ ] Teste em `node --test`, com um `iron-card.mjs` falso numa pasta de estado temporária e um projeto temporário com git
-- [ ] O comando de verificação do `.claude/rules/anvil.md` roda o teste ao lado do `vendor-sync.sh verify`, com o custo medido e datado
-- [ ] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0
+- [x] Sem `.iron/`, o script sai 0 sem imprimir nada e sem chamar o `iron-card.mjs`
+- [x] Com `.iron/` e `IRON_STATE`, ele chama o `iron-card.mjs` dessa pasta com a pasta do projeto e o documento, e repassa a linha JSON; sem `IRON_STATE`, usa `~/.iron-workspace` do HOME
+- [x] Sem o `iron-card.mjs` ou sem `node`, sai 0 com a linha de "card não criado"; com o script saindo 1, sai 0 com a mensagem dele; sem argumento, sai 0
+- [x] Teste em `node --test`, com um `iron-card.mjs` falso numa pasta de estado temporária e um projeto temporário com git
+- [x] O comando de verificação do `.claude/rules/anvil.md` roda o teste ao lado do `vendor-sync.sh verify`, com o custo medido e datado
+- [x] `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify` sai 0
