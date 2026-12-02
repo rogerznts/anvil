@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-10-28T22:48:55Z
+Last updated: 2026-12-02T18:00:00Z
 
 ## Visão geral
 
@@ -35,6 +35,7 @@ Nenhuma.
 
 ## Specs arquivadas
 
+- [019 — As skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima](./specs/archive/019-feature-card-do-iron-nas-skills/spec.md) — `feature/019-card-do-iron-nas-skills`, 6 tickets
 - [018 — O workz prepara os worktrees dos implementers, e o anvil o instala e o configura](./specs/archive/018-feature-workz-worktrees/spec.md) — `feature/018-workz-worktrees`, 5 tickets
 - [017 — A `implement-spec` conduz a spec, com um review só no fim, e substitui o `anvil-run`](./specs/archive/017-feature-implement-spec-conductor/spec.md) — `feature/017-implement-spec-conductor`, 8 tickets
 - [016 — O grill pergunta pela ferramenta de pergunta do harness, em blocos de 10](./specs/archive/016-extension-grill-ask-rounds/spec.md) — `extension/016-grill-ask-rounds`, 3 tickets
@@ -70,14 +71,14 @@ Nenhuma.
 ### Architecture
 
 - [glossary.md](./architecture/glossary.md) — o glossário: curadoria, harness, git
-  e forge, referências, segurança, tickets e verificação, com os termos a evitar.
+  e forge, referências, Iron, segurança, tickets e verificação, com os termos a evitar.
 - [overview.md](./architecture/overview.md) — as quatro camadas, o que o anvil
   impõe, como o estado é lido do disco, os três harnesses, com a
   `anvil-implement-spec` conduzindo a spec nos três, e a camada omp, com o
   piloto automático, e a herança do mosk.
 - **ADRs**
   - [adr-0001](./architecture/adr/adr-0001-skills-vendorizadas-seguem-o-padrao-original.md)
-    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021**
+    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021 e no adr-0026**
   - [adr-0002](./architecture/adr/adr-0002-organizacao-documental-e-um-perfil-de-tracker.md)
     — a organização documental é um perfil de issue tracker
   - [adr-0003](./architecture/adr/adr-0003-sem-maquina-de-fases.md)
@@ -126,6 +127,8 @@ Nenhuma.
     — o bench sai do anvil, com o material de terceiro dele, o starter e os scripts do `anvil-stack-payload`, o modo bench do piloto e o `--infra` da prova; revê em parte os adr-0003, adr-0006, adr-0014, adr-0017, adr-0021 e adr-0023
   - [adr-0025](./architecture/adr/adr-0025-gancho-de-worktree-por-projeto.md)
     — o gancho de worktree do workz fica no `.claude/settings.json` do projeto, só no projeto que usa o workz; revê em parte o adr-0013
+  - [adr-0026](./architecture/adr/adr-0026-card-do-iron-sai-por-diretiva.md)
+    — o card do Iron sai por uma diretiva e pela costura única do `iron-card.sh`; as skills vendorizadas não mudam, e só o poteto, que muda de fluxo, ganha a regra `minimal-spec`; exceção nomeada ao adr-0001
 
 ### Project
 

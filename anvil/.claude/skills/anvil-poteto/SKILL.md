@@ -15,6 +15,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
+- First message, also → propose where the work leaves its trail, then proceed without waiting. The proposal is the first text you write, before your first tool call — before reading the branch, the code or a playbook: one line naming the destination and, for a minimal spec, its type, like "Trail: minimal spec, type `fix`.", in the language you report in. Not knowing the branch yet, propose as if it were no spec's; if the branch you then read is an open spec's, correct the proposal to a ticket before creating anything. On an open spec's branch (`{type}/{NNN}-…`), propose a new ticket in that spec. On any other branch, propose a minimal spec, with the type you suggest among `new-spec.sh`'s. The user may correct the destination or the type, or decline the trail; declined, work with no spec and no ticket. A minimal spec is born through `new-spec.sh`, as `docs/agents/issue-tracker.md` says, with one ticket and a `spec.md` holding the `## Why` and the decision trail, kept as you go. No **anvil-to-tickets**, no **anvil-implement**.
 - Starting any subagent → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path.
 - A fork you could settle by running something → prototype it with the **anvil-prototype** skill instead of asking.
 - Code → name the data shape first. Across a function boundary → **anvil-architect**. Fan-out → **anvil-swarm**. Bakeoff → **anvil-arena**. Contested design → **anvil-interrogate**.
@@ -22,6 +23,7 @@ The remaining triggers live only here:
 - Before review → **no-comments**.
 - Shipping UI / IDE / CLI → exercise the real surface yourself before handing anything over.
 - A number you measured → **anvil-benchmark-checklist**.
+- Closing the trail → only after the user validates the work, tick the ticket's boxes the work delivered and set its `Status: resolved`. On a minimal spec, then run `/anvil-docs archive` on the same branch, before the PR.
 - Landing a green stack → the **Shipping** playbook (the **anvil-open-pr** skill).
 - Bot review comments → judge each on its merits.
 - Long or unattended work → leave a decision trail as you go: what you tried, what it showed, what you chose.

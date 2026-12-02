@@ -53,9 +53,17 @@ Use este formato:
 <preenchido durante a execução>
 ```
 
+Gravada a checklist, rode da raiz do projeto o script do card do Iron com o caminho dela:
+
+```bash
+bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh <caminho da checklist>
+```
+
+Num projeto aberto no Iron, a checklist ganha o seu card no Workspace. O que fazer com a saída do script está na seção "Card do Iron" das diretivas do anvil.
+
 ## 3. Escolha o modo
 
-Depois de escrever o arquivo, informe seu caminho e apresente um único menu:
+Depois de escrever o arquivo, informe seu caminho, com a linha do script do card do Iron se ele imprimiu uma, e apresente um único menu. O menu:
 
 1. **Acompanhar passo a passo** — o usuário opera o navegador; apresente um caso por vez, peça o observado e atualize resultado e evidência antes de avançar.
 2. **Assumir os testes** — controle o navegador, execute os casos e atualize o documento. Recomende esta opção quando houver um navegador controlável e o fluxo não exigir efeitos destrutivos; nos demais casos, recomende acompanhamento.

@@ -41,8 +41,18 @@ O script sai com `0` e a linha `record: docs/security/audit-<data>-run-<N>.md`, 
 com `2` e uma linha `refusal:` por problema. Na recusa, nada é gravado: mostre as
 linhas ao usuário como vieram, e pare.
 
-Gravado o registro, rode o verbo [`index`](INDEX.md), que o lista no domínio
-`security/` do `docs/index.md`.
+Gravado o registro, rode da raiz do projeto o script do card do Iron com o
+caminho da linha `record:`, e o verbo [`index`](INDEX.md), que o lista no domínio
+`security/` do `docs/index.md`:
+
+```bash
+bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh docs/security/audit-<data>-run-<N>.md
+```
+
+Num projeto aberto no Iron, o registro ganha o seu card no Workspace. Sem
+`.iron/` o script não diz nada, e uma falha dele nunca interrompe o `security`;
+o que fazer com a saída está na seção "Card do Iron" das diretivas do anvil, e a
+linha que ele imprimir entra no relatório final ao lado da linha `record:`.
 
 ## Recusas
 

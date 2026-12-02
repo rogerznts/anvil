@@ -6,13 +6,16 @@ pt-BR.
 
 ## Comando de verificação
 
-Não há suíte de teste. O que faz as vezes:
+A verificação é a conferência do payload e os testes `node --test` dos scripts
+do `anvil-docs`, hoje o do script do card do Iron, `iron-card.sh`:
 
 ```bash
 bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify
+node --test anvil/.claude/skills/anvil-docs/scripts/*.test.cjs
 ```
 
-Custo medido: 17s, em 2026-10-27, numa máquina Linux de 16 CPUs.
+Custo medido: 45s o `vendor-sync.sh verify` e menos de 1s o `node --test`, em
+2026-12-02, numa máquina Linux de 14 CPUs.
 
 Quem medir diferente corrige este arquivo no mesmo commit. O critério de quando
 rodar a verificação está em `docs/agents/verification.md`.
