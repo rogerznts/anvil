@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-02T09:01:30Z
+Last updated: 2026-12-02T18:00:00Z
 
 ## Visão geral
 
@@ -31,10 +31,11 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs ativas
 
-- [019 — As skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima](./specs/019-feature-card-do-iron-nas-skills/) — em andamento, 0/6 resolvidos, `feature/019-card-do-iron-nas-skills`
+Nenhuma.
 
 ## Specs arquivadas
 
+- [019 — As skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima](./specs/archive/019-feature-card-do-iron-nas-skills/spec.md) — `feature/019-card-do-iron-nas-skills`, 6 tickets
 - [018 — O workz prepara os worktrees dos implementers, e o anvil o instala e o configura](./specs/archive/018-feature-workz-worktrees/spec.md) — `feature/018-workz-worktrees`, 5 tickets
 - [017 — A `implement-spec` conduz a spec, com um review só no fim, e substitui o `anvil-run`](./specs/archive/017-feature-implement-spec-conductor/spec.md) — `feature/017-implement-spec-conductor`, 8 tickets
 - [016 — O grill pergunta pela ferramenta de pergunta do harness, em blocos de 10](./specs/archive/016-extension-grill-ask-rounds/spec.md) — `extension/016-grill-ask-rounds`, 3 tickets
