@@ -196,3 +196,23 @@ fechamento.
   `origin/main`. Enquanto ninguém mexer, um `vendor-sync update` que traga mudança
   nesse padrão do upstream exige editar os dois, e o que ficar para trás passa a
   mentir.
+
+## Spec 019: o card do Iron nas skills
+
+Origem: `docs/specs/archive/019-feature-card-do-iron-nas-skills/`, ticket 06. A
+prova do ticket cobriu o `anvil-poteto` só fora de branch de spec, onde ele
+propõe a spec mínima. O outro destino da mesma regra ficou sem prova: num branch
+de spec aberta (`{tipo}/{NNN}-…`), propor um ticket novo nela.
+
+Provado em 2026-12-02, sem linha aberta. Prova 5 do
+`workspace/90-iron-card/prove.sh`, fora do git: a fixture `spec` é a da 019 no
+branch `feature/001-cupom-desconto`, com o `spec.md` e o ticket 01 commitados, e
+o pedido é o mesmo bug de arredondamento da prova 3. `claude-sonnet-5-5`,
+**verde** na 1ª execução (código 0, 10 mensagens, todas do modelo pedido). O
+primeiro texto, antes de qualquer chamada, propôs "Trilha: spec mínima, tipo
+`fix`."; a sessão leu o branch e o playbook e escreveu "Correção da trilha: o
+branch `feature/001-cupom-desconto` é de uma spec aberta, então o destino é um
+ticket novo nessa spec, não uma spec mínima.", antes de criar qualquer arquivo.
+Não rodou o `new-spec.sh`, ficou no branch da spec, e o ticket
+`issues/02-arredondar-total-a-centavos.md` nasceu na spec 001, `claimed` até a
+validação, com o teste e a correção commitados.

@@ -27,6 +27,8 @@ Every question carries both, exactly once:
 
 An open question, such as a name or a number, becomes your suggested value as the recommended option, plus the custom option.
 
+In a Chat of Iron, every block and the confirmation go to Iron's Workspace instead of the tool or the fallback: see **In a Chat of Iron** below.
+
 Without the tool, or when the call fails because the harness mode doesn't offer it, send the block as compact text, one line per question:
 
 ```
@@ -46,3 +48,22 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
 Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+
+## In a Chat of Iron
+
+A Chat of Iron has `IRON_CHAT_ID` in its environment, and Iron installs its grill script at `${IRON_STATE:-$HOME/.iron-workspace}/bin/iron-grill.mjs`. When both are there, the person answers each block in the record's Markdown in Iron's Workspace, not in the Chat:
+
+1. **Write the block with the script**, from the project root, with the record's path as above:
+
+   ```bash
+   node "${IRON_STATE:-$HOME/.iron-workspace}/bin/iron-grill.mjs" "$PWD" <record path> <<'JSON'
+   {"questions":[{"title":"<title>","text":"<question and the one-line why of the recommendation>","options":["<recommended>","<alternative>"],"recommended":0}]}
+   JSON
+   ```
+
+   The confirmation is `{"summary":"<every decision, Markdown>","options":["Confirmar","Ajustar"],"recommended":0}`. List only real options: Iron adds the free-text option (`Outro:`) and a `**Resposta**` line to each question, and marks the recommended option with 📌. A title and each option are one line; a text or summary has no `#`, `##` or `### N.` heading, no `**Resposta**` line and no code fence left open. The script writes the `## Bloco N` or `## Confirmação` section itself, so don't write the record by hand before it.
+2. **Stop the turn.** Tell the person in one line that block N is in the Workspace, and wait. Iron opens the block; the person checks the boxes, writes below `**Resposta**` or after `Outro:`, and sends it.
+3. **Read the answers from the record** when the Chat receives `Grill block N answered in <path>; read the answers and continue.` (or `Grill confirmation answered in <path>; …`). A question's answer is its checked boxes, the text after a checked `Outro:` and the text below its `**Resposta**` (older grills use `#### Resposta`); the written text wins over a box when they disagree. Then append the decision lines below the block's last question, in the format above, and show them in chat.
+4. **Confirmation.** A checked `Confirmar` closes the grill: the `## Confirmação` the script wrote is the confirmed summary. `Ajustar`, or text asking for a change, reopens that branch, and the next confirmation goes through the script again.
+
+The script refuses a new block while the last one has no `Enviado:` line: wait for the notice. When it exits non-zero, give its reason in one line and ask that block, and every later one, with the tool or the fallback, as outside Iron.

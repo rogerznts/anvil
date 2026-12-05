@@ -15,6 +15,7 @@ O catálogo é fechado de propósito. Regra nova exige entrada aqui e um motivo.
 | `tracker-profile` | julgamento | você, lendo o arquivo |
 | `verification-profile` | julgamento | você, lendo o arquivo |
 | `ask-rounds` | julgamento | você, lendo o arquivo |
+| `iron-grill` | julgamento | você, lendo o arquivo |
 | `minimal-spec` | julgamento | você, lendo o arquivo |
 | `keep` / `strip` | declarativa | o script, pelo manifesto |
 
@@ -290,6 +291,32 @@ critério de término ficam verbatim, e o resto do arquivo também. O `anvil-gri
 e o `anvil-grill-me` só chamam o `anvil-grilling` e não declaram a regra. Num
 merge em que o upstream mexa nesse seam, a versão do anvil ganha. Se o upstream
 adotar a mudança, a regra sai do manifesto no sync seguinte.
+
+---
+
+## `iron-grill` — julgamento
+
+Só no `anvil-grilling`, por cima do `ask-rounds`. Num Chat do Iron (`IRON_CHAT_ID`
+no ambiente e o `iron-grill.mjs` em `${IRON_STATE:-$HOME/.iron-workspace}/bin/`),
+cada bloco e a confirmação vão pelo script do Iron para o `.md` do grill, a
+pessoa responde no editor Markdown do Workspace, e a skill lê as respostas do
+arquivo quando o Chat recebe o aviso do Iron. Sem o script, ou com ele falhando,
+vale o `ask-rounds`.
+
+O delta é uma frase antes do parágrafo do fallback, apontando para a seção, e a
+seção "In a Chat of Iron" no fim do arquivo, com a chamada do script, o JSON do
+bloco e da confirmação, a espera pelo aviso, a leitura das respostas e a volta
+ao `ask-rounds`.
+
+**Por que existe.** O ADR 0010 do Iron — o Iron entrega o script do grill, e as
+skills de grill do anvil só o chamam — fixa o contrato: o caminho do script, os
+argumentos, o JSON, a linha de aviso e a regra de voltar ao Chat. Sem a regra, o
+botão Grill do Iron roda o grill pelo `AskUserQuestion` e o Workspace nunca
+recebe as perguntas.
+
+**Estreita.** O `ask-rounds` continua inteiro fora do Iron, e a árvore, a
+frontier, o formato das linhas de decisão e o término ficam verbatim. Num merge
+em que o upstream mexa nesse seam, a versão do anvil ganha.
 
 ---
 
