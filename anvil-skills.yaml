@@ -76,7 +76,7 @@ skills:
 
   # ---- mattpocock: setup e dependências ocultas ----------------------------
   - { name: anvil-setup,           source: mattpocock, path: skills/engineering/setup-matt-pocock-skills, pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, docs-remap, tracker-profile, invocable], strip: [agents] }
-  - { name: anvil-grilling,        source: mattpocock, path: skills/productivity/grilling,              pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, ask-rounds], strip: [agents] }
+  - { name: anvil-grilling,        source: mattpocock, path: skills/productivity/grilling,              pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, ask-rounds, iron-grill], strip: [agents] }
   - { name: anvil-domain-modeling, source: mattpocock, path: skills/engineering/domain-modeling,        pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
   - { name: anvil-codebase-design, source: mattpocock, path: skills/engineering/codebase-design,        pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
 
