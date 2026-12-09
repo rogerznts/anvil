@@ -11,8 +11,19 @@ Last updated: {{LAST_UPDATED}}
 - **[QA](./qa/)** — estratégia de teste e gates
 - **[Security](./security/)** — registros das auditorias de segurança
 - **[Project](./project/plan.md)** — plano vivo e atualizações datadas
+- **[Layouts](./layouts/)** — catálogo visual: componentes e telas com preview
+- **[Meetings](./meetings/)** — atas, pautas e notas de reunião
+- **[Proposals](./proposals/)** — propostas comerciais e de projeto
+- **[Reports](./reports/)** — relatórios e análises
+- **[Processes](./processes/)** — processos e manuais de operação
+- **[Planning](./planning/)** — planejamento, metas e cronogramas
+- **[Presentations](./presentations/)** — apresentações e roteiros de slides
+- **[Finance](./finance/)** — orçamento, custos, fluxo de caixa e fechamentos
+- **[Marketing](./marketing/)** — campanhas, conteúdo e materiais de marca
+- **[People](./people/)** — equipe, papéis, contratação e desenvolvimento
 
-<!-- Linha de domínio cuja pasta não existe é OMITIDA, não deixada quebrada. -->
+<!-- Linha de domínio cuja pasta não existe é OMITIDA, não deixada quebrada.
+     Layouts e as nove corporativas também saem quando a pasta não tem nenhum .md. -->
 
 ## Roteiro
 

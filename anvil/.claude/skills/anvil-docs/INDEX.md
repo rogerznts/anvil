@@ -16,9 +16,30 @@ Só fale se encontrar link quebrado ou entrada obsoleta.
 
 1. **Carregar** [templates/docs-index.md](templates/docs-index.md).
 
-2. **Domínios base** — para cada um de `discovery/`, `prd/`, `architecture/`,
-   `ui/`, `qa/`, `security/`, `project/`: se a pasta não existe, **não gere o
-   link**. Índice que aponta para pasta ausente é pior que índice incompleto.
+2. **Domínios base** — para cada domínio da tabela: se a pasta não existe, **não
+   gere o link**. Índice que aponta para pasta ausente é pior que índice
+   incompleto. `layouts/` e as nove corporativas, de `meetings/` a `people/`,
+   também ficam sem link quando a pasta existe sem nenhum `.md`.
+
+   | domínio | o que guarda |
+   |---|---|
+   | `discovery/` | pesquisa, briefings, brainstorming |
+   | `prd/` | requisitos de produto |
+   | `architecture/` | desenho do sistema, glossário e ADRs |
+   | `ui/` | design system, fluxos, wireframes |
+   | `qa/` | estratégia de teste e gates |
+   | `security/` | registros das auditorias de segurança |
+   | `project/` | plano vivo e atualizações datadas |
+   | `layouts/` | catálogo visual do Iron: componentes e telas, cada item com `index.md` e `preview.html` |
+   | `meetings/` | atas, pautas e notas de reunião |
+   | `proposals/` | propostas comerciais e de projeto |
+   | `reports/` | relatórios e análises |
+   | `processes/` | processos e manuais de operação |
+   | `planning/` | planejamento, metas e cronogramas |
+   | `presentations/` | apresentações e roteiros de slides |
+   | `finance/` | orçamento, custos, fluxo de caixa e fechamentos |
+   | `marketing/` | campanhas, conteúdo e materiais de marca |
+   | `people/` | equipe, papéis, contratação e desenvolvimento |
 
 3. **Roteiro** — só quando `docs/specs/roadmap.md` existe. Sem ele, a seção
    não sai, nem o título: o índice fica como sem este passo. O estado de cada
@@ -82,7 +103,8 @@ Só fale se encontrar link quebrado ou entrada obsoleta.
 6. **Conteúdo por domínio** — para cada domínio, liste os `.md` em ordem
    alfabética, com o título tirado do primeiro `#` e uma descrição de uma ou duas
    linhas tirada do próprio conteúdo. `README.md` de domínio não entra na lista —
-   ele já é a descrição da pasta.
+   ele já é a descrição da pasta. `layouts/` ou pasta corporativa sem nenhum `.md`
+   não ganha seção, nem título.
 
 7. **Preservar o bloco custom.** Se `docs/index.md` já existir, leia o que está
    entre `<!-- custom -->` e `<!-- /custom -->` e reescreva idêntico no arquivo

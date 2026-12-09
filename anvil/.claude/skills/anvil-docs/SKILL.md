@@ -69,16 +69,30 @@ docs/
 ├── ui/                         ○  design system e fluxos duráveis
 ├── qa/                         ◆  checklist e evidências (anvil-browser-qa)
 ├── security/                   ◆  registros das auditorias de segurança (verbo `security`)
-└── project/                    ○  plano e atualizações datadas
+├── project/                    ○  plano e atualizações datadas
+├── layouts/                    ○  catálogo visual do Iron: componentes e telas, cada item com preview
+│
+├── meetings/                   ○  atas, pautas e notas de reunião
+├── proposals/                  ○  propostas comerciais e de projeto
+├── reports/                    ○  relatórios e análises
+├── processes/                  ○  processos e manuais de operação
+├── planning/                   ○  planejamento, metas e cronogramas
+├── presentations/              ○  apresentações e roteiros de slides
+├── finance/                    ○  orçamento, custos, fluxo de caixa e fechamentos
+├── marketing/                  ○  campanhas, conteúdo e materiais de marca
+└── people/                     ○  equipe, papéis, contratação e desenvolvimento
 ```
 
 **●** o `scaffold` cria · **◆** uma skill cria no primeiro uso · **○**
 reconhecido, mas nasce só quando algo for escrito ali.
 
-Os três domínios com `○` não têm skill que escreva neles. Pasta vazia com README
-prometendo um autor que não existe ensina quem lê a ignorar a árvore inteira —
-então eles não nascem antes de ter conteúdo. Continuam canônicos: o
+Os domínios com `○` não têm skill do anvil que escreva neles. Pasta vazia com
+README prometendo um autor que não existe ensina quem lê a ignorar a árvore
+inteira — então eles não nascem antes de ter conteúdo. Continuam canônicos: o
 `validate.sh docs-paths` não reclama deles quando aparecem.
+
+As nove pastas de `meetings/` a `people/` são as **corporativas**: uma por
+categoria corporativa de card do Iron, com o nome da pasta em inglês.
 
 Duas camadas espelhadas: **base**, que é a verdade do projeto hoje, e
 **por spec**, que é o escopo de uma mudança pendente.
@@ -96,6 +110,8 @@ Duas camadas espelhadas: **base**, que é a verdade do projeto hoje, e
 | `qa/` e `specs/{id}/qa/` | `anvil-browser-qa`, com checklist e evidências de testes no navegador |
 | `security/` | o verbo `security` desta skill, com o registro de cada execução da `anvil-security-audit`. A pasta nasce no primeiro registro |
 | `prd/` · `ui/` · `project/` | **ninguém.** São para o que você escrever à mão |
+| `layouts/` | o Catálogo visual do Iron, com um `index.md` e um `preview.html` por componente ou tela. Nenhuma skill do anvil escreve ali |
+| `meetings/` · `proposals/` · `reports/` · `processes/` · `planning/` · `presentations/` · `finance/` · `marketing/` · `people/` | **nenhuma skill do anvil.** Os cards corporativos do Iron gravam ali, e você pode escrever à mão |
 
 **Nenhuma skill autora PRD.** O modelo é o das skills de fluxo: a spec é a
 unidade e carrega suas próprias User Stories. Se você quiser uma camada de épico
@@ -171,8 +187,8 @@ confira o gatilho do `adopt`, em [Verbos](#verbos). Com gatilho, **pare e use
 
 1. Criar **só os quatro que têm escritor**: `architecture/adr/`, `discovery/`,
    `specs/archive/` e `agents/`. **Nunca sobrescrever** uma que já existe.
-   `prd/`, `ui/`, `qa/`, `security/` e `project/` não nascem agora — nascem
-   quando alguém escrever neles.
+   `prd/`, `ui/`, `qa/`, `security/`, `project/`, `layouts/` e as nove
+   corporativas não nascem agora — nascem quando alguém escrever neles.
 2. Cada pasta criada recebe um `README.md` curto dizendo quem escreve ali.
 3. Chamar o `anvil-setup` para escrever `docs/agents/issue-tracker.md` a partir
    do perfil em [templates/issue-tracker-anvil.md](templates/issue-tracker-anvil.md).
