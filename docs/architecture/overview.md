@@ -83,7 +83,9 @@ docs/
 │   │   ├── ui/                      fluxo desta mudança (anvil-grill)
 │   │   └── map.md                   wayfinder, quando usado
 │   └── archive/
-└── prd/  ui/  qa/  project/    ○  sem escritor; nascem sob demanda
+├── prd/  ui/  qa/  project/    ○  sem escritor; nascem sob demanda
+└── layouts/ e as nove corporativas, meetings/ … people/
+                                ○  do Iron; nascem sob demanda
 ```
 
 **●** o `scaffold` cria · **○** reconhecidos pelo `validate.sh`, mas nascem só
