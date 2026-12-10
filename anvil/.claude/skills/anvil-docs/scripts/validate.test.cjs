@@ -54,3 +54,40 @@ test("docs-paths warns about proposals, reports and planning, no longer domains"
     assert.equal(r.status, 1, name);
   }
 });
+
+// A project with the given domain files and a docs/index.md holding `index`.
+function indexed(t, files, index) {
+  const dir = project(t, files);
+  fs.writeFileSync(path.join(dir, "docs", "index.md"), index);
+  return dir;
+}
+
+const indexCoverage = (cwd) => spawnSync(BASH, [SCRIPT, "index-coverage"], { cwd, encoding: "utf8" });
+
+const subplans = ["project/plan.md", "project/subplans/plan-001.md", "project/subplans/plan-002.md"];
+
+test("index-coverage lists a subfolder document the index does not link", (t) => {
+  const r = indexCoverage(indexed(t, subplans, "- [Plano](./project/plan.md)\n- [Um](./project/subplans/plan-001.md)\n"));
+  assert.equal(r.stdout, "docs/project/subplans/plan-002.md\n");
+  assert.equal(r.status, 1);
+});
+
+test("index-coverage is clean when the index links every domain document", (t) => {
+  const index = "- [Plano](./project/plan.md)\n- [Um](./project/subplans/plan-001.md)\n\n[dois]: ./project/subplans/plan-002.md\n";
+  const r = indexCoverage(indexed(t, subplans, index));
+  assert.equal(r.stdout, "");
+  assert.equal(r.status, 0);
+});
+
+test("index-coverage does not take a folder link for its files", (t) => {
+  const r = indexCoverage(indexed(t, subplans, "- [Plano](./project/plan.md)\n- [Subplanos por spec](./project/subplans/)\n"));
+  assert.equal(r.stdout, "docs/project/subplans/plan-001.md\ndocs/project/subplans/plan-002.md\n");
+  assert.equal(r.status, 1);
+});
+
+test("index-coverage leaves out README.md, specs/ and agents/", (t) => {
+  const files = ["project/README.md", "project/subplans/README.md", "specs/001-feature-x/spec.md", "agents/issue-tracker.md"];
+  const r = indexCoverage(indexed(t, files, "# Índice\n"));
+  assert.equal(r.stdout, "");
+  assert.equal(r.status, 0);
+});

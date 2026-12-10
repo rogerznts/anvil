@@ -97,11 +97,15 @@ Só fale se encontrar link quebrado ou entrada obsoleta.
 5. **Specs arquivadas** — uma linha por pasta em `docs/specs/archive/*/`,
    ordenadas por número decrescente.
 
-6. **Conteúdo por domínio** — para cada domínio, liste os `.md` em ordem
-   alfabética, com o título tirado do primeiro `#` e uma descrição de uma ou duas
-   linhas tirada do próprio conteúdo. `README.md` de domínio não entra na lista —
-   ele já é a descrição da pasta. `layouts/` ou pasta corporativa sem nenhum `.md`
-   não ganha seção, nem título.
+6. **Conteúdo por domínio** — para cada domínio, liste todos os `.md` dele, os
+   de subpasta em qualquer nível inclusive, em ordem alfabética do caminho, um por
+   linha, com o caminho completo (`./project/subplans/plan-001.md`), o título
+   tirado do primeiro `#` e uma descrição de uma ou duas linhas tirada do próprio
+   conteúdo. Um link para uma subpasta não substitui os arquivos dela: a linha de
+   pasta que um índice anterior trazia sai na regeneração, e entram os arquivos.
+   `README.md` de qualquer pasta não entra na lista — ele já é a descrição da
+   pasta. `layouts/` ou pasta corporativa sem nenhum `.md` não ganha seção, nem
+   título.
 
 7. **Preservar o bloco custom.** Se `docs/index.md` já existir, leia o que está
    entre `<!-- custom -->` e `<!-- /custom -->` e reescreva idêntico no arquivo
@@ -109,8 +113,22 @@ Só fale se encontrar link quebrado ou entrada obsoleta.
 
 8. **Entradas obsoletas** — arquivo que estava no índice e não existe mais:
    **pergunte** antes de remover a linha. Pode ser arquivo movido, não deletado.
+   O link de subpasta que o passo 6 troca pelos arquivos dela não é entrada
+   obsoleta: sai sem pergunta.
 
-9. **Escrever**, com `Last updated` em ISO 8601 UTC.
+9. **Escrever**, com `Last updated` em ISO 8601 UTC. Depois, rode da raiz do
+   projeto:
+
+   ```bash
+   bash ~/.claude/skills/anvil-docs/scripts/validate.sh index-coverage
+   bash ~/.claude/skills/anvil-docs/scripts/validate.sh docs-paths --quiet
+   ```
+
+   O `index-coverage` imprime cada `.md` de domínio que nenhum link do índice
+   alcança pelo caminho do próprio arquivo, e sai `1` quando imprime algum.
+   Acrescente a linha de cada um, como no passo 6, e rode de novo até ele sair
+   `0`. O `docs-paths` é opcional: mostre as violações dele como aviso não
+   bloqueante.
 
 ## Regras
 
@@ -118,6 +136,3 @@ Só fale se encontrar link quebrado ou entrada obsoleta.
 - Caminho relativo começando com `./`.
 - **Idempotente** a menos do timestamp: rodar duas vezes seguidas não muda mais
   nada.
-- Opcionalmente rode
-  `bash ~/.claude/skills/anvil-docs/scripts/validate.sh docs-paths --quiet` e
-  mostre as violações como aviso não bloqueante.
