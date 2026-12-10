@@ -210,6 +210,10 @@ a raiz do `git`, ou o diretório corrente no caso do `find-dupes`.
 
 - `bash ~/.claude/skills/anvil-docs/scripts/validate.sh docs-paths` — as saídas
   declaradas ficam sob os domínios canônicos. Consultivo, não bloqueia.
+- `bash ~/.claude/skills/anvil-docs/scripts/validate.sh index-coverage` — cada
+  `.md` de domínio, de subpasta inclusive, que nenhum link do `docs/index.md`
+  alcança pelo caminho do arquivo. O verbo `index` roda no passo 9 e acrescenta
+  o que ele imprime.
 - `bash ~/.claude/skills/anvil-docs/scripts/validate.sh ship-ready [branch...]` —
   a spec do branch atual, e a de cada branch passado, está fechada (tickets
   `resolved`, sem caixa `- [ ]` aberta) **e arquivada**, lida do commit de cada um. É o que o hook de merge

@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # validate.sh — verificador da organização documental do anvil.
 #
-# Dois subcomandos, ambos com chamador real:
+# Três subcomandos, todos com chamador real:
 #
-#   ship-ready   a spec do branch atual, e a de cada branch passado, está
-#                fechada e arquivada  (hook de merge)
-#   docs-paths   as saídas ficam sob os domínios canônicos  (aviso do verbo index)
+#   ship-ready      a spec do branch atual, e a de cada branch passado, está
+#                   fechada e arquivada  (hook de merge)
+#   docs-paths      as saídas ficam sob os domínios canônicos  (aviso do verbo index)
+#   index-coverage  todo .md de domínio tem link no docs/index.md  (passo 9 do
+#                   verbo index)
 #
 # O verificador do mosk tinha oito subcomandos e 600 linhas. Cinco deles
 # (prerequisites, tasks-sync, self-check, fixtures, single-source) existiam para
@@ -228,6 +230,95 @@ cmd_docs_paths() {
     return 0
 }
 
+# --- index-coverage -----------------------------------------------------------
+
+# Os domínios que o verbo index lista um .md por linha (passos 2 e 6 do
+# INDEX.md): os canônicos, menos specs/, que tem as seções próprias, e agents/,
+# os perfis que as skills leem.
+INDEXED_DOMAINS='discovery prd architecture ui qa security project layouts meetings processes presentations finance marketing people'
+
+# Os alvos locais dos links do índice, um por linha, relativos à raiz do
+# projeto: links inline e definições de referência, sem âncora nem query,
+# decodificados e normalizados. Comentário HTML e bloco de código não têm link.
+# É a leitura do card Índice do Iron, para os dois darem o mesmo veredito.
+INDEX_LINKS_AWK='
+BEGIN { for (i = 1; i < 256; i++) hex[sprintf("%02X", i)] = sprintf("%c", i) }
+function decode(s,   out) {
+    out = ""
+    while (match(s, /%[0-9A-Fa-f][0-9A-Fa-f]/)) {
+        out = out substr(s, 1, RSTART - 1) hex[toupper(substr(s, RSTART + 1, 2))]
+        s = substr(s, RSTART + 3)
+    }
+    return out s
+}
+function normalize(t,   n, p, i, k, out, stack) {
+    n = split("docs/" t, p, "/"); k = 0
+    for (i = 1; i <= n; i++) {
+        if (p[i] == "" || p[i] == ".") continue
+        if (p[i] == "..") { if (k > 0) k--; continue }
+        stack[++k] = p[i]
+    }
+    out = stack[1]
+    for (i = 2; i <= k; i++) out = out "/" stack[i]
+    return out
+}
+function emit(t) {
+    if (substr(t, 1, 1) == "<") { t = substr(t, 2); sub(/>.*$/, "", t) }
+    if (t ~ /^[A-Za-z][A-Za-z0-9+.-]*:/ || substr(t, 1, 2) == "//") return
+    sub(/[#?].*$/, "", t)
+    if (t == "") return
+    t = decode(t)
+    if (substr(t, 1, 1) != "/") print normalize(t)
+}
+{
+    line = $0; out = ""
+    while (1) {
+        if (comment) {
+            e = index(line, "-->")
+            if (!e) { line = ""; break }
+            line = substr(line, e + 3); comment = 0
+        }
+        s = index(line, "<!--")
+        if (!s) break
+        out = out substr(line, 1, s - 1); line = substr(line, s + 4); comment = 1
+    }
+    line = out line
+    if (fence != "") { if (line ~ ("^(   |  | )?" fence "[ \t]*$")) fence = ""; next }
+    if (match(line, /^(   |  | )?(```|~~~)/)) { fence = substr(line, RSTART + RLENGTH - 3, 3); next }
+    if (match(line, /^(   |  | )?\[[^]]+\]:[ \t]*/)) {
+        t = substr(line, RSTART + RLENGTH)
+        if (substr(t, 1, 1) != "<") sub(/[ \t].*$/, "", t)
+        emit(t)
+    }
+    while (match(line, /\]\([ \t]*(<[^>]*>|[^) \t]+)/)) {
+        t = substr(line, RSTART, RLENGTH); line = substr(line, RSTART + RLENGTH)
+        sub(/^\]\([ \t]*/, "", t)
+        emit(t)
+    }
+}'
+
+# Imprime cada .md de domínio que nenhum link do docs/index.md alcança pelo
+# caminho do próprio arquivo, relativo à raiz do projeto. Link de pasta não
+# cobre os arquivos dela, e README.md de qualquer pasta descreve a pasta e não
+# entra. Sem índice, nada está coberto.
+cmd_index_coverage() {
+    local root linked domain
+    root="$(get_repo_root)" || { echo "não é um repositório git."; return 0; }
+    [ -d "$root/docs" ] || return 0
+    linked=""
+    [ -f "$root/docs/index.md" ] && linked="$(LC_ALL=C awk "$INDEX_LINKS_AWK" "$root/docs/index.md")"
+
+    (
+        cd "$root" || exit 0
+        for domain in $INDEXED_DOMAINS; do
+            [ -d "docs/$domain" ] || continue
+            find "docs/$domain" -name '.*' -prune -o -type f -name '*.md' ! -name README.md -print
+        done
+    ) | LC_ALL=C sort | grep -Fvx -f <(printf '%s\n' "$linked")
+    # O grep sai 0 quando imprime algum arquivo fora do índice.
+    [ "${PIPESTATUS[2]}" -ne 0 ]
+}
+
 # --- despacho -----------------------------------------------------------------
 
 usage() {
@@ -237,18 +328,21 @@ validate.sh <subcomando>
   ship-ready [branch...]  a spec do branch atual, e a de cada branch passado,
                           está fechada e arquivada (default)
   docs-paths [--quiet]    as saídas ficam sob os domínios canônicos
+  index-coverage          imprime cada .md de domínio sem link no docs/index.md
 
 ship-ready sai 1 quando há ticket sem `Status: resolved`, ticket resolved com
 caixa `- [ ]` aberta, ou quando a spec ainda
 não está sob docs/specs/archive/. Lê o commit de cada branch, o atual pelo HEAD:
 o que não foi commitado não conta. É o que o hook de merge lê. docs-paths é
-consultivo e nunca deve bloquear nada.
+consultivo e nunca deve bloquear nada. index-coverage sai 1 quando imprime algum
+arquivo: o verbo index acrescenta a linha de cada um ao índice.
 EOF
 }
 
 case "${1:-ship-ready}" in
     ship-ready)  [ $# -gt 0 ] && shift; cmd_ship_ready "$@" ;;
     docs-paths)  cmd_docs_paths "${2:-}" ;;
+    index-coverage) cmd_index_coverage ;;
     -h|--help)   usage ;;
     *)           echo "subcomando desconhecido: $1" >&2; usage >&2; exit 2 ;;
 esac
