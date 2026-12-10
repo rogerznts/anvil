@@ -84,7 +84,7 @@ docs/
 │   │   └── map.md                   wayfinder, quando usado
 │   └── archive/
 ├── prd/  ui/  qa/  project/    ○  sem escritor; nascem sob demanda
-└── layouts/ e as nove corporativas, meetings/ … people/
+└── layouts/ e as seis corporativas, meetings/ … people/
                                 ○  do Iron; nascem sob demanda
 ```
 

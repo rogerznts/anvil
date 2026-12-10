@@ -189,7 +189,7 @@ EOF
 
 # --- docs-paths ---------------------------------------------------------------
 
-CANONICAL='discovery prd architecture ui qa security project specs agents layouts meetings proposals reports processes planning presentations finance marketing people'
+CANONICAL='discovery prd architecture ui qa security project specs agents layouts meetings processes presentations finance marketing people'
 
 cmd_docs_paths() {
     local root quiet="${1:-}" violations=0 entry name

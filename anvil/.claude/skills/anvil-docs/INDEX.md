@@ -18,7 +18,7 @@ Só fale se encontrar link quebrado ou entrada obsoleta.
 
 2. **Domínios base** — para cada domínio da tabela: se a pasta não existe, **não
    gere o link**. Índice que aponta para pasta ausente é pior que índice
-   incompleto. `layouts/` e as nove corporativas, de `meetings/` a `people/`,
+   incompleto. `layouts/` e as seis corporativas, de `meetings/` a `people/`,
    também ficam sem link quando a pasta existe sem nenhum `.md`.
 
    | domínio | o que guarda |
@@ -32,10 +32,7 @@ Só fale se encontrar link quebrado ou entrada obsoleta.
    | `project/` | plano vivo e atualizações datadas |
    | `layouts/` | catálogo visual do Iron: componentes e telas, cada item com `index.md` e `preview.html` |
    | `meetings/` | atas, pautas e notas de reunião |
-   | `proposals/` | propostas comerciais e de projeto |
-   | `reports/` | relatórios e análises |
    | `processes/` | processos e manuais de operação |
-   | `planning/` | planejamento, metas e cronogramas |
    | `presentations/` | apresentações e roteiros de slides |
    | `finance/` | orçamento, custos, fluxo de caixa e fechamentos |
    | `marketing/` | campanhas, conteúdo e materiais de marca |

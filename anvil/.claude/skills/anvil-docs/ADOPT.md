@@ -49,8 +49,8 @@ Classifique cada entrada como **conforme** ou **não-conforme**:
 
 - Conforme: mora sob um domínio canônico (`discovery/`, `prd/`, `architecture/`,
   `ui/`, `qa/`, `security/`, `project/`, `specs/`, `agents/`, `layouts/` e as
-  nove corporativas: `meetings/`, `proposals/`, `reports/`, `processes/`,
-  `planning/`, `presentations/`, `finance/`, `marketing/`, `people/`), ou é
+  seis corporativas: `meetings/`, `processes/`, `presentations/`, `finance/`,
+  `marketing/`, `people/`), ou é
   `index.md`, ou é um `README.md` de domínio.
 - Não-conforme: tudo o mais — arquivo solto na raiz de `docs/`, monolito
   (`docs/prd.md`, `docs/architecture.md`), `docs/stories/`, `docs/epics/`, pasta
