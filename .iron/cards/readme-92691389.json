@@ -1,0 +1,13 @@
+{
+  "id": "readme-92691389",
+  "title": "Architecture",
+  "category": "architecture",
+  "view": "document",
+  "path": "docs/architecture/README.md",
+  "tabs": [
+    "docs/architecture/overview.md",
+    "docs/architecture/glossary.md"
+  ],
+  "rank": "z2",
+  "created": "2026-12-11"
+}

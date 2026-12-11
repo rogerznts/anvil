@@ -1,0 +1,13 @@
+{
+  "id": "readme-ab6ff0cc",
+  "title": "Project",
+  "category": "project",
+  "view": "document",
+  "path": "docs/project/README.md",
+  "tabs": [
+    "docs/project/plan.md",
+    "docs/project/acompanhamento.md"
+  ],
+  "rank": "z5",
+  "created": "2026-12-11"
+}

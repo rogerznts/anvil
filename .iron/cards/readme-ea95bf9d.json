@@ -1,0 +1,16 @@
+{
+  "id": "readme-ea95bf9d",
+  "title": "Discovery",
+  "category": "discovery",
+  "view": "document",
+  "path": "docs/discovery/README.md",
+  "tabs": [
+    "docs/discovery/adaptar-omp-ao-anvil.md",
+    "docs/discovery/bench-autonomo.md",
+    "docs/discovery/camadas-anvil-omp.md",
+    "docs/discovery/gate-sem-criterio-de-parada.md",
+    "docs/discovery/piloto-automatico-decisoes-do-grill.md"
+  ],
+  "rank": "z4",
+  "created": "2026-12-11"
+}
