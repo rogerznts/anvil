@@ -8,8 +8,11 @@ const test = require("node:test");
 const { gitBash, bashPath } = require("./git-bash.cjs");
 
 const SCRIPT = bashPath(path.join(__dirname, "iron-card.sh"));
-// On Windows, Git's bash, never WSL's; and git as a native path.
-const BASH = gitBash();
+// On Windows, Git's bash, never WSL's; and git as a native path. Elsewhere, the
+// absolute path of the PATH's bash: tests run the script with a reduced PATH.
+const BASH = process.platform === "win32"
+  ? gitBash()
+  : spawnSync("bash", ["-c", "command -v bash"], { encoding: "utf8" }).stdout.trim();
 if (!BASH) throw new Error("Git for Windows bash.exe not found: install Git for Windows or set ANVIL_BASH");
 const GIT = spawnSync(BASH, ["-c", process.platform === "win32" ? 'cygpath -w "$(command -v git)"' : "command -v git"], { encoding: "utf8" }).stdout.trim();
 const DOC = "docs/specs/001-feature-x/spec.md";
