@@ -1,0 +1,9 @@
+{
+  "id": "spec-dac71228",
+  "title": "007 — Migração lista o que está fora do git e edita o alvo de symlink no repositório",
+  "category": "specs",
+  "view": "document",
+  "path": "docs/specs/archive/007-extension-migration-out-of-git/spec.md",
+  "rank": "g",
+  "created": "2026-12-11"
+}
