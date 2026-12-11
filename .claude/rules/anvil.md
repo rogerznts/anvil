@@ -28,3 +28,25 @@ Lidos por `anvil-arena`, `anvil-swarm`, `anvil-interrogate` e `anvil-poteto`.
 - `cross-judge`: `opus`, `fable`, `sonnet`
 - `swarm workers`: `sonnet`
 - `interrogate reviewers`: `opus`, `sonnet`
+
+## Git
+
+branch base: main
+forge: github
+
+## Instalação do anvil
+
+O toolkit do anvil não vem no clone. Ele é instalado uma vez por usuário — em
+`~/.claude/`, `~/.agents/skills/` e `~/.omp/agent/` — e vale para todos os
+projetos da máquina; o projeto guarda só `.claude/rules/` e `docs/`. Sem a
+instalação, as skills e as diretivas do anvil não existem na sessão. Para
+instalar, de qualquer diretório:
+
+    TMP="$(mktemp -d)" && npx degit rogerznts/anvil/anvil "$TMP"
+    bash "$TMP/.claude/skills/anvil-update/scripts/reset-install.sh" --dry-run --from "$TMP"
+    bash "$TMP/.claude/skills/anvil-update/scripts/reset-install.sh" --from "$TMP"
+
+O segundo comando mostra o que entra e o que fica; o terceiro instala. Para
+trocar de versão depois, rode `/anvil-update`. No Windows, rode-os no Git Bash,
+ou instale do PowerShell com
+`irm https://raw.githubusercontent.com/rogerznts/anvil/main/install.ps1 | iex`.
