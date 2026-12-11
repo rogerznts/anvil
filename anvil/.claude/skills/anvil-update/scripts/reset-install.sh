@@ -27,7 +27,8 @@
 # uma linha `skill:` por skill e uma `agent:` por agente; o que está fora dele é
 # do usuário e fica.
 # O espelho sai do mesmo lock: um symlink por linha `skill:`, e o que o lock
-# deixou de listar sai.
+# deixou de listar sai. No Windows, o link é symlink nativo ou junction, e nunca
+# cópia.
 # A camada omp vem de .claude/skills/anvil-update/.omp-layer/ do payload e entra
 # quando há sinal de omp: o binário no PATH, ~/.omp/, ou uma linha `omp:` no lock.
 # A última torna a camada pegajosa: máquina sem omp a mantém. O lock ganha uma
@@ -150,6 +151,13 @@ U="$(cd "$HOME" && pwd)"
 # Apagar a origem seria catastrófico, e o erro é fácil de cometer com `--from ~`
 FROM_ABS="$(cd "$FROM" && pwd)"
 [ "$FROM_ABS" = "$U" ] && { echo "erro: --from aponta para \$HOME, que é o destino" >&2; exit 2; }
+
+# O Python 3 que de fato executa, pela regra única do find-python.sh do anvil-docs,
+# ao lado deste script no payload.
+. "$(dirname "${BASH_SOURCE[0]}")/../../anvil-docs/scripts/find-python.sh"
+# Git Bash, MSYS2 ou Cygwin: o espelho muda de mecanismo, e o relatório de
+# "sem Python" ganha o caminho do Windows.
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) WINDOWS=1 ;; *) WINDOWS=0 ;; esac
 
 LOCK="$U/.claude/anvil.lock"
 SKILLS="$U/.claude/skills"
@@ -354,13 +362,47 @@ classifica ""    "$novo"    "$possui"    "$disco"    existe_skill
 classifica "_ag" "$novo_ag" "$possui_ag" "$disco_ag" existe_agente
 
 substituidos_esp=""; orfaos_esp=""; alheios_esp=""; colisoes_esp=""; criados_esp=""; refeitos_esp=""
+# Na forma: o symlink relativo. No Windows, tambem o link absoluto para a skill
+# instalada, que e como o readlink do Git Bash devolve a junction,
+# /c/Users/<u>/.claude/skills/<nome>: sem isso, todo update refaria toda junction.
+na_forma() {  # <skill>
+    local alvo; alvo="$(readlink "$ESPELHO/$1")"
+    [ "$alvo" = "../../.claude/skills/$1" ] && return 0
+    [ "$WINDOWS" -eq 1 ] && [ "$(cygpath -m "$alvo")" = "$(cygpath -m "$SKILLS/$1")" ]
+}
+
+# No Windows, o `ln -s` do Git Bash sem winsymlinks copia o diretorio, e a copia
+# nao acompanha o update nem e reconhecida como nossa no seguinte. O link sai como
+# symlink nativo, que pede Modo de Desenvolvedor ou admin, ou como junction, que
+# nao pede nada; sem nenhum dos dois, nao sai link, e nunca copia. O teste roda num
+# diretorio temporario, fora do $HOME, no dry-run tambem.
+ln_nativo() {  # <alvo> <link>
+    MSYS="${MSYS:+$MSYS }winsymlinks:nativestrict" CYGWIN="${CYGWIN:+$CYGWIN }winsymlinks:nativestrict" \
+        ln -s "$1" "$2"
+}
+junction() {  # <alvo absoluto> <link>
+    MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' \
+        cmd /c mklink /J "$(cygpath -w "$2")" "$(cygpath -w "$1")" >/dev/null
+}
+mecanismo_espelho() {
+    local t; t="$(mktemp -d)"
+    mkdir "$t/alvo"
+    if ln_nativo alvo "$t/nativo" 2>/dev/null && [ -L "$t/nativo" ]; then echo symlink
+    elif junction "$t/alvo" "$t/junction" 2>/dev/null && [ -L "$t/junction" ]; then echo junction
+    else echo nenhum; fi
+    rm -f "$t/nativo" "$t/junction"
+    rm -rf "$t"
+}
+MECANISMO_ESP=""
+if [ "$WINDOWS" -eq 1 ] && [ "$raiz_espelho" -eq 1 ]; then MECANISMO_ESP="$(mecanismo_espelho)"; fi
+
 if [ "$raiz_espelho" -eq 1 ]; then
     classifica "_esp" "$novo" "$possui" "$disco_esp" nosso_espelho
 
     # Do symlink com nome de skill do payload, so o que aponta para outro lugar e
     # refeito; o que ja esta na forma fica como esta.
     for x in $substituidos_esp; do
-        if [ "$(readlink "$ESPELHO/$x")" != "../../.claude/skills/$x" ]; then
+        if ! na_forma "$x"; then
             refeitos_esp="$refeitos_esp$x"$'\n'
         fi
     done
@@ -409,12 +451,13 @@ elif bloco_atual | cmp -s - "$DIRETIVAS"; then estado_diretivas="em-dia"
 else estado_diretivas="substituido"; fi
 
 # A guarda de merge no ~/.claude/settings.json: a entrada e nossa pelo comando
-# exato. O python3 le e escreve o JSON; sem ele, ou com um settings que nao e um
+# exato. O Python 3 le e escreve o JSON; sem ele, ou com um settings que nao e um
 # objeto com hooks.PreToolUse em lista, o arquivo fica intocado e o relatorio avisa.
 SETTINGS="$U/.claude/settings.json"
 GUARDA_CMD='bash "$HOME/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh"'
+GUARDA_JSON='{"matcher": "Bash", "hooks": [{"type": "command", "command": "bash \"$HOME/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh\""}]}'
 guarda_settings() {  # <estado|escreve>
-    python3 - "$1" "$SETTINGS" "$GUARDA_CMD" <<'PYEOF'
+    roda_python - "$1" "$SETTINGS" "$GUARDA_CMD" <<'PYEOF'
 import json, os, sys
 modo, caminho, cmd = sys.argv[1:4]
 if not os.path.exists(caminho):
@@ -445,7 +488,7 @@ if estado != "em-dia":
 PYEOF
 }
 if [ ! -f "$FROM_ABS/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh" ]; then estado_guarda="sem-fonte"
-elif ! command -v python3 >/dev/null 2>&1; then estado_guarda="sem-python"
+elif ! acha_python; then estado_guarda="sem-python"
 else estado_guarda="$(guarda_settings estado)"; fi
 
 # O workz prepara os worktrees dos implementers. Presente no PATH, so a versao e
@@ -496,6 +539,11 @@ na_camada() { printf '%s' "$1" | sed 's|^\(.*\)$|    ~/.omp/agent/\1|'; }
 com_nome_novo() { sed -E 's/^  tea-(commit|open-pr|open-fast-pr|prune-branches)$/& — agora anvil-\1/'; }
 
 echo "reset-install: $FROM_ABS -> $U (instalação de usuário)"
+# No WSL, o HOME e o do Linux. Claude Code dentro do WSL e uso legitimo, entao so
+# avisa: o Claude Code e o omp nativos do Windows nao leem esta instalacao.
+if grep -qi microsoft /proc/version 2>/dev/null; then
+    echo "ATENÇÃO, WSL: o destino é o HOME do Linux, $U, e não o C:\\Users\\<usuário> do Windows; o Claude Code e o omp nativos do Windows não leem esta instalação. Para eles, instale pelo Git Bash ou pelo install.ps1."
+fi
 [ "$DRY" -eq 1 ] && echo "(dry-run: nada foi alterado)"
 echo
 echo "skills em ~/.claude/skills e agentes em ~/.claude/agents:"
@@ -512,7 +560,12 @@ for p in .claude/settings.local.json .claude/rules .omp/agent/config.yml; do
 done
 echo "  o resto de ~/.claude, ~/.agents e ~/.omp, fora do que está listado aqui"
 if [ "$raiz_espelho" -eq 1 ]; then
-    echo "espelho em ~/.agents/skills, symlinks para ~/.claude/skills:"
+    case "$MECANISMO_ESP" in
+        "")       echo "espelho em ~/.agents/skills, symlinks para ~/.claude/skills:" ;;
+        symlink)  echo "espelho em ~/.agents/skills, links para ~/.claude/skills por symlink nativo do Windows:" ;;
+        junction) echo "espelho em ~/.agents/skills, links para ~/.claude/skills por junction (o symlink nativo do Windows pede Modo de Desenvolvedor ou admin):" ;;
+        nenhum)   echo "ATENÇÃO, espelho em ~/.agents/skills: nem symlink nativo nem junction funcionam aqui; os links novos e refeitos abaixo NÃO serão criados, nunca cópia, e o Codex e o omp não verão essas skills:" ;;
+    esac
     echo "  symlinks novos ($(conta "$criados_esp")):"; espelho "$criados_esp"
     echo "  symlinks refeitos, apontavam para outro lugar ($(conta "$refeitos_esp")):"; espelho "$refeitos_esp"
     echo "  órfãos, serão REMOVIDOS ($(conta "$orfaos_esp")):"; espelho "$orfaos_esp"
@@ -557,7 +610,12 @@ case "$estado_guarda" in
     arquivo-novo) echo "guarda de merge em ~/.claude/settings.json: o arquivo não existe e será criado com o hook PreToolUse/Bash" ;;
     nova)         echo "guarda de merge em ~/.claude/settings.json: hook PreToolUse/Bash novo; o resto do arquivo fica" ;;
     em-dia)       echo "guarda de merge em ~/.claude/settings.json: hook em dia" ;;
-    *)            echo "ATENÇÃO, guarda de merge: ~/.claude/settings.json fica intocado ($([ "$estado_guarda" = sem-python ] && echo "sem python3 para editá-lo" || echo "não é um objeto JSON com hooks.PreToolUse em lista")); registre à mão o hook PreToolUse/Bash com o comando: $GUARDA_CMD" ;;
+    *)            echo "ATENÇÃO, guarda de merge: ~/.claude/settings.json fica intocado ($([ "$estado_guarda" = sem-python ] && echo "sem python3 para editá-lo" || echo "não é um objeto JSON com hooks.PreToolUse em lista")); registre à mão o hook PreToolUse/Bash com o comando: $GUARDA_CMD"
+                  if [ "$estado_guarda" = sem-python ] && [ "$WINDOWS" -eq 1 ]; then
+                      echo "  sem Python 3$(dica_python)."
+                      echo "  À mão, acrescente esta entrada à lista hooks.PreToolUse do ~/.claude/settings.json: $GUARDA_JSON"
+                      echo "  Sem o arquivo, crie-o com: {\"hooks\": {\"PreToolUse\": [$GUARDA_JSON]}}"
+                  fi ;;
 esac
 case "$estado_workz" in
     presente) echo "workz: presente, ${versao_workz:-versão não informada}" ;;
@@ -612,15 +670,28 @@ if [ -n "$novo_ag" ]; then
     done
 fi
 
-# Espelho: so symlink sai ou e refeito; o novo so e criado onde nao ha entrada nenhuma
+# Espelho: so symlink sai ou e refeito; o novo so e criado onde nao ha entrada nenhuma.
+# No Windows, o link sai pelo mecanismo do teste; o que falha fica de fora e vai
+# para o relatorio, sem abortar. Sem mecanismo, nada e refeito nem criado.
+falhos_esp=""
+liga_espelho() {  # <skill>
+    case "$MECANISMO_ESP" in
+        "")       ln -s "../../.claude/skills/$1" "$ESPELHO/$1" ;;
+        symlink)  ln_nativo "../../.claude/skills/$1" "$ESPELHO/$1" 2>/dev/null ||
+                      junction "$SKILLS/$1" "$ESPELHO/$1" 2>/dev/null || falhos_esp="$falhos_esp$1"$'\n' ;;
+        junction) junction "$SKILLS/$1" "$ESPELHO/$1" 2>/dev/null || falhos_esp="$falhos_esp$1"$'\n' ;;
+    esac
+}
 for x in $orfaos_esp; do rm -f "${ESPELHO:?}/$x"; done
-for x in $refeitos_esp; do
-    rm -f "${ESPELHO:?}/$x"
-    ln -s "../../.claude/skills/$x" "$ESPELHO/$x"
-done
-if [ -n "$criados_esp" ]; then
-    mkdir -p "$ESPELHO"
-    for x in $criados_esp; do ln -s "../../.claude/skills/$x" "$ESPELHO/$x"; done
+if [ "$MECANISMO_ESP" != nenhum ]; then
+    for x in $refeitos_esp; do
+        rm -f "${ESPELHO:?}/$x"
+        liga_espelho "$x"
+    done
+    if [ -n "$criados_esp" ]; then
+        mkdir -p "$ESPELHO"
+        for x in $criados_esp; do liga_espelho "$x"; done
+    fi
 fi
 
 # Camada omp: o orfao sai, e a pasta que ele deixa vazia tambem, ate ~/.omp/agent,
@@ -683,3 +754,7 @@ fi
 echo
 echo "pronto. $(conta "$novo") skills e $(conta "$novo_ag") agentes instalados em ~/.claude, $(conta "$orfaos$orfaos_ag") órfão(s) removido(s)."
 if [ -n "$resultado_workz" ]; then echo "$resultado_workz"; fi
+if [ -n "$falhos_esp" ]; then
+    echo "ATENÇÃO, espelho: o link de $(conta "$falhos_esp") skill(s) não pôde ser criado em ~/.agents/skills, e o Codex e o omp não as verão:"
+    espelho "$falhos_esp"
+fi

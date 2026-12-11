@@ -32,6 +32,44 @@ quando acha arquivo gerado pesando no diff da revisão. Sem instalação de usu�
 ele mesmo a faz, com o mesmo dry-run. Para trocar de versão, `/anvil-update`, de
 qualquer diretório: um update atualiza todos os projetos da máquina de uma vez.
 
+### Windows
+
+Os scripts do anvil são bash, e no Windows o bash é o do **Git for Windows**, o
+mesmo que o Claude Code nativo exige. Rode os três comandos acima num terminal
+**Git Bash**. O `bash` chamado do PowerShell, do cmd ou de outro programa é, com o
+WSL instalado, o `C:\Windows\System32\bash.exe`: ele instala no HOME do Linux, que
+o Claude Code e o omp do Windows não leem, e o relatório avisa com
+`ATENÇÃO, WSL`.
+
+Do PowerShell, o `install.ps1` faz o mesmo sem Node: acha o Git Bash, confere o
+Python, baixa o payload, mostra o dry-run, pede confirmação e instala.
+
+```powershell
+irm https://raw.githubusercontent.com/rogerznts/anvil/main/install.ps1 | iex
+```
+
+No Git Bash sem Node, troque o `npx degit` do primeiro comando por:
+
+```bash
+TMP="$(mktemp -d)"; STAGE="$(mktemp -d)"
+curl -fsSL https://codeload.github.com/rogerznts/anvil/tar.gz/HEAD | tar -xz -C "$STAGE"
+cp -a "$STAGE"/*/anvil/. "$TMP"/ && rm -rf "$STAGE"
+```
+
+O que muda no Windows:
+
+- **Python 3.** A guarda de merge entra no `~/.claude/settings.json` pelo Python,
+  e o atalho da Microsoft Store (`WindowsApps\python3.exe`) não conta. Sem Python,
+  `winget install Python.Python.3.12`; o relatório diz o JSON para registrar o
+  hook à mão.
+- **Espelho.** Cada entrada de `~/.agents/skills` é symlink nativo, com o Modo de
+  Desenvolvedor ligado ou como admin, ou junction, sem ele. Nunca cópia; o dry-run
+  diz qual mecanismo vai usar. Instalação feita antes desta versão deixou cópias
+  de diretório ali: o reset as lista como colisão e não as toca. Apague as que o
+  `diff -r` contra `~/.claude/skills/<nome>` mostrar iguais e rode o reset de novo.
+- **Guarda no omp.** O hook do omp chama o `bash.exe` do Git, não o do `PATH`. Num
+  Git fora do lugar padrão, aponte a variável `ANVIL_BASH` para ele.
+
 ---
 
 ## A regra que governa tudo

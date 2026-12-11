@@ -5,9 +5,13 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const test = require("node:test");
 
-const SCRIPT = path.join(__dirname, "validate.sh");
-const BASH = spawnSync("bash", ["-c", "command -v bash"], { encoding: "utf8" }).stdout.trim();
-const GIT = spawnSync("bash", ["-c", "command -v git"], { encoding: "utf8" }).stdout.trim();
+const { gitBash, bashPath } = require("./git-bash.cjs");
+
+const SCRIPT = bashPath(path.join(__dirname, "validate.sh"));
+// On Windows, Git's bash, never WSL's; and git as a native path.
+const BASH = gitBash();
+if (!BASH) throw new Error("Git for Windows bash.exe not found: install Git for Windows or set ANVIL_BASH");
+const GIT = spawnSync(BASH, ["-c", process.platform === "win32" ? 'cygpath -w "$(command -v git)"' : "command -v git"], { encoding: "utf8" }).stdout.trim();
 const CORPORATE = ["meetings", "processes", "presentations", "finance", "marketing", "people"];
 // Corporate folders the anvil accepted in v0.25.0 and Iron dropped as card categories.
 const RETIRED = ["proposals", "reports", "planning"];

@@ -34,6 +34,9 @@
 #            consumidor confere o base
 set -u
 
+# O Python 3 que de fato executa, pela regra única do find-python.sh, ao lado.
+. "$(dirname "${BASH_SOURCE[0]}")/find-python.sh"
+
 RULES=.claude/rules/anvil.md
 SECTION="na seção \`## Git\` de $RULES"
 
@@ -198,11 +201,11 @@ tea_login() {
     local json rows m name url ssh n=0 matches="" seen=""
     command -v tea >/dev/null 2>&1 || {
         add_refusal login "o forge é gitea, e o tea não está no PATH: instale-o e crie o login com \`tea login add --name <nome> --url https://$host\`"; return; }
-    command -v python3 >/dev/null 2>&1 || {
-        add_refusal login "o forge é gitea, e falta o python3 para ler o \`tea login list --output json\`"; return; }
+    acha_python || {
+        add_refusal login "o forge é gitea, e falta o python3 para ler o \`tea login list --output json\`$(dica_python)"; return; }
     json="$(tea login list --output json 2>/dev/null)" || {
         add_refusal login "o \`tea login list --output json\` falhou: $(tea login list --output json 2>&1 >/dev/null | sed -n 1p)"; return; }
-    rows="$(printf '%s' "$json" | python3 -c '
+    rows="$(printf '%s' "$json" | roda_python -c '
 import json, sys
 from urllib.parse import urlsplit
 try:

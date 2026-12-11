@@ -5,9 +5,13 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const test = require("node:test");
 
-const SCRIPT = path.join(__dirname, "iron-card.sh");
-const BASH = spawnSync("bash", ["-c", "command -v bash"], { encoding: "utf8" }).stdout.trim();
-const GIT = spawnSync("bash", ["-c", "command -v git"], { encoding: "utf8" }).stdout.trim();
+const { gitBash, bashPath } = require("./git-bash.cjs");
+
+const SCRIPT = bashPath(path.join(__dirname, "iron-card.sh"));
+// On Windows, Git's bash, never WSL's; and git as a native path.
+const BASH = gitBash();
+if (!BASH) throw new Error("Git for Windows bash.exe not found: install Git for Windows or set ANVIL_BASH");
+const GIT = spawnSync(BASH, ["-c", process.platform === "win32" ? 'cygpath -w "$(command -v git)"' : "command -v git"], { encoding: "utf8" }).stdout.trim();
 const DOC = "docs/specs/001-feature-x/spec.md";
 const CREATED = '{"result":"created","id":"x-1a2b3c4d"}';
 const NOT_CREATED = /card do Iron não criado.*o Importar do Iron cobre depois/;
@@ -29,9 +33,13 @@ function fakeState(root, { exitCode = 0 } = {}) {
   return root;
 }
 
+// The arguments the fake script got. On Windows, git hands the project root as
+// C:/..., the same folder Node writes as C:\...
 const calls = (state) => {
   const file = path.join(state, "calls.json");
-  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+  if (!fs.existsSync(file)) return null;
+  const args = JSON.parse(fs.readFileSync(file, "utf8"));
+  return process.platform === "win32" ? [path.win32.normalize(args[0]), ...args.slice(1)] : args;
 };
 
 function sandbox(t, { iron = true } = {}) {
@@ -114,7 +122,9 @@ test("without node exits 0 with the not-created line", (t) => {
   const state = fakeState(path.join(dir, "state"));
   const bin = path.join(dir, "bin");
   fs.mkdirSync(bin);
-  fs.symlinkSync(GIT, path.join(bin, "git"));
+  // Git's bash.exe on Windows puts its own bin folders, git included, on the PATH,
+  // and a symlink there needs Developer Mode.
+  if (process.platform !== "win32") fs.symlinkSync(GIT, path.join(bin, "git"));
   const r = run(project, [DOC], { HOME: home, IRON_STATE: state, PATH: bin });
   assert.equal(r.status, 0);
   assert.match(r.stdout, NOT_CREATED);

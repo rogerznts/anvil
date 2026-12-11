@@ -99,6 +99,24 @@ Ela também registra a guarda de merge no `~/.claude/settings.json`, como uma
 entrada a mais em `hooks.PreToolUse`, sem tocar o resto do arquivo. O passo 8
 confere que ela dispara.
 
+**No Windows**, os scripts rodam no bash do Git for Windows. Antes do primeiro
+bloco, rode `uname -s; command -v bash`: fora do Git Bash (`MINGW64_NT-…` com
+`/usr/bin/bash`), o `bash` do `PATH` costuma ser o `System32\bash.exe` do WSL, que
+instala no HOME do Linux. Nesse caso, troque cada `bash` desta seção por
+`"$GITBASH"`, com `GITBASH="$(git --exec-path)/../../../bin/bash.exe"`. Sem `npx`,
+baixe o payload pelo tarball, no lugar do `npx degit`:
+
+```bash
+STAGE="$(mktemp -d)"
+curl -fsSL https://codeload.github.com/rogerznts/anvil/tar.gz/HEAD | tar -xz -C "$STAGE"
+cp -a "$STAGE"/*/anvil/. "$TMP"/ && rm -rf "$STAGE"
+```
+
+No dry-run, o espelho sai por symlink nativo, com o Modo de Desenvolvedor, ou por
+junction, sem ele, e a guarda de merge pede um Python 3 que execute: o atalho da
+Microsoft Store não conta, e o `ATENÇÃO` diz o `winget install` e o JSON para
+registrar o hook à mão. Repasse as duas linhas ao usuário.
+
 ### Projeto instalado do jeito antigo
 
 A instalação antiga copiava o toolkit para o projeto: skills, agentes, lock,
@@ -332,7 +350,9 @@ instalar, de qualquer diretório:
     bash "$TMP/.claude/skills/anvil-update/scripts/reset-install.sh" --from "$TMP"
 
 O segundo comando mostra o que entra e o que fica; o terceiro instala. Para
-trocar de versão depois, rode `/anvil-update`.
+trocar de versão depois, rode `/anvil-update`. No Windows, rode-os no Git Bash,
+ou instale do PowerShell com
+`irm https://raw.githubusercontent.com/rogerznts/anvil/main/install.ps1 | iex`.
 ```
 
 A seção de worktrees do `anvil.md` liga o [workz](https://github.com/rohansx/workz)
