@@ -17,7 +17,7 @@ projetos da máquina de uma vez. O destino é o diretório do usuário:
 | skills do payload | `~/.claude/skills/` |
 | agentes do payload | `~/.claude/agents/` |
 | lock de usuário | `~/.claude/anvil.lock`, ao lado das skills |
-| espelho | `~/.agents/skills/`, um symlink por skill, lido pelo Codex e pelo omp |
+| espelho | `~/.agents/skills/`, um symlink por skill, lido pelo Codex e pelo omp; no Windows, symlink nativo ou junction |
 | camada omp | `~/.omp/agent/{skills,rules,agents,hooks/pre}` |
 | diretivas | o bloco `ANVIL:DIRECTIVES` do `~/.claude/CLAUDE.md` e, no omp, a rule `~/.omp/agent/rules/anvil-directives.md` |
 | guarda de merge | no Claude Code, um hook `PreToolUse`/`Bash` no `~/.claude/settings.json` que chama o `guard-spec-merge.sh` das skills instaladas; no omp, o hook da camada |
@@ -68,7 +68,8 @@ da máquina, mas só age em projeto anvil — o que tem `.claude/rules/anvil.md`
 `Bash` com o comando `bash "$HOME/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh"`,
 e só ela: a entrada é achada por esse comando, rodar de novo não a duplica, e o
 resto do arquivo fica. Settings que não é um objeto JSON com `hooks.PreToolUse` em
-lista, ou máquina sem `python3`, deixa o arquivo intocado, e o dry-run diz o
+lista, ou máquina sem um Python 3 que execute — `python3`, `python` ou `py -3`; o
+atalho da Microsoft Store não conta —, deixa o arquivo intocado, e o dry-run diz o
 comando para registrar à mão. No omp, a guarda é o hook da camada em
 `~/.omp/agent/hooks/pre/`.
 
@@ -94,6 +95,42 @@ pelo lock.
 
 Sem lock, é a primeira instalação de usuário: nada é do anvil, nada é apagado, e
 toda skill ou agente do payload que já estiver em `~/.claude/` sai como colisão.
+
+## Windows
+
+Os scripts são bash, e no Windows o bash certo é o do Git for Windows. O `bash`
+do `PATH` fora do Git Bash — no omp, no PowerShell, no cmd — costuma ser o
+`C:\Windows\System32\bash.exe` do WSL, que não acha o `$TMP` do Windows ou instala
+no HOME do Linux, que o Claude Code e o omp do Windows não leem. Antes do passo 1:
+
+```bash
+uname -s; command -v bash
+```
+
+- `MINGW64_NT-…` ou `MSYS_NT-…`, com o `bash` do Git (`/usr/bin/bash`): siga o
+  fluxo como está.
+- Outro shell, ou `bash` em `System32` ou `WindowsApps`: rode cada `bash` deste
+  fluxo pelo do Git, `"$GITBASH"`, com
+  `GITBASH="$(git --exec-path)/../../../bin/bash.exe"`.
+- `Linux`, com `microsoft` no `/proc/version`: é o WSL, e o relatório abre com
+  `ATENÇÃO, WSL`. Claude Code dentro do WSL é uso legítimo; se a instalação é para
+  o Windows, pare e diga isso ao usuário.
+
+Sem `npx`, que o instalador nativo do Claude Code não traz, o passo 1 baixa o
+payload pelo tarball:
+
+```bash
+TMP="$(mktemp -d)"; STAGE="$(mktemp -d)"
+curl -fsSL https://codeload.github.com/rogerznts/anvil/tar.gz/HEAD | tar -xz -C "$STAGE"
+cp -a "$STAGE"/*/anvil/. "$TMP"/ && rm -rf "$STAGE"
+```
+
+No dry-run, o bloco do espelho diz o mecanismo: symlink nativo, com o Modo de
+Desenvolvedor ou admin; junction, sem ele; ou um `ATENÇÃO` quando nenhum dos dois
+funciona, e então nenhum link é criado — nunca cópia. Instalação Windows anterior
+a esta versão deixou cópias de diretório no espelho, que saem como colisão: o
+passo 3 as trata. Sem Python 3, o `ATENÇÃO` da guarda traz o `winget install` e o
+JSON para registrar o hook à mão.
 
 ## Fluxo
 

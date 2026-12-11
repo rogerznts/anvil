@@ -112,10 +112,13 @@ DECISAO="verifica"
 # conferida. `\n` e `\t` do JSON viram espaço para não grudarem no nome.
 ALVOS="$(printf '%s' "$INPUT" | sed 's/\\[nt]/ /g' |
     grep -oE '([A-Za-z0-9._-]+/)*[a-z]+/[0-9]{3}-[A-Za-z0-9._/-]*')"
-if command -v python3 >/dev/null 2>&1; then
+# O Python 3 que de fato executa, pela regra única do find-python.sh, ao lado.
+# Carregado só aqui, depois do filtro barato: o teste custa um processo.
+. "$(dirname "${BASH_SOURCE[0]}")/find-python.sh"
+if acha_python; then
     # shellcheck disable=SC2016  # as aspas simples sao deliberadas: o shell nao
     # deve expandir nada dentro do codigo Python.
-    SAIDA="$(printf '%s' "$INPUT" | python3 -c '
+    SAIDA="$(printf '%s' "$INPUT" | roda_python -c '
 import json, re, shlex, sys
 
 def bail():

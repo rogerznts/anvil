@@ -80,6 +80,10 @@ done
 [ "$KS" -eq "$KA" ] || { echo "erro: --keep-skills e --keep-agents vão juntos, com \"\" no que não tem nada do usuário" >&2; exit 2; }
 ANSWERED=$KS
 
+# O Python 3 que de fato executa, pela regra única do find-python.sh do anvil-docs,
+# ao lado deste script no payload.
+. "$(dirname "${BASH_SOURCE[0]}")/../../anvil-docs/scripts/find-python.sh"
+
 # Listas de um nome por linha: o for divide só em quebra de linha e não expande glob
 IFS=$'\n'; set -f
 
@@ -145,7 +149,7 @@ markers_ok() {
 # o settings que fica vazio sai inteiro. O resto do conteúdo fica, regravado com
 # indentação de 2 espaços.
 settings_guard() {  # <state|write> -> none | entry | file | invalid
-    python3 - "$1" "$SETTINGS" "$GUARD_REF" <<'PYEOF'
+    roda_python - "$1" "$SETTINGS" "$GUARD_REF" <<'PYEOF'
 import json, os, sys
 mode, path, ref = sys.argv[1:4]
 try:
@@ -311,8 +315,8 @@ settings_state="none"
 if [ "$guard_in_settings" -eq 1 ] && [ "$settings_out" -eq 1 ]; then
     behind_link="${behind_link}.claude/settings.json, a entrada do hook que chama $GUARD_REF"$'\n'
 elif [ "$guard_in_settings" -eq 1 ]; then
-    command -v python3 >/dev/null 2>&1 ||
-        { echo "erro: sem python3 para tirar do $(shown "$settings_rel" "$settings_link") a entrada que chama $GUARD_REF — tire-a à mão e rode de novo" >&2; exit 2; }
+    acha_python ||
+        { echo "erro: sem python3 para tirar do $(shown "$settings_rel" "$settings_link") a entrada que chama $GUARD_REF — tire-a à mão e rode de novo$(dica_python)" >&2; exit 2; }
     settings_state="$(settings_guard state)"
     [ "$settings_state" != invalid ] ||
         { echo "erro: $(shown "$settings_rel" "$settings_link") não é JSON válido — conserte-o, ou tire à mão a entrada que chama $GUARD_REF, e rode de novo" >&2; exit 2; }

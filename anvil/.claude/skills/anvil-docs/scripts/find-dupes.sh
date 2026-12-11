@@ -17,13 +17,17 @@
 # e continua sendo do agente — mas agora ele lê uma lista em vez de precisar
 # reparar sozinho.
 #
-# Sai 1 quando acha candidato, 0 quando não acha.
+# Sai 1 quando acha candidato, 0 quando não acha, 2 sem Python 3.
 
 set -uo pipefail
 DIR="${1:-docs}"
 [ -d "$DIR" ] || { echo "nada a checar: $DIR não existe"; exit 0; }
 
-python3 - "$DIR" <<'PY'
+# O Python 3 que de fato executa, pela regra única do find-python.sh, ao lado.
+. "$(dirname "${BASH_SOURCE[0]}")/find-python.sh"
+acha_python || { echo "erro: sem python3 para comparar os arquivos$(dica_python)" >&2; exit 2; }
+
+roda_python - "$DIR" <<'PY'
 import hashlib, os, re, sys
 from collections import defaultdict
 

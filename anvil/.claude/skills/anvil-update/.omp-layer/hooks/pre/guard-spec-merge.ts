@@ -9,7 +9,12 @@
 //
 // Só age em projeto anvil, o que tem a rule .claude/rules/anvil.md que o boot
 // escreve: fora dele, deixa passar sem dizer nada. Num projeto anvil, a guarda
-// ausente da instalação de usuário é aviso, nunca passagem silenciosa.
+// ausente da instalação de usuário, o bash que não se acha ou que não roda são
+// aviso, nunca passagem silenciosa.
+//
+// O bash vem do git-bash.cjs da instalação de usuário, ao lado da guarda: fora do
+// Windows, o do PATH; no Windows, o do Git for Windows, porque o do PATH costuma
+// ser o do WSL, que não acha o script e nunca bloquearia nada.
 //
 // Só o tool `bash` é interceptado: comando disparado pelo `eval` escapa, como
 // escapa do hook do Claude o que não passa pelo Bash.
@@ -18,12 +23,14 @@
 // o próximo update a reescreve.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import type { HookAPI, HookContext } from "@oh-my-pi/pi-coding-agent/extensibility/hooks";
 
-// O script da instalação de usuário, relativo ao HOME
+// O script da instalação de usuário e o resolvedor do bash, relativos ao HOME
 const GUARDA = ".claude/skills/anvil-docs/scripts/guard-spec-merge.sh";
+const GIT_BASH = ".claude/skills/anvil-docs/scripts/git-bash.cjs";
 const MARCADOR = ".claude/rules/anvil.md";
 
 function avisa(ctx: HookContext, mensagem: string) {
@@ -42,16 +49,28 @@ export default function guardSpecMerge(pi: HookAPI): void {
 		if (!existsSync(join(raiz, MARCADOR))) return;
 
 		const guarda = join(homedir(), GUARDA);
-		if (!existsSync(guarda)) {
-			return avisa(ctx, `guarda de merge desligada: ${guarda} não existe, e nenhum git merge nem PR do gh ou do tea deste projeto é verificado. Reinstale o anvil com /anvil-update.`);
+		const resolvedor = join(homedir(), GIT_BASH);
+		for (const f of [guarda, resolvedor]) {
+			if (!existsSync(f)) {
+				return avisa(ctx, `guarda de merge desligada: ${f} não existe, e nenhum git merge nem PR do gh ou do tea deste projeto é verificado. Reinstale o anvil com /anvil-update.`);
+			}
 		}
 
-		const r = spawnSync("bash", [guarda], {
+		const { gitBash, bashPath } = createRequire(import.meta.url)(resolvedor);
+		const bash: string | null = gitBash();
+		if (!bash) {
+			return avisa(ctx, "guarda de merge desligada: o bash.exe do Git for Windows não foi achado (nem por ANVIL_BASH, nem por `git --exec-path`, nem em %ProgramFiles%\\Git\\bin), e nenhum git merge nem PR do gh ou do tea deste projeto é verificado. Instale o Git for Windows, ou aponte ANVIL_BASH para o bash.exe dele.");
+		}
+
+		const r = spawnSync(bash, [bashPath(guarda)], {
 			cwd: raiz,
 			input: JSON.stringify({ tool_name: "Bash", tool_input: { command } }),
 			env: { ...process.env, CLAUDE_PROJECT_DIR: raiz },
 			encoding: "utf8",
 		});
+		if (r.error || r.status === null) {
+			return avisa(ctx, `guarda de merge não rodou (${r.error ? r.error.message : `sinal ${r.signal}`}, com ${bash}): este comando passa sem verificação.`);
+		}
 		if (r.status === 2) return { block: true, reason: r.stderr.trim() };
 		if (r.status !== 0 && r.stderr.trim()) return avisa(ctx, r.stderr.trim());
 	});

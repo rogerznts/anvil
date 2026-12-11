@@ -43,15 +43,18 @@ falha() {
     exit 1
 }
 
+# O Python 3 que de fato executa, pela regra única do find-python.sh, ao lado.
+. "$(dirname "${BASH_SOURCE[0]}")/find-python.sh"
+
 exige_python() {
-    command -v python3 >/dev/null 2>&1 ||
-        falha "python3 nao encontrado no PATH — e ele que le o JSON do Claude Code."
+    acha_python ||
+        falha "python3 nao encontrado no PATH — e ele que le o JSON do Claude Code.$(dica_python)"
 }
 
 # Lê o JSON do stdin e imprime o campo pedido. `create` quer o nome; `remove`, o
 # caminho. Sai 1 com o JSON inválido ou sem o campo.
 campo_json() {
-    python3 -c '
+    roda_python -c '
 import json, os, sys
 try:
     dados = json.load(sys.stdin)
