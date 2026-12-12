@@ -27,7 +27,7 @@ Toda mudança tem uma restrição: o `anvil-to-spec`, o `anvil-to-tickets` e o `
 **Verificação no app**
 
 - A checklist do `anvil-browser-qa`, em `docs/specs/<id>/qa/browser-checklist.md`, é a **única lista de verificação da spec** e o mapa da funcionalidade. O `anvil-browser-qa` sempre escreve ali e, quando a checklist já existe, atualiza a mesma lista em vez de abrir outra. Ela vai junto quando a spec é arquivada. O `anvil-to-spec` e o `anvil-to-tickets` não mudam.
-- O perfil `docs/agents/verification.md` ganha a seção **Verificação no app**. Ela diz como subir o app isolado, conferir que subiu, operar, provar e limpar. Também diz qual é o **método** de operar: o harness do próprio projeto (por exemplo, uma suíte Playwright) ou o `browser` do OMP. O `anvil-boot` escreve a seção. O método é perguntado na primeira verificação, gravado no perfil e pode ser trocado por spec. A seção também orienta a leitura: para verificar ou reproduzir algo de uma spec, aberta ou arquivada, a fonte é a checklist dela.
+- O perfil `docs/agents/verification.md` ganha a seção **Verificação no app**. Ela diz como subir o app isolado, conferir que subiu, operar, provar e limpar. Também diz qual é o **método** de operar: o harness do próprio projeto (por exemplo, uma suíte Playwright) ou o `browser` do OMP. O `anvil-boot` escreve a seção. O método é perguntado na primeira verificação, gravado no perfil e pode ser trocado por spec, com a troca gravada na checklist da spec. A seção também orienta a leitura: para verificar ou reproduzir algo de uma spec, aberta ou arquivada, a fonte é a checklist dela.
 - O passo 7 do `anvil-implement-spec` já manda rodar o gate "where that profile says the gate applies". A ordem do fim da spec é escrita só no perfil, em *Quando rodar a suíte*:
   1. review e correção;
   2. a verificação no app pelo `anvil-browser-qa`, opcional e perguntada a quem conduz, em que um caso que falha vira P1 para um implementer novo;
@@ -37,7 +37,7 @@ Toda mudança tem uma restrição: o `anvil-to-spec`, o `anvil-to-tickets` e o `
 
 **Gate com SHA verde**
 
-- Um script novo do `anvil-docs`, `gate.sh`, roda o bloco `bash` da seção `## Comando de verificação` do `.claude/rules/anvil.md`. No verde, grava o SHA do `HEAD` num registro local do repositório, fora do versionamento. Ele também responde se um SHA já passou verde.
+- Um script novo do `anvil-docs`, `gate.sh`, roda o bloco `bash` da seção `## Comando de verificação` do `.claude/rules/anvil.md`. No verde, grava o SHA do `HEAD` num registro local do repositório, fora do versionamento. Ele também responde se um SHA já passou verde, ou se herda o verde por ser um commit só de `docs/` depois de um SHA verde.
 - O perfil passa a mandar rodar o gate pelo `gate.sh`, no ticket avulso e na spec.
 - A guarda de merge, depois de liberar tickets e archive, confere o SHA do que vai entrar: a ponta do branch mesclado no `git merge`, ou o `--head` do PR. SHA já verde passa. SHA sem registro roda o `gate.sh`, e o vermelho bloqueia. Projeto sem a seção `## Comando de verificação` passa sem rodar nada.
 - A frase do perfil "Antes do merge, a suíte inteira roda mais uma vez" passa a dizer que essa rodada é a da guarda, e que ela não roda de novo sobre um SHA já verde.
@@ -51,7 +51,7 @@ Toda mudança tem uma restrição: o `anvil-to-spec`, o `anvil-to-tickets` e o `
 **Skills do pstack, pelo manifesto**
 
 - Tirar `"playbooks/eval.md"` e `"playbooks/hillclimb.md"` do `strip` do `anvil-poteto`. O `vendor-sync.sh update anvil-poteto` copia os dois do upstream. A regra `decursor`, já declarada, troca o caminho dos transcripts do Cursor no `eval.md`, e a `rename` troca as referências a `arena`. A lista de playbooks e a nota de adaptação do `SKILL.md` passam de 6 para 8. Nenhum texto novo sai do anvil: são arquivos do próprio upstream, que a próxima ressincronização atualiza como os outros 6.
-- Vendorizar `correct`, `no-comments` e `technical-writing` do pstack como `anvil-correct`, `anvil-no-comments` e `anvil-technical-writing`, com `rename`, `decursor` e, onde o `anvil-poteto` as despacha, `invocable`. O subagente `comment-sicko` do `no-comments` entra pelo `extra`, como arquivo de referência da própria skill. A `decursor` troca o `subagent_type: "comment-sicko"` por um subagente geral com esse arquivo como brief.
+- Vendorizar `correct`, `no-comments` e `technical-writing` do pstack como `anvil-correct`, `anvil-no-comments` e `anvil-technical-writing`, com `rename`, `decursor` onde há o que trocar do Cursor e, onde o `anvil-poteto` as despacha, `invocable`. O subagente `comment-sicko` do `no-comments` entra pelo `extra`, como arquivo de referência da própria skill. A `decursor` troca o `subagent_type: "comment-sicko"` por um subagente geral com esse arquivo como brief.
 - A "control skill" citada no `anvil-poteto` (`bug-fix.md` e `refactoring.md`) passa a apontar para o `anvil-browser-qa`, pela linha da `decursor` "skill de outro plugin → apontar para a equivalente do anvil". As referências a `no-comments` e `technical-writing` passam a ser `anvil-no-comments` e `anvil-technical-writing`, pela `rename`.
 
 ## User Stories
@@ -87,8 +87,10 @@ Toda mudança tem uma restrição: o `anvil-to-spec`, o `anvil-to-tickets` e o `
 - Sai o `disable-model-invocation: true`.
 - Antes de escrever, procura `docs/specs/<id>/qa/browser-checklist.md`. Se ela existe, a execução a atualiza: acrescenta os casos que faltam e zera o `Resultado` e a `Evidência` dos casos a rodar de novo.
 - O passo de execução autônoma passa a ler o método da seção **Verificação no app** do perfil. Sem método gravado, pergunta, oferecendo harness do projeto e `browser` do OMP, e grava a resposta no perfil. Sem a seção, a cria, com o que descobriu de como subir o app.
+- Antes do perfil, lê a linha de cabeçalho `**Método:**` da checklist, que nasce `do perfil`. Quem conduz pede outro método para uma spec → ela o grava nessa linha, e as execuções seguintes da spec o usam sem mudar o perfil. É assim que a troca por spec (história 8) dura além de uma execução.
 - Chamada por quem conduz a spec, ela assume os testes (modo autônomo) e devolve a lista de casos que falharam, com a evidência, para virarem P1.
-- O formato da checklist não muda: é contrato com a spec 062 do Iron.
+- Chamada por quem conduz, a cauda de roteamento do `anvil-next` não dispara: ela devolve os casos a quem conduz, que segue para o gate. As diretivas (`claude_boot.md` e o bloco do `CLAUDE.md`) registram a exceção; chamada direto pelo usuário, a cauda dispara como antes.
+- O formato da checklist não muda: é contrato com a spec 062 do Iron. A linha `**Método:**` é só mais uma do cabeçalho: `**Status:**`, `## Casos`, `### <id> — <título>` e `- **Resultado:**` ficam como estão.
 
 **Perfil de verificação** (template `verification-anvil.md` do `anvil-docs`)
 
@@ -107,7 +109,9 @@ Toda mudança tem uma restrição: o `anvil-to-spec`, o `anvil-to-tickets` e o `
 **`gate.sh`** (novo, `anvil-docs/scripts/`)
 
 - `gate.sh run`: lê o bloco `bash` de `## Comando de verificação` no `.claude/rules/anvil.md`, roda da raiz, sai com o código dele e, no `0`, grava o SHA do `HEAD`, só com a árvore limpa.
-- `gate.sh check <sha>`: sai `0` se o SHA está no registro.
+- `gate.sh check <sha>`: sai `0` se o SHA está no registro, ou se o ancestral registrado mais próximo, entre os últimos 1000, difere dele só em arquivos sob `docs/`. É a herança do verde: o `archive` e a linha `PR:`, commitados depois do gate da spec, não fazem a guarda rodar a suíte de novo. Arquivo fora de `docs/` no caminho, rename inclusive, desfaz a herança.
+- **Limite da herança:** ela supõe que a suíte não lê `docs/`. Projeto cuja suíte lê — teste dos links da documentação, gerador do site — não tem como desligá-la; o perfil manda rodar o `gate.sh run` de novo depois do commit de documento, antes do merge.
+- `gate.sh has <sha>`: sai `0` se o `.claude/rules/anvil.md` do commit tem a seção. A guarda pergunta por ele, e o título da seção fica só no `gate.sh`.
 - O registro fica em `$(git rev-parse --git-common-dir)/anvil-gate`, compartilhado entre os worktrees e fora do versionamento.
 - Projeto sem a seção: `run` sai `0` sem rodar nada e avisa.
 
@@ -115,14 +119,14 @@ Toda mudança tem uma restrição: o `anvil-to-spec`, o `anvil-to-tickets` e o `
 
 - Determina o branch alvo: os nomeados no `git merge`, o `--head` do `gh pr create` e do `tea pr create`, ou o atual na ausência deles. As specs julgadas são as desses branches.
 - `gh pr` só de leitura (`list`, `view`, `checks`, `diff`, `status`) e `gh api` sem `POST` em `pulls` saem `0`.
-- Depois de liberar tickets e archive, confere o SHA do alvo com `gate.sh check`. Sem registro, roda o gate sobre aquele SHA, num worktree temporário quando o alvo não é o `HEAD`, e o vermelho bloqueia com a saída final da suíte.
-- O hook do Claude Code, instalado pelo `reset-install.sh`, e o hook do omp, na camada omp, ganham um `timeout` que comporte a suíte. O padrão de 60 s do Claude Code não comporta uma suíte de dois minutos.
+- Depois de liberar tickets e archive, confere o SHA do alvo com `gate.sh has` e `gate.sh check`. Sem registro, roda o gate sobre aquele SHA, num worktree temporário quando o alvo não é o `HEAD`, e o vermelho bloqueia com a saída final da suíte.
+- O hook do Claude Code, instalado pelo `reset-install.sh`, e o hook do omp, na camada omp, ganham um `timeout` que comporte a suíte. O padrão de 60 s do Claude Code não comporta uma suíte de dois minutos. O prazo, 1800 s, fica no hook deste repositório (`.claude/settings.json`), no `GUARDA_TIMEOUT` do `reset-install.sh` e no `TIMEOUT_MS` do hook do omp, três formatos sem fonte comum: o `vendor-sync.sh verify` confere que os três batem.
 
 **Manifesto** (`anvil-skills.yaml`)
 
 - `anvil-poteto`: sem `eval.md` e `hillclimb.md` no `strip`.
 - Entradas novas com `source: pstack` e o `pin` atual:
-  - `anvil-correct` (`skills/correct`), com `rename` e `decursor`;
+  - `anvil-correct` (`skills/correct`), com `rename`: o arquivo não tem nada do Cursor, e a `decursor` não se declara;
   - `anvil-no-comments` (`skills/no-comments`), com `rename`, `decursor` e `invocable`, e `extra: ["agents/comment-sicko.md::references/comment-sicko.md"]`;
   - `anvil-technical-writing` (`skills/technical-writing`), com `rename`, `decursor` e `invocable`.
 - Se a troca do `subagent_type` não couber na `decursor` como o catálogo a descreve, a regra ganha a linha no `ADAPT-RULES.md`, com o motivo. É o que o catálogo fechado exige.
@@ -168,3 +172,4 @@ Toda mudança tem uma restrição: o `anvil-to-spec`, o `anvil-to-tickets` e o `
 - A spec 062 do Iron lê a checklist pelo formato que o `anvil-browser-qa` escreve hoje. Qualquer mudança de formato quebra o card do Iron.
 - Fechar esta spec segue o `CLAUDE.md`: `/anvil-docs archive`, merge local na `main`, tag `vX.Y.Z` minor e release.
 - Os projetos instalados recebem o perfil novo no próximo `/anvil-boot`. O `/anvil-update` atualiza só as skills.
+- **Limite da guarda no `gh pr merge <n>` e no `tea pr merge <n>`.** Disparados de outro branch, como a `main`, a guarda julga o `HEAD`, e não a ponta do PR `<n>`: só a API do forge diz qual é o head dele, e resolvê-lo poria a rede dentro do hook. Fica registrado no cabeçalho do `guard-spec-merge.sh`, entre o que a guarda não pega.

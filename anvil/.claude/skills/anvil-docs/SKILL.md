@@ -180,12 +180,12 @@ confira o gatilho do `adopt`, em [Verbos](#verbos). Com gatilho, **pare e use
    conhecerem esse caminho.
 4. Instalar [templates/verification-anvil.md](templates/verification-anvil.md)
    como `docs/agents/verification.md`. Ausente → copiar. Existente → comparar
-   seção por seção, pelo título, pela regra do passo 6 do `anvil-boot`: a seção
-   `## Verificação no app` é do projeto e fica fora da comparação, a que falta se
-   propõe acrescentar e a divergente mostra o diff e espera aprovação; **nunca
-   sobrescrever** um perfil que o projeto pode ter ajustado. É dele que
-   `anvil-code-review` e `anvil-implement` tiram classe, orçamento e escopo
-   diff-only.
+   seção por seção, pelo título, pela regra da seção *Issue tracker* do
+   `anvil-boot`: a seção `## Verificação no app` é do projeto e fica fora da
+   comparação, a que falta se propõe acrescentar e a divergente mostra o diff e
+   espera aprovação; **nunca sobrescrever** um perfil que o projeto pode ter
+   ajustado. É dele que `anvil-code-review` e `anvil-implement` tiram classe,
+   orçamento e escopo diff-only.
 5. Rodar o verbo `index`.
 
 ## Contrato de stack
@@ -213,7 +213,8 @@ a raiz do `git`, ou o diretório corrente no caso do `find-dupes`.
   verde com a árvore limpa, registra o SHA do `HEAD` em
   `$(git rev-parse --git-common-dir)/anvil-gate`. `gate.sh check <sha>` sai `0`
   se o commit já passou verde, ou se herda o verde: o ancestral registrado mais
-  próximo difere dele só em `docs/`. Projeto sem a seção não roda nada e sai `0`.
+  próximo difere dele só em `docs/`. `gate.sh has <sha>` sai `0` se o commit tem a
+  seção. Projeto sem a seção não roda nada e sai `0`.
 - `bash ~/.claude/skills/anvil-docs/scripts/find-dupes.sh docs` — conteúdo
   duplicado: mesmo hash, mesmo identificador de artefato, mesmo título. O `adopt`
   roda no começo e no fim; vale rodar à mão depois de qualquer movimentação em

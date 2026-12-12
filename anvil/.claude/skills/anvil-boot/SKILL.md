@@ -180,11 +180,11 @@ convenções, testes, dívida técnica e as pegadinhas operacionais. **Com camin
 verificado** — caminho citado de memória e errado é pior que ausente.
 
 Num projeto com app — tela, servidor ou API que se opera rodando —, capture
-também o que a seção *Verificação no app* do perfil pede, para o passo 6: como
-subir o app isolado (script de dev ou de preview, compose, porta configurável),
-como conferir que subiu (URL, healthcheck), o harness de ponta a ponta que o
-projeto já tem (Playwright, Cypress), onde ele grava evidência e como derrubar e
-limpar.
+também o que os campos da seção `## Verificação no app` do template
+`~/.claude/skills/anvil-docs/templates/verification-anvil.md` pedem, para a seção
+*Issue tracker* abaixo. Procure em script de dev ou de preview, compose, porta
+configurável, healthcheck e no harness de ponta a ponta que o projeto já tem
+(Playwright, Cypress).
 
 ### Arquivo gerado fora do diff
 
@@ -514,7 +514,7 @@ diff-only; sem ele, o critério que se instala sozinho é "nenhum achado aberto"
 - **Ausente** → copie o template e escreva a seção `## Verificação no app`,
   abaixo.
 - **Existente** → compare seção por seção, pelo título de cada `##`. É o mesmo
-  tratamento que a seção de verificação do `anvil.md` recebe no passo 4:
+  tratamento que a seção de verificação do `anvil.md` recebe na seção *Rules*:
   - seção do template que falta no perfil → proponha acrescentá-la, na posição
     que ela tem no template, e espere aprovação; a `## Verificação no app` que
     falta se escreve como abaixo;
@@ -524,13 +524,12 @@ diff-only; sem ele, o critério que se instala sozinho é "nenhum achado aberto"
   - a `## Verificação no app` que existe é do projeto: não se compara com o
     template nem se toca.
 
-A seção `## Verificação no app` sai do template com os campos preenchidos pelo
-que a varredura do passo 3 achou: `subir:`, `conferir:`, `operar:`, `provar:` e
-`limpar:`, cada um com o comando ou o caminho verificado. Campo que a varredura
-não achou fica com o texto do template, e o `anvil-browser-qa` o completa na
-primeira verificação. O `método:` fica **vazio**: quem o escolhe é o usuário, na
-primeira verificação no app. Projeto sem app recebe a seção do template como
-está.
+A seção `## Verificação no app` sai do template com cada campo, menos o
+`método:`, preenchido pelo que a varredura achou, com o comando ou o caminho
+verificado. Campo que a varredura não achou fica com o texto do template, e o
+`anvil-browser-qa` o completa na primeira verificação. O `método:` fica
+**vazio**: quem o escolhe é o usuário, na primeira verificação no app. Projeto
+sem app recebe a seção do template como está.
 
 Perfil que o passo 2 acusou por citar o caminho antigo diverge do template pelo
 menos nessa linha: mostre o diff contra o template da instalação de usuário,

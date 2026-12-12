@@ -31,7 +31,7 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs ativas
 
-Nenhuma.
+- [022 — Verificação no app, gate com SHA verde e skills do pstack pelo manifesto](./specs/022-feature-verificacao-no-app/spec.md) — `feature/022-verificacao-no-app`, 5 tickets
 
 ## Specs arquivadas
 

@@ -143,8 +143,11 @@ Ele roda o bloco da raiz do repositório e sai com o código dele. No verde, e s
 com a árvore limpa, registra o SHA do `HEAD` num registro local do repositório,
 fora do versionamento e compartilhado entre os worktrees. `gate.sh check <sha>`
 responde se aquele commit já passou verde, ou se herda o verde: commit cujo
-ancestral registrado mais próximo difere dele só em `docs/` herda. O bloco rodado
-à mão não registra nada, e a guarda de merge roda a suíte de novo.
+ancestral registrado mais próximo difere dele só em `docs/` herda. A herança supõe
+que a suíte não lê `docs/`; num projeto cuja suíte lê — um teste dos links da
+documentação, um gerador do site —, ela não se desliga: rode o `gate.sh run` de
+novo depois do commit de documento, antes do merge, porque a guarda não o roda. O
+bloco rodado à mão não registra nada, e a guarda de merge roda a suíte de novo.
 
 **No fluxo da spec, pela `anvil-implement-spec`, o gate roda uma vez, sobre o
 branch da spec inteiro, depois da correção do review e antes de os tickets
@@ -227,7 +230,9 @@ verificação, e a comparação do perfil com o template do anvil a deixa de for
 O `método:` é `harness` — o harness do próprio projeto, como uma suíte
 Playwright — ou `browser-omp` — o `browser` do OMP. Vazio, o `anvil-browser-qa`
 pergunta na primeira verificação e grava a resposta aqui. Quem conduz pode pedir
-outro método para uma spec, e o pedido vale só para ela.
+outro método para uma spec: o `anvil-browser-qa` o grava na linha `**Método:**`
+do cabeçalho da checklist dela, e as verificações seguintes da spec o leem ali
+antes deste campo.
 
 **A fonte é a checklist.** Para verificar ou reproduzir algo de uma spec, aberta
 ou arquivada, leia a checklist dela: `docs/specs/<id>/qa/browser-checklist.md`,

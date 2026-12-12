@@ -28,7 +28,7 @@ Siga a convenção de QA do repositório. Na árvore do anvil:
 - acrescente, em `## Casos`, os casos que faltam, com o próximo número livre de `BQA-<n>`;
 - nos casos que vão rodar de novo — os novos, os que o diff desde a última execução afeta e os que não passaram —, volte `**Resultado:**` e `**Evidência:**` a `pendente`;
 - os demais ficam como estão, com o resultado e a evidência que já têm;
-- volte o `**Status:**` do cabeçalho a `pendente` e atualize `**Origem:**` se ela mudou.
+- volte o `**Status:**` do cabeçalho a `pendente` e atualize `**Origem:**` se ela mudou; o `**Método:**` fica, salvo pedido de troca, como no passo 5.
 
 Não renumere, não reescreva nem apague caso existente: o id é a referência dele no histórico da spec.
 
@@ -41,6 +41,7 @@ Checklist nova usa este formato:
 **Ambiente:** <URL ou a definir>
 **Status:** pendente
 **Modo:** a definir
+**Método:** do perfil
 
 ## Pré-condições
 
@@ -92,18 +93,15 @@ Rode só os casos com `**Resultado:** pendente`. Ao começar, marque `**Status:*
 
 ### Método
 
-O método de operar o app mora na seção `## Verificação no app` de `docs/agents/verification.md`, no campo `método:`, ao lado de como subir, conferir, operar, provar e limpar:
+O método de operar o app e o jeito de rodá-lo moram na seção `## Verificação no app` de `docs/agents/verification.md`. O que cada campo e cada método quer dizer está nessa seção do template, `~/.claude/skills/anvil-docs/templates/verification-anvil.md`.
 
-- **`harness`** — o harness do próprio projeto, como uma suíte Playwright: rode os casos por ele, como os campos da seção dizem.
-- **`browser-omp`** — o `browser` do OMP, por `Eval`.
+Leia antes a linha `**Método:**` da checklist: com `harness` ou `browser-omp`, é o método da spec, e vale antes do perfil. Quem conduz pede outro método para a spec → grave-o nessa linha, use-o e deixe o perfil como está. Com `do perfil`, ou sem a linha, leia a seção do perfil:
 
-Leia a seção antes de qualquer coisa:
+- **Sem a seção** → descubra no repositório o que os campos da seção do template pedem e acrescente a seção ao perfil com o que achou, no formato do template, sem tocar nas outras seções. Siga como em "sem método".
+- **Sem método** (`método:` vazio) → pergunte qual usar, oferecendo os dois do template: o harness do projeto, nomeando o que achou dele, e o `browser` do OMP. Grave a resposta no `método:` e siga.
+- **Com método** → use-o.
 
-- **Sem a seção** → descubra no repositório como subir o app isolado, conferir que subiu, operar, provar e limpar, e acrescente a seção ao perfil com o que achou, no formato do template `~/.claude/skills/anvil-docs/templates/verification-anvil.md`, sem tocar nas outras seções. Siga como em "sem método".
-- **Sem método** (`método:` vazio) → pergunte qual usar, oferecendo os dois: o harness do projeto, nomeando o que achou dele, e o `browser` do OMP. Grave a resposta no `método:` e siga.
-- **Com método** → use-o. Quem conduz pode pedir outro método para uma spec: use o pedido nessa execução e deixe o perfil como está.
-
-Campo da seção que não diz o que fazer — como subir, conferir ou limpar — se descobre no repositório antes de perguntar, e o que se descobriu se grava no campo.
+Campo da seção que não diz o que fazer se descobre no repositório antes de perguntar, e o que se descobriu se grava no campo.
 
 ### Execução
 
