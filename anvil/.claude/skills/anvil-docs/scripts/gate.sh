@@ -4,6 +4,7 @@
 # Uso, de dentro do repositorio, com o anvil na instalacao de usuario:
 #   bash ~/.claude/skills/anvil-docs/scripts/gate.sh run
 #   bash ~/.claude/skills/anvil-docs/scripts/gate.sh check <sha>
+#   bash ~/.claude/skills/anvil-docs/scripts/gate.sh has <sha>
 #
 # O gate e o primeiro bloco bash da secao de .claude/rules/anvil.md cujo titulo e
 # exatamente "## Comando de verificação", o que o anvil-boot grava: da cerca de
@@ -24,6 +25,10 @@
 # linha PR: depois do PR, que nao rodam a suite. Um arquivo fora de docs/ no
 # caminho, rename inclusive, desfaz a heranca.
 #
+# has sai 0 se o .claude/rules/anvil.md do commit tem a secao, e 1 se nao tem: e
+# como a guarda de merge sabe, sem repetir o titulo, que o commit tem gate a
+# rodar.
+#
 # O registro e $(git rev-parse --git-common-dir)/anvil-gate, um SHA por linha. Fica
 # dentro do .git, fora do versionamento, e e o mesmo em todos os worktrees do
 # repositorio: o verde visto num worktree vale para o mesmo commit em outro.
@@ -37,16 +42,26 @@ set -u
 refuse() { echo "gate: $1"; exit 2; }
 
 case "${1:-}" in
-    run|check) op="$1" ;;
-    *) refuse "a operação é run ou check, e veio '${1:-}'" ;;
+    run|check|has) op="$1" ;;
+    *) refuse "a operação é run, check ou has, e veio '${1:-}'" ;;
 esac
 
 root="$(git rev-parse --show-toplevel 2>/dev/null)" || refuse "fora de um repositório git"
 cd "$root" || refuse "sem acesso à raiz $root"
 record="$(git rev-parse --path-format=absolute --git-common-dir)/anvil-gate"
+rule=.claude/rules/anvil.md
+title='## Comando de verificação'
+
+if [ "$op" != run ]; then
+    sha="$(git rev-parse --verify --quiet "${2:-}^{commit}")" || refuse "'${2:-}' não é um commit"
+fi
+
+if [ "$op" = has ]; then
+    git show "$sha:$rule" 2>/dev/null | grep -qxF "$title"
+    exit
+fi
 
 if [ "$op" = check ]; then
-    sha="$(git rev-parse --verify --quiet "${2:-}^{commit}")" || refuse "'${2:-}' não é um commit"
     [ -f "$record" ] || exit 1
     green="$(git rev-list --max-count=1000 "$sha" | grep -m1 -xFf "$record")" || exit 1
     [ "$green" = "$sha" ] && exit 0
@@ -54,8 +69,6 @@ if [ "$op" = check ]; then
     exit 0
 fi
 
-rule=.claude/rules/anvil.md
-title='## Comando de verificação'
 no_section() { echo "gate: sem a seção '$title' em $rule, nada a rodar"; exit 0; }
 [ -f "$rule" ] || no_section
 

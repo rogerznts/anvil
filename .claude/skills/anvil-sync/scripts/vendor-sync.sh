@@ -866,6 +866,21 @@ PYEOF
         tem_trava "$f" || { echo "   FALHA .omp-layer/${f#"$camada"/}: sem trava de invocacao"; falhas=$((falhas+1)); }
     done
 
+    # A guarda de merge roda a suite dentro do hook, e o prazo dela, em segundos,
+    # mora em tres arquivos de formato diferente: o hook deste repositorio, o que o
+    # reset-install.sh grava no usuario e o hook do omp. Um prazo que diverge corta
+    # a suite num harness e nao no outro.
+    echo "18. prazo da guarda de merge igual no settings.json, no reset-install.sh e no hook do omp"
+    local prazos
+    prazos="$(
+        sed -n 's/^ *"timeout": *\([0-9][0-9]*\),\{0,1\}$/\1/p' "$ROOT/.claude/settings.json"
+        sed -n 's/^GUARDA_TIMEOUT=\([0-9][0-9]*\)$/\1/p' "$PAYLOAD/anvil-update/scripts/reset-install.sh"
+        sed -n 's/^const TIMEOUT_MS = \([0-9][0-9]*\) \* 1000;$/\1/p' "$camada/hooks/pre/guard-spec-merge.ts"
+    )"
+    if [ "$(printf '%s\n' "$prazos" | grep -c .)" -ne 3 ] || [ "$(printf '%s\n' "$prazos" | sort -u | wc -l)" -ne 1 ]; then
+        echo "   FALHA prazos achados: $(printf '%s ' $prazos)— esperados 3 iguais"; falhas=$((falhas+1))
+    fi
+
     echo
     if [ "$falhas" -eq 0 ]; then echo "verify: limpo"; return 0; fi
     echo "verify: $falhas falha(s)"; return 1

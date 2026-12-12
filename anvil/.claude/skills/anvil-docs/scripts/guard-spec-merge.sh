@@ -33,7 +33,7 @@
 # quando o alvo é o HEAD e a árvore está limpa; num worktree temporário, no
 # commit do alvo, nos outros casos — e qualquer saída que não seja 0, a suíte
 # vermelha ou o bloco quebrado, bloqueia, com o fim da saída. Commit sem a seção
-# `## Comando de verificação` no `.claude/rules/anvil.md` passa sem rodar nada.
+# do gate no `.claude/rules/anvil.md`, pelo `gate.sh has`, passa sem rodar nada.
 # A suíte roda dentro do hook: por isso o hook instalado tem `timeout` de 30
 # minutos, no Claude Code e no omp. No worktree temporário só existe o que é
 # versionado: a suíte que precisa de dependência instalada ou de `.env` fica
@@ -61,7 +61,7 @@
 #   2. Se menciona, a resposta padrão é VERIFICAR. Só ignora quando conseguir
 #      PROVAR que toda ocorrência é menção — texto dentro de string, corpo de
 #      heredoc, comentário ou argumento de outro comando (`echo git merge`).
-# 3. Qualquer coisa que impeça a prova (sem python3, parse falhando, heredoc
+#   3. Qualquer coisa que impeça a prova (sem python3, parse falhando, heredoc
 #      sem fim) resulta em VERIFICAR, não em ignorar. E, sem prova de quais
 #      branches o merge ou o PR leva — alvo com `$` ou crase também não é
 #      prova —, confere o branch atual e todo nome no comando com cara de
@@ -96,6 +96,9 @@
 #     nome de branch não há número, e sem número não há spec;
 #   - PR cujo `--head` não existe no repositório local: sem o commit, não há spec
 #     para ler nem suíte para rodar;
+#   - o `gh pr merge <n>` e o `tea pr merge <n>` disparados de outro branch, como
+#     a `main`: a guarda julga o branch atual, e não o head do PR <n>. Só a API do
+#     forge diz qual é o head, e resolvê-lo poria a rede dentro do hook;
 #   - outro verbo que traz o branch da spec para a `main`: `git pull . {spec}`,
 #     `git rebase {spec}` e `git reset --hard {spec}` — e o merge por alias do
 #     git, que tem outro nome.
@@ -487,19 +490,24 @@ EOF
 
 if OUT="$(bash "$VALIDATE" ship-ready "$@" 2>&1)"; then
     # --- 4. a suíte do commit que entra ---------------------------------------
-    # O título é o que o gate.sh lê. Commit sem ele passa antes de o gate rodar,
+    # Commit sem a seção do gate, pelo `gate.sh has`, passa antes de o gate rodar,
     # para não criar um worktree que só diria "nada a rodar".
-    SECAO='## Comando de verificação'
     HEAD_SHA="$(git rev-parse -q --verify 'HEAD^{commit}')"
     VISTOS=" "
     WT=""
-    trap '[ -z "$WT" ] || { git worktree remove --force "$WT/arvore" >/dev/null 2>&1; rm -rf "$WT"; }' EXIT
+    remove_worktree() {
+        [ -z "$WT" ] && return
+        git worktree remove --force "$WT/arvore" >/dev/null 2>&1
+        rm -rf "$WT"
+        WT=""
+    }
+    trap remove_worktree EXIT
     for alvo in "$@"; do
         [ "$alvo" = "-" ] && alvo="@{-1}"
         sha="$(git rev-parse -q --verify "$alvo^{commit}")" || continue
         case "$VISTOS" in *" $sha "*) continue ;; esac
         VISTOS="$VISTOS$sha "
-        git show "$sha:.claude/rules/anvil.md" 2>/dev/null | grep -qxF "$SECAO" || continue
+        bash "$GATE" has "$sha" >/dev/null 2>&1 || continue
         bash "$GATE" check "$sha" >/dev/null 2>&1 && continue
         if [ "$sha" = "$HEAD_SHA" ] && [ -z "$(git status --porcelain)" ]; then
             SUITE="$(bash "$GATE" run 2>&1)"
@@ -512,9 +520,7 @@ if OUT="$(bash "$VALIDATE" ship-ready "$@" 2>&1)"; then
             SUITE="$(cd "$WT/arvore" && bash "$GATE" run 2>&1)"
         fi
         RC=$?
-        if [ -n "$WT" ]; then
-            git worktree remove --force "$WT/arvore" >/dev/null 2>&1; rm -rf "$WT"; WT=""
-        fi
+        remove_worktree
         [ "$RC" -eq 0 ] && continue
         {
             echo "Bloqueado: a suíte do projeto não passou no commit $sha ($alvo), que o"

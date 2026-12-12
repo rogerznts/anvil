@@ -137,6 +137,22 @@ test("check of something that is not a commit exits 2", (t) => {
   assert.match(r.stdout, /no-such-ref/);
 });
 
+test("has answers from the rule of the commit, not of the disk", (t) => {
+  const { project, sha, ran } = sandbox(t);
+  assert.equal(gate(project, "has", sha).status, 0);
+  const file = path.join(project, ".claude", "rules", "anvil.md");
+  fs.writeFileSync(file, "# Configuração do anvil\n");
+  assert.equal(gate(project, "has", "HEAD").status, 0);
+  git(project, "commit", "-qam", "drop the section");
+  assert.equal(gate(project, "has", "HEAD").status, 1);
+  assert.equal(gate(project, "has", sha).status, 0);
+  fs.rmSync(file);
+  git(project, "commit", "-qam", "drop the rule");
+  assert.equal(gate(project, "has", "HEAD").status, 1);
+  assert.equal(gate(project, "has", "no-such-ref").status, 2);
+  assert.equal(runs(ran), 0);
+});
+
 test("a project without the verification section exits 0 with a notice, runs nothing and records nothing", (t) => {
   for (const ruleText of [null, "# Configuração do anvil\n\n## Comunicação\n\npt-BR.\n"]) {
     const { project, sha } = sandbox(t, { ruleText });

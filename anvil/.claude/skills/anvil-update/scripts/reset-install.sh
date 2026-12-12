@@ -484,8 +484,9 @@ PROJETO=""
 # em $FROM_ABS, para que ate um /anvil-update invocado pela skill velha avise o
 # que o boot precisa promover. A secao "Verificacao no app" e do projeto, que o
 # boot preenche: sai dos dois lados antes da comparacao.
+SECAO_DO_PROJETO='## Verificação no app'
 sem_secao_do_projeto() {
-    awk '/^## / { fora = ($0 == "## Verificação no app") } !fora' "$1"
+    awk -v secao="$SECAO_DO_PROJETO" '/^## / { fora = ($0 == secao) } !fora' "$1"
 }
 reporta_perfis() {
     local fonte="$FROM_ABS/.claude/skills/anvil-docs/templates/verification-anvil.md"
@@ -495,7 +496,7 @@ reporta_perfis() {
         echo "BOOT PENDENTE: sem docs/agents/verification.md"
     elif ! cmp -s <(sem_secao_do_projeto "$destino") <(sem_secao_do_projeto "$fonte"); then
         echo "BOOT PENDENTE: docs/agents/verification.md diverge do template novo"
-    elif grep -qxF '## Verificação no app' "$fonte" && ! grep -qxF '## Verificação no app' "$destino"; then
+    elif grep -qxF "$SECAO_DO_PROJETO" "$fonte" && ! grep -qxF "$SECAO_DO_PROJETO" "$destino"; then
         echo "BOOT PENDENTE: docs/agents/verification.md sem a seção Verificação no app"
     fi
 }
