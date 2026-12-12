@@ -6,7 +6,7 @@ A "control skill" citada no `bug-fix.md` e no `refactoring.md` passa a apontar p
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] `eval.md` e `hillclimb.md` fora do `strip` e copiados do upstream pelo `update`, com `decursor` e `rename` aplicadas
 - [x] O `SKILL.md` do `anvil-poteto` lista os 8 playbooks, e a nota de adaptação diz 8

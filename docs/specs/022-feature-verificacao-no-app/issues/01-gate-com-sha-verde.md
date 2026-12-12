@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] `gate.sh run` e `gate.sh check` no `anvil-docs/scripts/`, com o registro em `git-common-dir`
 - [x] `gate.test.cjs` cobre: verde grava, vermelho não grava, árvore suja não grava, `check` pelo registro, projeto sem a seção sai `0` sem rodar, registro compartilhado entre os worktrees

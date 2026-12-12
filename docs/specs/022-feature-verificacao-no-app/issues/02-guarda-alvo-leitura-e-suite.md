@@ -8,7 +8,7 @@ Depois de liberar tickets e archive, a guarda confere o SHA do alvo com `gate.sh
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] PR com `--head` de um branch sem spec passa num checkout de spec aberta; `gh pr list` e `gh pr view` passam
 - [x] Heredoc ou argumento que só cita `gh pr create` sem executá-lo não é bloqueado, sem abrir as sete formas de burla que a postura fail-closed fecha

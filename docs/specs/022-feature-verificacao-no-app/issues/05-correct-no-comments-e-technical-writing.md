@@ -10,7 +10,7 @@ No `no-comments`, a `decursor` troca o `subagent_type: "comment-sicko"` por um s
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] As três entradas no `anvil-skills.yaml`, vendorizadas pelo `vendor-sync.sh vendor`, com as regras de julgamento aplicadas
 - [x] O `comment-sicko` entra pelo `extra` e é despachado como subagente geral; o catálogo ganha a linha, se precisar

@@ -8,7 +8,7 @@ O template do perfil ganha a seção: como subir, conferir, operar, provar e lim
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] `anvil-browser-qa` sem `disable-model-invocation`, com lista única (atualiza a existente), método lido do perfil, perguntado e gravado quando falta, e retorno dos casos que falharam
 - [x] O template do perfil com a seção Verificação no app e a ordem do fim da spec em *Quando rodar a suíte*
