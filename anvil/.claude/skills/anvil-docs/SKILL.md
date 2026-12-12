@@ -202,6 +202,11 @@ a raiz do `git`, ou o diretório corrente no caso do `find-dupes`.
   `resolved`, sem caixa `- [ ]` aberta) **e arquivada**, lida do commit de cada um. É o que o hook de merge
   chama, passando os branches que o `git merge` nomeia, e é o que impõe o
   `archive` antes do merge ou do PR.
+- `bash ~/.claude/skills/anvil-docs/scripts/gate.sh run` — o gate: roda o bloco
+  `bash` da seção `## Comando de verificação` do `.claude/rules/anvil.md` e, no
+  verde com a árvore limpa, registra o SHA do `HEAD` em
+  `$(git rev-parse --git-common-dir)/anvil-gate`. `gate.sh check <sha>` sai `0`
+  se o commit já passou verde. Projeto sem a seção não roda nada e sai `0`.
 - `bash ~/.claude/skills/anvil-docs/scripts/find-dupes.sh docs` — conteúdo
   duplicado: mesmo hash, mesmo identificador de artefato, mesmo título. O `adopt`
   roda no começo e no fim; vale rodar à mão depois de qualquer movimentação em

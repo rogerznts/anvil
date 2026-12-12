@@ -7,7 +7,8 @@ pt-BR.
 ## Comando de verificação
 
 A verificação é a conferência do payload e os testes `node --test` dos scripts
-do `anvil-docs`, hoje o do script do card do Iron, `iron-card.sh`:
+do `anvil-docs`, hoje os do script do card do Iron, `iron-card.sh`, e do gate,
+`gate.sh`:
 
 ```bash
 bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify
