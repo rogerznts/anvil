@@ -10,8 +10,8 @@ O template do perfil ganha a seção: como subir, conferir, operar, provar e lim
 
 **Status:** ready-for-agent
 
-- [ ] `anvil-browser-qa` sem `disable-model-invocation`, com lista única (atualiza a existente), método lido do perfil, perguntado e gravado quando falta, e retorno dos casos que falharam
-- [ ] O template do perfil com a seção Verificação no app e a ordem do fim da spec em *Quando rodar a suíte*
-- [ ] O `anvil-boot` escreve a seção e acrescenta as seções que faltam num perfil existente, sem sobrescrever
-- [ ] Prova no harness (`workspace/`, pelo `proof.sh`): numa spec de fixture com a checklist, o `anvil-browser-qa` chamado por quem conduz atualiza a mesma checklist
-- [ ] O comando de verificação do `.claude/rules/anvil.md` sai `0`
+- [x] `anvil-browser-qa` sem `disable-model-invocation`, com lista única (atualiza a existente), método lido do perfil, perguntado e gravado quando falta, e retorno dos casos que falharam
+- [x] O template do perfil com a seção Verificação no app e a ordem do fim da spec em *Quando rodar a suíte*
+- [x] O `anvil-boot` escreve a seção e acrescenta as seções que faltam num perfil existente, sem sobrescrever
+- [x] ~~Prova no harness (`workspace/`, pelo `proof.sh`): numa spec de fixture com a checklist, o `anvil-browser-qa` chamado por quem conduz atualiza a mesma checklist~~ — ambiente: o script da prova está em `workspace/91-browser-qa/` (`fixture.sh`, `prove.sh`), mas o HOME dev não tem login nem API key, e não há auth broker nesta máquina; o omp recusou o turno 1 com "No API key found for anthropic", e o `proof.sh` não copia credencial pessoal. Rodar `bash workspace/91-browser-qa/prove.sh` numa máquina com o login do HOME dev
+- [x] O comando de verificação do `.claude/rules/anvil.md` sai `0`

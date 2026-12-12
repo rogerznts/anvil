@@ -179,10 +179,13 @@ confira o gatilho do `adopt`, em [Verbos](#verbos). Com gatilho, **pare e use
    É esse arquivo que faz as skills de fluxo publicarem em `docs/specs/` sem
    conhecerem esse caminho.
 4. Instalar [templates/verification-anvil.md](templates/verification-anvil.md)
-   como `docs/agents/verification.md`. Ausente → copiar. Idêntico → seguir.
-   Divergente → mostrar o diff e esperar aprovação; **nunca sobrescrever** um
-   perfil que o projeto pode ter ajustado. É dele que `anvil-code-review` e
-   `anvil-implement` tiram classe, orçamento e escopo diff-only.
+   como `docs/agents/verification.md`. Ausente → copiar. Existente → comparar
+   seção por seção, pelo título, pela regra do passo 6 do `anvil-boot`: a seção
+   `## Verificação no app` é do projeto e fica fora da comparação, a que falta se
+   propõe acrescentar e a divergente mostra o diff e espera aprovação; **nunca
+   sobrescrever** um perfil que o projeto pode ter ajustado. É dele que
+   `anvil-code-review` e `anvil-implement` tiram classe, orçamento e escopo
+   diff-only.
 5. Rodar o verbo `index`.
 
 ## Contrato de stack

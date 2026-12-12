@@ -148,7 +148,17 @@ ancestral registrado mais próximo difere dele só em `docs/` herda. O bloco rod
 
 **No fluxo da spec, pela `anvil-implement-spec`, o gate roda uma vez, sobre o
 branch da spec inteiro, depois da correção do review e antes de os tickets
-fecharem.** Quem conduz o roda pelo `gate.sh`, e vermelho os tickets não fecham.
+fecharem.** O fim da spec segue esta ordem:
+
+1. **Review e correção**, como diz *Onde a revisão roda*.
+2. **A verificação no app, opcional.** Quem conduz pergunta ao usuário se ela
+   roda e, com sim, chama o `anvil-browser-qa` com a spec, como diz a seção
+   *Verificação no app*. Cada caso que falha vira P1 e vai a um implementer
+   novo, que o corrige; a verificação roda de novo os casos que falharam antes
+   do gate.
+3. **O gate, uma vez só**, pelo `gate.sh`. Vermelho, os tickets não fecham.
+4. **O fechamento dos tickets.**
+
 Os commits de cada implementer seguem a regra dos commits do meio, abaixo. A
 bissecção volta a ser possível, e é o custo aceito para pagar um review e um gate
 por spec, e não um por ticket.
@@ -199,3 +209,29 @@ vira redução de cobertura. Seleção larga demais é o sinal de rodar o gate d
 A decisão está no ADR-0020 do anvil — o gate roda por ticket, no commit que o
 fecha —, revista no fluxo da spec pelo ADR-0023 do anvil — a `implement-spec`
 conduz a spec com um review só no fim.
+
+## Verificação no app
+
+A verificação no app prova a spec com o app rodando, caso a caso, pela checklist
+do `anvil-browser-qa`. Esta seção é do projeto: o `anvil-boot` a escreve com o
+que a varredura achou, o `anvil-browser-qa` completa o que faltar na primeira
+verificação, e a comparação do perfil com o template do anvil a deixa de fora.
+
+- subir: <comando que sobe o app isolado, sem tocar no ambiente de quem trabalha>
+- conferir: <como saber que subiu: URL, porta ou healthcheck>
+- operar: <como os casos rodam: o comando do harness, ou a URL de entrada no navegador>
+- provar: <o que vale como evidência de um caso e onde ela fica>
+- limpar: <comando que derruba o app e apaga o estado da verificação>
+- método:
+
+O `método:` é `harness` — o harness do próprio projeto, como uma suíte
+Playwright — ou `browser-omp` — o `browser` do OMP. Vazio, o `anvil-browser-qa`
+pergunta na primeira verificação e grava a resposta aqui. Quem conduz pode pedir
+outro método para uma spec, e o pedido vale só para ela.
+
+**A fonte é a checklist.** Para verificar ou reproduzir algo de uma spec, aberta
+ou arquivada, leia a checklist dela: `docs/specs/<id>/qa/browser-checklist.md`,
+ou `docs/specs/archive/<id>/qa/browser-checklist.md` depois do `archive`. É a
+única lista de verificação da spec e o mapa da funcionalidade: cada verificação
+atualiza a mesma lista, e o `**Resultado:**` de cada caso diz o que passou da
+última vez.

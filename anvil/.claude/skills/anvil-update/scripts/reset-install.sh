@@ -482,15 +482,21 @@ PROJETO=""
 
 # Perfis sao do projeto e o reset nao os escreve. A checagem roda da copia NOVA,
 # em $FROM_ABS, para que ate um /anvil-update invocado pela skill velha avise o
-# que o boot precisa promover.
+# que o boot precisa promover. A secao "Verificacao no app" e do projeto, que o
+# boot preenche: sai dos dois lados antes da comparacao.
+sem_secao_do_projeto() {
+    awk '/^## / { fora = ($0 == "## Verificação no app") } !fora' "$1"
+}
 reporta_perfis() {
     local fonte="$FROM_ABS/.claude/skills/anvil-docs/templates/verification-anvil.md"
     local destino="$PROJETO/docs/agents/verification.md"
     [ -f "$fonte" ] || return 0
     if [ ! -f "$destino" ]; then
         echo "BOOT PENDENTE: sem docs/agents/verification.md"
-    elif ! cmp -s "$destino" "$fonte"; then
+    elif ! cmp -s <(sem_secao_do_projeto "$destino") <(sem_secao_do_projeto "$fonte"); then
         echo "BOOT PENDENTE: docs/agents/verification.md diverge do template novo"
+    elif grep -qxF '## Verificação no app' "$fonte" && ! grep -qxF '## Verificação no app' "$destino"; then
+        echo "BOOT PENDENTE: docs/agents/verification.md sem a seção Verificação no app"
     fi
 }
 
