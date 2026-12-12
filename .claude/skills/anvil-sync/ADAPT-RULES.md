@@ -121,8 +121,20 @@ Só para skills do `pstack`, que são escritas para o Cursor.
 | frontmatter `mode` · `icon` · `color` · `reminder` | **descartar** — não existem no Claude Code |
 | slugs `gpt-5.6-sol-max`, `grok-4.6-fast-xhigh`, `claude-fable-5-thinking-max` | variantes Claude |
 | `subagent_type: generalPurpose` | `subagent_type: general-purpose` |
+| `subagent_type` de agente do plugin (`comment-sicko`) | `subagent_type: general-purpose`, com o arquivo do agente, trazido pelo `extra` para `references/` da skill, como brief |
 | `environment: "cloud"` · `cloud_base_branch` | **descartar** — agente na nuvem do Cursor; no Claude Code o subagente roda local, e a isolação é worktree |
 | skill de outro plugin (`cursor-team-kit`) | remover a referência, ou apontar para a equivalente do anvil |
+
+**O agente do plugin.** O pstack define subagentes em `agents/`, fora da árvore
+da skill, e o Cursor os carrega pelo plugin. No anvil, o arquivo entra pelo
+`extra` como referência da própria skill, e o despacho passa a ser um subagente
+geral que o lê como brief. Assim a skill funciona em qualquer harness que
+despache subagente geral, sem instalar agente, e o arquivo continua no merge
+3-way. Hoje só o `anvil-no-comments` usa, com o `comment-sicko`.
+
+**Skill do pstack fora do payload.** Uma referência a skill do próprio pstack que
+o anvil não vendoriza, como o `/why`, tem o tratamento da skill de outro plugin:
+aponta para a equivalente do anvil ou sai.
 
 `disable-model-invocation: true` **é suportado** pelo Claude Code, e o
 `decursor` não o descarta. Quem o tira é a regra `invocable`, e só nas skills
@@ -398,7 +410,7 @@ update **não os re-adicionar** a cada sincronização.
 
 ```yaml
 strip: [agents]                      # metadados do Codex, que não usamos
-strip: [scripts, "playbooks/eval.md"]   # o que não sobreviveu do poteto-mode
+strip: [scripts, "playbooks/autonomous-run.md"]   # o que não sobreviveu do poteto-mode
 ```
 
 Sem o `strip` registrado, todo update traz de volta o que você tirou, e você

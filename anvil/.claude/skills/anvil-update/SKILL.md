@@ -65,13 +65,21 @@ usuário; sem camada omp, ela não é escrita.
 A **guarda de merge** é instalada uma vez por usuário e roda em todo repositório
 da máquina, mas só age em projeto anvil — o que tem `.claude/rules/anvil.md`. No
 `~/.claude/settings.json`, o reset acrescenta a `hooks.PreToolUse` uma entrada
-`Bash` com o comando `bash "$HOME/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh"`,
-e só ela: a entrada é achada por esse comando, rodar de novo não a duplica, e o
-resto do arquivo fica. Settings que não é um objeto JSON com `hooks.PreToolUse` em
-lista, ou máquina sem um Python 3 que execute — `python3`, `python` ou `py -3`; o
-atalho da Microsoft Store não conta —, deixa o arquivo intocado, e o dry-run diz o
-comando para registrar à mão. No omp, a guarda é o hook da camada em
-`~/.omp/agent/hooks/pre/`.
+`Bash` com o comando `bash "$HOME/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh"`
+e `"timeout": 1800`, e só ela: a entrada é achada por esse comando, rodar de novo
+não a duplica, e o resto do arquivo fica. Settings que não é um objeto JSON com
+`hooks.PreToolUse` em lista, ou máquina sem um Python 3 que execute — `python3`,
+`python` ou `py -3`; o atalho da Microsoft Store não conta —, deixa o arquivo
+intocado, e o dry-run diz o comando e o timeout para registrar à mão. No omp, a
+guarda é o hook da camada em `~/.omp/agent/hooks/pre/`.
+
+O **timeout** existe porque a guarda roda a suíte do projeto: quando o commit que
+o merge ou o PR leva não passou verde pelo `gate.sh`, ela roda o gate antes de
+liberar, e a suíte leva minutos. O padrão do Claude Code, 60 segundos, a
+cortaria; o hook ganha 30 minutos, e a entrada já registrada sem esse timeout, ou
+com outro, o recebe no próximo reset. O hook do omp tem o mesmo prazo, roda a
+guarda sem prender o omp e, estourado o prazo, bloqueia o comando: a guarda não
+concluiu, e o merge ou o PR não passa sem conferência.
 
 O **workz** prepara os worktrees dos implementers, e o reset o confere depois de
 instalar o payload. Presente no `PATH`, só a versão é relatada. Ausente, no macOS
@@ -205,10 +213,10 @@ linhas `omp:` do lock ficam como estavam.
 
 Depois, as diretivas do `~/.claude/CLAUDE.md`: arquivo novo, bloco novo no topo,
 bloco em dia ou bloco que será substituído. E a guarda de merge do
-`~/.claude/settings.json`: arquivo novo, hook novo, hook em dia, ou um `ATENÇÃO`
-quando o arquivo fica intocado. E o workz: presente, com a versão; ausente e
-instalado pelo Homebrew; ou um `ATENÇÃO` com a URL da release `v0.11.0`, quando
-não há Homebrew no macOS.
+`~/.claude/settings.json`: arquivo novo, hook novo, hook que ganha o timeout, hook
+em dia, ou um `ATENÇÃO` quando o arquivo fica intocado. E o workz: presente, com
+a versão; ausente e instalado pelo Homebrew; ou um `ATENÇÃO` com a URL da release
+`v0.11.0`, quando não há Homebrew no macOS.
 
 Por último, o projeto: *fora de projeto anvil*, ou o projeto onde roda, com uma
 linha `BOOT PENDENTE` para cada perfil de `docs/agents/` ausente ou divergente do
@@ -315,8 +323,9 @@ sem a cópia: aponte o `/anvil-boot`, que traz o perfil do template.
   listado no dry-run
 - a camada omp: nova, mantida ou não instalada, e o sinal que decidiu
 - as diretivas: o bloco do `~/.claude/CLAUDE.md` criado, trocado ou em dia
-- a guarda de merge: o hook do `~/.claude/settings.json` registrado agora, já em
-  dia, ou o `ATENÇÃO` com o comando para registrar à mão
+- a guarda de merge: o hook do `~/.claude/settings.json` registrado agora, com o
+  timeout acertado agora, já em dia, ou o `ATENÇÃO` com o comando para registrar
+  à mão
 - o workz: a versão presente, o `brew install` que rodou agora, ou o `ATENÇÃO`
   com a URL da release `v0.11.0` — sem Homebrew no macOS ou com o `brew install`
   que falhou
@@ -333,6 +342,9 @@ sem a cópia: aponte o `/anvil-boot`, que traz o perfil do template.
   ```bash
   diff docs/agents/verification.md ~/.claude/skills/anvil-docs/templates/verification-anvil.md
   ```
+
+  A seção `## Verificação no app` é do projeto, preenchida pelo `/anvil-boot`, e
+  sempre aparece nesse diff: não é divergência a resolver.
 
 - se a estrutura de rules ou templates mudou, sugira rodar `/anvil-boot` nos
   projetos

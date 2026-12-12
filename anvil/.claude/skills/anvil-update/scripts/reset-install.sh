@@ -39,8 +39,9 @@
 # dele, e a rule alwaysApply rules/anvil-directives.md da camada omp, porque o omp
 # não lê o CLAUDE.md de usuário.
 # A guarda de merge entra no ~/.claude/settings.json como uma entrada a mais em
-# hooks.PreToolUse, achada pelo comando exato; o resto do arquivo fica. O hook do
-# omp vem com a camada.
+# hooks.PreToolUse, achada pelo comando exato, com timeout de 30 minutos, porque
+# ela roda a suíte do projeto; o resto do arquivo fica. O hook do omp vem com a
+# camada.
 # Depois do payload, o workz, que prepara os worktrees dos implementers: no PATH,
 # só a versão é relatada; ausente, no macOS com brew no PATH, entra por
 # `brew install rohansx/tap/workz`; fora disso, o relatório aponta a release
@@ -453,13 +454,20 @@ else estado_diretivas="substituido"; fi
 # A guarda de merge no ~/.claude/settings.json: a entrada e nossa pelo comando
 # exato. O Python 3 le e escreve o JSON; sem ele, ou com um settings que nao e um
 # objeto com hooks.PreToolUse em lista, o arquivo fica intocado e o relatorio avisa.
+# O timeout, em segundos, comporta a suite de minutos que a guarda roda quando o
+# commit que entra nao passou verde; o padrao do Claude Code, 60s, a cortaria. A
+# entrada achada com outro timeout, ou sem ele, ganha este. O Python roda isolado
+# (-I), pelo roda_python do find-python.sh: um PYTHONHOME ou PYTHONPATH vazado, como o que
+# o AppImage do Iron passa aos terminais, o quebraria.
 SETTINGS="$U/.claude/settings.json"
 GUARDA_CMD='bash "$HOME/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh"'
-GUARDA_JSON='{"matcher": "Bash", "hooks": [{"type": "command", "command": "bash \"$HOME/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh\""}]}'
+GUARDA_TIMEOUT=1800
+GUARDA_JSON='{"matcher": "Bash", "hooks": [{"type": "command", "command": "bash \"$HOME/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh\"", "timeout": '"$GUARDA_TIMEOUT"'}]}'
 guarda_settings() {  # <estado|escreve>
-    roda_python - "$1" "$SETTINGS" "$GUARDA_CMD" <<'PYEOF'
+    roda_python - "$1" "$SETTINGS" "$GUARDA_CMD" "$GUARDA_TIMEOUT" <<'PYEOF'
 import json, os, sys
-modo, caminho, cmd = sys.argv[1:4]
+modo, caminho, cmd, prazo = sys.argv[1:5]
+prazo = int(prazo)
 if not os.path.exists(caminho):
     dados, estado = {}, "arquivo-novo"
 else:
@@ -473,12 +481,16 @@ hooks = dados.get("hooks", {}) if isinstance(dados, dict) else None
 pre = hooks.get("PreToolUse", []) if isinstance(hooks, dict) else None
 if not isinstance(pre, list) or not all(isinstance(e, dict) for e in pre):
     print("invalido"); sys.exit()
-if any(isinstance(h, dict) and h.get("command") == cmd for e in pre for h in (e.get("hooks") or [])):
-    estado = "em-dia"
+nossas = [h for e in pre for h in (e.get("hooks") or []) if isinstance(h, dict) and h.get("command") == cmd]
+if nossas:
+    estado = "em-dia" if all(h.get("timeout") == prazo for h in nossas) else "prazo"
 if modo == "estado":
     print(estado); sys.exit()
 if estado != "em-dia":
-    pre.append({"matcher": "Bash", "hooks": [{"type": "command", "command": cmd}]})
+    for h in nossas:
+        h["timeout"] = prazo
+    if not nossas:
+        pre.append({"matcher": "Bash", "hooks": [{"type": "command", "command": cmd, "timeout": prazo}]})
     hooks["PreToolUse"] = pre
     dados["hooks"] = hooks
     # open com "w" trunca no lugar: o arquivo mantem as permissoes, e o alvo, se for symlink
@@ -513,15 +525,22 @@ PROJETO=""
 
 # Perfis sao do projeto e o reset nao os escreve. A checagem roda da copia NOVA,
 # em $FROM_ABS, para que ate um /anvil-update invocado pela skill velha avise o
-# que o boot precisa promover.
+# que o boot precisa promover. A secao "Verificacao no app" e do projeto, que o
+# boot preenche: sai dos dois lados antes da comparacao.
+SECAO_DO_PROJETO='## Verificação no app'
+sem_secao_do_projeto() {
+    awk -v secao="$SECAO_DO_PROJETO" '/^## / { fora = ($0 == secao) } !fora' "$1"
+}
 reporta_perfis() {
     local fonte="$FROM_ABS/.claude/skills/anvil-docs/templates/verification-anvil.md"
     local destino="$PROJETO/docs/agents/verification.md"
     [ -f "$fonte" ] || return 0
     if [ ! -f "$destino" ]; then
         echo "BOOT PENDENTE: sem docs/agents/verification.md"
-    elif ! cmp -s "$destino" "$fonte"; then
+    elif ! cmp -s <(sem_secao_do_projeto "$destino") <(sem_secao_do_projeto "$fonte"); then
         echo "BOOT PENDENTE: docs/agents/verification.md diverge do template novo"
+    elif grep -qxF "$SECAO_DO_PROJETO" "$fonte" && ! grep -qxF "$SECAO_DO_PROJETO" "$destino"; then
+        echo "BOOT PENDENTE: docs/agents/verification.md sem a seção Verificação no app"
     fi
 }
 
@@ -608,9 +627,10 @@ esac
 case "$estado_guarda" in
     sem-fonte)    echo "guarda de merge: o payload não traz o guard-spec-merge.sh, ~/.claude/settings.json fica intocado" ;;
     arquivo-novo) echo "guarda de merge em ~/.claude/settings.json: o arquivo não existe e será criado com o hook PreToolUse/Bash" ;;
-    nova)         echo "guarda de merge em ~/.claude/settings.json: hook PreToolUse/Bash novo; o resto do arquivo fica" ;;
+    nova)         echo "guarda de merge em ~/.claude/settings.json: hook PreToolUse/Bash novo, com timeout de ${GUARDA_TIMEOUT}s; o resto do arquivo fica" ;;
+    prazo)        echo "guarda de merge em ~/.claude/settings.json: o hook ganha o timeout de ${GUARDA_TIMEOUT}s, para a suíte que a guarda roda; o resto do arquivo fica" ;;
     em-dia)       echo "guarda de merge em ~/.claude/settings.json: hook em dia" ;;
-    *)            echo "ATENÇÃO, guarda de merge: ~/.claude/settings.json fica intocado ($([ "$estado_guarda" = sem-python ] && echo "sem python3 para editá-lo" || echo "não é um objeto JSON com hooks.PreToolUse em lista")); registre à mão o hook PreToolUse/Bash com o comando: $GUARDA_CMD"
+    *)            echo "ATENÇÃO, guarda de merge: ~/.claude/settings.json fica intocado ($([ "$estado_guarda" = sem-python ] && echo "sem python3 para editá-lo" || echo "não é um objeto JSON com hooks.PreToolUse em lista")); registre à mão o hook PreToolUse/Bash com o comando: $GUARDA_CMD, e \"timeout\": $GUARDA_TIMEOUT"
                   if [ "$estado_guarda" = sem-python ] && [ "$WINDOWS" -eq 1 ]; then
                       echo "  sem Python 3$(dica_python)."
                       echo "  À mão, acrescente esta entrada à lista hooks.PreToolUse do ~/.claude/settings.json: $GUARDA_JSON"
@@ -734,7 +754,7 @@ case "$estado_diretivas" in
     arquivo-novo|bloco-novo|substituido) escreve_diretivas ;;
 esac
 case "$estado_guarda" in
-    arquivo-novo|nova) guarda_settings escreve ;;
+    arquivo-novo|nova|prazo) guarda_settings escreve ;;
 esac
 
 # workz: so o caso brew executa algo. A saida do brew vai para stderr, e o

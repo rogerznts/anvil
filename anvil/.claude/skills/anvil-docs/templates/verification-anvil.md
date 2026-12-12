@@ -133,12 +133,38 @@ Mas quando a suíte fecha vermelha, você não tem um defeito: tem uma bissecç�
 N tickets candidatos, sobre commits já entrelaçados, e cada tentativa custa uma
 suíte inteira. O verde por ticket é o que faz do commit uma âncora confiável.
 
+**O gate roda pelo `gate.sh`, no ticket avulso e na spec:**
+
+```bash
+bash ~/.claude/skills/anvil-docs/scripts/gate.sh run
+```
+
+Ele roda o bloco da raiz do repositório e sai com o código dele. No verde, e só
+com a árvore limpa, registra o SHA do `HEAD` num registro local do repositório,
+fora do versionamento e compartilhado entre os worktrees. `gate.sh check <sha>`
+responde se aquele commit já passou verde, ou se herda o verde: commit cujo
+ancestral registrado mais próximo difere dele só em `docs/` herda. A herança supõe
+que a suíte não lê `docs/`; num projeto cuja suíte lê — um teste dos links da
+documentação, um gerador do site —, ela não se desliga: rode o `gate.sh run` de
+novo depois do commit de documento, antes do merge, porque a guarda não o roda. O
+bloco rodado à mão não registra nada, e a guarda de merge roda a suíte de novo.
+
 **No fluxo da spec, pela `anvil-implement-spec`, o gate roda uma vez, sobre o
 branch da spec inteiro, depois da correção do review e antes de os tickets
-fecharem.** Quem conduz o roda, e vermelho os tickets não fecham. Os commits de
-cada implementer seguem a regra dos commits do meio, abaixo. A bissecção volta a
-ser possível, e é o custo aceito para pagar um review e um gate por spec, e não
-um por ticket.
+fecharem.** O fim da spec segue esta ordem:
+
+1. **Review e correção**, como diz *Onde a revisão roda*.
+2. **A verificação no app, opcional.** Quem conduz pergunta ao usuário se ela
+   roda e, com sim, chama o `anvil-browser-qa` com a spec, como diz a seção
+   *Verificação no app*. Cada caso que falha vira P1 e vai a um implementer
+   novo, que o corrige; a verificação roda de novo os casos que falharam antes
+   do gate.
+3. **O gate, uma vez só**, pelo `gate.sh`. Vermelho, os tickets não fecham.
+4. **O fechamento dos tickets.**
+
+Os commits de cada implementer seguem a regra dos commits do meio, abaixo. A
+bissecção volta a ser possível, e é o custo aceito para pagar um review e um gate
+por spec, e não um por ticket.
 
 **Os commits do meio do ticket.** Commit que muda código roda o laço curto, se o
 projeto tiver um; sem ele, roda o gate. Commit só de documento ou de registro,
@@ -150,11 +176,17 @@ documentação e o registro do ticket enquanto ele roda; o commit que fecha o
 ticket espera o verde. O tempo de máquina não é tempo seu. A suíte inteira
 rodando bloqueante a cada commit do ticket é o custo que esta seção corta.
 
-**Antes do merge, a suíte inteira roda mais uma vez, sobre o branch completo.**
-No ticket avulso, não é redundante com o gate por ticket: ela pega a interação
-entre tickets, que nenhum gate individual viu. No fluxo da spec, o gate da spec é
-essa rodada. No piloto automático, a skill `anvil-auto`, essa rodada é a prova
-que ele roda antes de fechar a spec.
+**Antes do merge, a suíte inteira roda mais uma vez, sobre o branch completo, e
+essa rodada é a da guarda de merge.** A guarda confere o SHA do que vai entrar
+pelo `gate.sh check`: um SHA já verde passa sem a suíte rodar de novo, e um SHA
+sem registro roda o `gate.sh`, cujo vermelho bloqueia o merge. No ticket avulso,
+não é redundante com o gate por ticket: ela pega a interação entre tickets, que
+nenhum gate individual viu. No fluxo da spec, o gate da spec já é essa rodada:
+rodado pelo `gate.sh` com a árvore limpa, ele deixa verde o SHA que vai entrar, e
+a guarda não o repete. O commit só de documento que vem depois do gate — o
+`archive`, a linha `PR:` — herda o verde pelo `gate.sh check`, e a guarda também
+não roda a suíte por ele. No piloto automático, a skill `anvil-auto`, essa rodada
+é a prova que ele roda antes de fechar a spec.
 
 ### O laço curto, quando a suíte começar a doer
 
@@ -180,3 +212,31 @@ vira redução de cobertura. Seleção larga demais é o sinal de rodar o gate d
 A decisão está no ADR-0020 do anvil — o gate roda por ticket, no commit que o
 fecha —, revista no fluxo da spec pelo ADR-0023 do anvil — a `implement-spec`
 conduz a spec com um review só no fim.
+
+## Verificação no app
+
+A verificação no app prova a spec com o app rodando, caso a caso, pela checklist
+do `anvil-browser-qa`. Esta seção é do projeto: o `anvil-boot` a escreve com o
+que a varredura achou, o `anvil-browser-qa` completa o que faltar na primeira
+verificação, e a comparação do perfil com o template do anvil a deixa de fora.
+
+- subir: <comando que sobe o app isolado, sem tocar no ambiente de quem trabalha>
+- conferir: <como saber que subiu: URL, porta ou healthcheck>
+- operar: <como os casos rodam: o comando do harness, ou a URL de entrada no navegador>
+- provar: <o que vale como evidência de um caso e onde ela fica>
+- limpar: <comando que derruba o app e apaga o estado da verificação>
+- método:
+
+O `método:` é `harness` — o harness do próprio projeto, como uma suíte
+Playwright — ou `browser-omp` — o `browser` do OMP. Vazio, o `anvil-browser-qa`
+pergunta na primeira verificação e grava a resposta aqui. Quem conduz pode pedir
+outro método para uma spec: o `anvil-browser-qa` o grava na linha `**Método:**`
+do cabeçalho da checklist dela, e as verificações seguintes da spec o leem ali
+antes deste campo.
+
+**A fonte é a checklist.** Para verificar ou reproduzir algo de uma spec, aberta
+ou arquivada, leia a checklist dela: `docs/specs/<id>/qa/browser-checklist.md`,
+ou `docs/specs/archive/<id>/qa/browser-checklist.md` depois do `archive`. É a
+única lista de verificação da spec e o mapa da funcionalidade: cada verificação
+atualiza a mesma lista, e o `**Resultado:**` de cada caso diz o que passou da
+última vez.

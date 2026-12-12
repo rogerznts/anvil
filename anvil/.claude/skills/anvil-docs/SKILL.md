@@ -192,10 +192,13 @@ confira o gatilho do `adopt`, em [Verbos](#verbos). Com gatilho, **pare e use
    É esse arquivo que faz as skills de fluxo publicarem em `docs/specs/` sem
    conhecerem esse caminho.
 4. Instalar [templates/verification-anvil.md](templates/verification-anvil.md)
-   como `docs/agents/verification.md`. Ausente → copiar. Idêntico → seguir.
-   Divergente → mostrar o diff e esperar aprovação; **nunca sobrescrever** um
-   perfil que o projeto pode ter ajustado. É dele que `anvil-code-review` e
-   `anvil-implement` tiram classe, orçamento e escopo diff-only.
+   como `docs/agents/verification.md`. Ausente → copiar. Existente → comparar
+   seção por seção, pelo título, pela regra da seção *Issue tracker* do
+   `anvil-boot`: a seção `## Verificação no app` é do projeto e fica fora da
+   comparação, a que falta se propõe acrescentar e a divergente mostra o diff e
+   espera aprovação; **nunca sobrescrever** um perfil que o projeto pode ter
+   ajustado. É dele que `anvil-code-review` e `anvil-implement` tiram classe,
+   orçamento e escopo diff-only.
 5. Rodar o verbo `index`.
 
 ## Contrato de stack
@@ -215,10 +218,20 @@ a raiz do `git`, ou o diretório corrente no caso do `find-dupes`.
   alcança pelo caminho do arquivo. O verbo `index` roda no passo 9 e acrescenta
   o que ele imprime.
 - `bash ~/.claude/skills/anvil-docs/scripts/validate.sh ship-ready [branch...]` —
-  a spec do branch atual, e a de cada branch passado, está fechada (tickets
-  `resolved`, sem caixa `- [ ]` aberta) **e arquivada**, lida do commit de cada um. É o que o hook de merge
-  chama, passando os branches que o `git merge` nomeia, e é o que impõe o
-  `archive` antes do merge ou do PR.
+  a spec de cada branch passado, ou a do atual sem argumento, está fechada
+  (tickets `resolved`, sem caixa `- [ ]` aberta) **e arquivada**, lida do commit
+  de cada um. É o que o hook de merge chama, passando o branch que o merge ou o PR
+  leva — os que o `git merge` nomeia, o `--head` do PR, ou o atual —, e é o que
+  impõe o `archive` antes do merge ou do PR. Liberada a spec, o hook confere a
+  suíte do commit que entra pelo `gate.sh check`, e roda o gate quando ele não
+  passou verde.
+- `bash ~/.claude/skills/anvil-docs/scripts/gate.sh run` — o gate: roda o bloco
+  `bash` da seção `## Comando de verificação` do `.claude/rules/anvil.md` e, no
+  verde com a árvore limpa, registra o SHA do `HEAD` em
+  `$(git rev-parse --git-common-dir)/anvil-gate`. `gate.sh check <sha>` sai `0`
+  se o commit já passou verde, ou se herda o verde: o ancestral registrado mais
+  próximo difere dele só em `docs/`. `gate.sh has <sha>` sai `0` se o commit tem a
+  seção. Projeto sem a seção não roda nada e sai `0`.
 - `bash ~/.claude/skills/anvil-docs/scripts/find-dupes.sh docs` — conteúdo
   duplicado: mesmo hash, mesmo identificador de artefato, mesmo título. O `adopt`
   roda no começo e no fim; vale rodar à mão depois de qualquer movimentação em

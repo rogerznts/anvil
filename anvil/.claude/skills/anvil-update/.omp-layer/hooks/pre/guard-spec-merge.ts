@@ -19,9 +19,14 @@
 // Só o tool `bash` é interceptado: comando disparado pelo `eval` escapa, como
 // escapa do hook do Claude o que não passa pelo Bash.
 //
+// A guarda roda a suíte do projeto quando o commit que entra não passou verde, e
+// a suíte leva minutos. Por isso a guarda roda sem bloquear o omp, com o mesmo
+// timeout de 30 minutos do hook do Claude Code. Estourado o prazo, o comando é
+// bloqueado: a guarda não concluiu, e o merge ou o PR não passa sem conferência.
+//
 // Instalado pelo /anvil-update em ~/.omp/agent/hooks/pre/. Não edite a cópia instalada:
 // o próximo update a reescreve.
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
@@ -32,6 +37,38 @@ import type { HookAPI, HookContext } from "@oh-my-pi/pi-coding-agent/extensibili
 const GUARDA = ".claude/skills/anvil-docs/scripts/guard-spec-merge.sh";
 const GIT_BASH = ".claude/skills/anvil-docs/scripts/git-bash.cjs";
 const MARCADOR = ".claude/rules/anvil.md";
+// O mesmo do hook do Claude Code, que o reset-install.sh grava em segundos
+const TIMEOUT_MS = 1800 * 1000;
+
+// A guarda alimentada pelo stdin, sem prender o omp enquanto a suíte roda
+function rodaGuarda(bash: string, guarda: string, raiz: string, entrada: string) {
+	const { promise, resolve } = Promise.withResolvers<{ status: number | null; stderr: string; estourou: boolean; erro: string | null }>();
+	const filho = spawn(bash, [guarda], {
+		cwd: raiz,
+		env: { ...process.env, CLAUDE_PROJECT_DIR: raiz },
+		stdio: ["pipe", "ignore", "pipe"],
+	});
+	let stderr = "";
+	let estourou = false;
+	const prazo = setTimeout(() => {
+		estourou = true;
+		filho.kill("SIGKILL");
+	}, TIMEOUT_MS);
+	filho.stderr.setEncoding("utf8");
+	filho.stderr.on("data", (parte: string) => {
+		stderr += parte;
+	});
+	filho.on("error", erro => {
+		clearTimeout(prazo);
+		resolve({ status: null, stderr, estourou, erro: erro.message });
+	});
+	filho.on("close", (status, sinal) => {
+		clearTimeout(prazo);
+		resolve({ status, stderr, estourou, erro: status === null && !estourou ? `sinal ${sinal}` : null });
+	});
+	filho.stdin.end(entrada);
+	return promise;
+}
 
 function avisa(ctx: HookContext, mensagem: string) {
 	ctx.ui.notify(mensagem, "warning");
@@ -62,14 +99,12 @@ export default function guardSpecMerge(pi: HookAPI): void {
 			return avisa(ctx, "guarda de merge desligada: o bash.exe do Git for Windows não foi achado (nem por ANVIL_BASH, nem por `git --exec-path`, nem em %ProgramFiles%\\Git\\bin), e nenhum git merge nem PR do gh ou do tea deste projeto é verificado. Instale o Git for Windows, ou aponte ANVIL_BASH para o bash.exe dele.");
 		}
 
-		const r = spawnSync(bash, [bashPath(guarda)], {
-			cwd: raiz,
-			input: JSON.stringify({ tool_name: "Bash", tool_input: { command } }),
-			env: { ...process.env, CLAUDE_PROJECT_DIR: raiz },
-			encoding: "utf8",
-		});
-		if (r.error || r.status === null) {
-			return avisa(ctx, `guarda de merge não rodou (${r.error ? r.error.message : `sinal ${r.signal}`}, com ${bash}): este comando passa sem verificação.`);
+		const r = await rodaGuarda(bash, bashPath(guarda), raiz, JSON.stringify({ tool_name: "Bash", tool_input: { command } }));
+		if (r.estourou) {
+			return { block: true, reason: `A guarda de merge do anvil passou de ${TIMEOUT_MS / 60000} minutos sem concluir, rodando a suíte do commit que entra. Rode o gate antes, com a árvore limpa: bash ~/.claude/skills/anvil-docs/scripts/gate.sh run` };
+		}
+		if (r.erro !== null) {
+			return avisa(ctx, `guarda de merge não rodou (${r.erro}, com ${bash}): este comando passa sem verificação.`);
 		}
 		if (r.status === 2) return { block: true, reason: r.stderr.trim() };
 		if (r.status !== 0 && r.stderr.trim()) return avisa(ctx, r.stderr.trim());

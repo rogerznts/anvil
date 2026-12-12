@@ -35,6 +35,7 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs arquivadas
 
+- [022 — Verificação no app, gate com SHA verde e skills do pstack pelo manifesto](./specs/archive/022-feature-verificacao-no-app/spec.md) — `feature/022-verificacao-no-app`, 5 tickets
 - [021 — O cabeçalho da rule das diretivas tem uma fonte só](./specs/archive/021-extension-directives-rule-header/spec.md) — `extension/021-directives-rule-header`, 1 ticket
 - [020 — O `dev-link.sh` gera a rule das diretivas no HOME dev](./specs/archive/020-extension-dev-link-directives-rule/spec.md) — `extension/020-dev-link-directives-rule`, 1 ticket
 - [019 — As skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima](./specs/archive/019-feature-card-do-iron-nas-skills/spec.md) — `feature/019-card-do-iron-nas-skills`, 6 tickets

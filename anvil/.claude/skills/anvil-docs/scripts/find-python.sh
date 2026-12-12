@@ -13,11 +13,15 @@
 # saída de várias linhas, a primeira linha da guarda virava "verifica\r", que não
 # casa com nada, e a guarda deixava passar. Ali a saída perde o \r, com a saída
 # do Python preservada; fora do Windows, o Python roda direto.
+# Os dois rodam o Python isolado (-I): um PYTHONHOME ou PYTHONPATH vazado no
+# ambiente, como o que o AppImage do Iron passa aos terminais, faz o python3 do
+# sistema falhar antes de rodar qualquer linha, e a guarda passaria a verificar
+# tudo, ou o teste daria o intérprete por ausente.
 # dica_python imprime, no Windows, o complemento da mensagem de "sem Python",
 # começando por " — "; fora dele, nada, e a mensagem fica como era.
 
 python_executa() {
-    "$@" -c 'import json, sys; sys.exit(0 if sys.version_info[0] == 3 else 1)' >/dev/null 2>&1
+    "$@" -I -c 'import json, sys; sys.exit(0 if sys.version_info[0] == 3 else 1)' >/dev/null 2>&1
 }
 
 acha_python() {
@@ -33,9 +37,9 @@ python_no_windows() {
 
 roda_python() {
     if python_no_windows; then
-        ( set -o pipefail; "${PY[@]}" "$@" | tr -d '\r' )
+        ( set -o pipefail; "${PY[@]}" -I "$@" | tr -d '\r' )
     else
-        "${PY[@]}" "$@"
+        "${PY[@]}" -I "$@"
     fi
 }
 

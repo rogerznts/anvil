@@ -17,11 +17,28 @@
 # mensagem. A raiz vem do projeto; o validate.sh, da instalação de usuário, ao
 # lado deste script.
 #
-# "A spec do branch" é a do branch atual E a de cada branch que o `git merge`
-# nomeia. Olhando só o atual, o merge local disparado da `main` — o jeito natural
-# de mesclar — passava sem conferir nada: a `main` não tem número. `git
-# cherry-pick` fica de fora de propósito: é como se integra trabalho com a spec
-# ainda aberta.
+# "A spec do branch" é a do branch que o merge ou o PR leva, e não a do checkout:
+# cada branch que o `git merge` nomeia, o `--head` do `gh pr create` e do `tea pr
+# create` (o `head=` do `gh api`), ou o branch atual quando o PR não diz o
+# `--head`, e no `gh pr merge` e no `tea pr merge`. Olhando o checkout, o merge
+# local disparado da `main` — o jeito natural de mesclar — passava sem conferir
+# nada, porque a `main` não tem número; e o PR de um branch sem spec, aberto de um
+# checkout numa spec aberta, era bloqueado pela spec errada. `git merge` sem
+# branch nomeado não leva branch de spec nenhum. `git cherry-pick` fica de fora de
+# propósito: é como se integra trabalho com a spec ainda aberta.
+#
+# Liberados tickets e archive, a guarda confere a suíte do commit que entra: a
+# ponta de cada alvo, pelo `gate.sh check`, ao lado deste script. SHA já verde
+# passa sem a suíte rodar. SHA sem registro roda o `gate.sh run` — no checkout,
+# quando o alvo é o HEAD e a árvore está limpa; num worktree temporário, no
+# commit do alvo, nos outros casos — e qualquer saída que não seja 0, a suíte
+# vermelha ou o bloco quebrado, bloqueia, com o fim da saída. Commit sem a seção
+# do gate no `.claude/rules/anvil.md`, pelo `gate.sh has`, passa sem rodar nada.
+# A suíte roda dentro do hook: por isso o hook instalado tem `timeout` de 30
+# minutos, no Claude Code e no omp. No worktree temporário só existe o que é
+# versionado: a suíte que precisa de dependência instalada ou de `.env` fica
+# vermelha ali. O caminho é rodar o `gate.sh run` no checkout do alvo, com a
+# árvore limpa, antes do merge ou do PR: o SHA registrado passa sem a suíte.
 #
 # As duas metades importam. Fechar os tickets e deixar a spec em `docs/specs/`
 # é o caso do mosk de novo, um passo adiante: a spec chega ao branch padrão sem
@@ -46,8 +63,14 @@
 #      heredoc, comentário ou argumento de outro comando (`echo git merge`).
 #   3. Qualquer coisa que impeça a prova (sem python3, parse falhando, heredoc
 #      sem fim) resulta em VERIFICAR, não em ignorar. E, sem prova de quais
-#      branches o merge nomeia — alvo com `$` ou crase também não é prova —,
-#      confere todo nome no comando com cara de branch de spec.
+#      branches o merge ou o PR leva — alvo com `$` ou crase também não é
+#      prova —, confere o branch atual e todo nome no comando com cara de
+#      branch de spec.
+#
+# O python3 roda isolado (`-I`): um PYTHONHOME ou PYTHONPATH vazado no ambiente,
+# como o que o AppImage do Iron passa aos terminais, quebrava o python3, e a
+# falha virava VERIFICAR para todo comando que cita os verbos — o `gh pr list`, o
+# heredoc que grava um ticket.
 #
 # O custo é falso positivo: o que não se prova menção — `sudo echo git merge`,
 # uma aspa sem par — é conferido. É barato — a mensagem diz o que falta — e é o
@@ -71,6 +94,11 @@
 #     desalinha as outras;
 #   - merge por SHA, ou por alvo que não resolve para um branch de spec: sem
 #     nome de branch não há número, e sem número não há spec;
+#   - PR cujo `--head` não existe no repositório local: sem o commit, não há spec
+#     para ler nem suíte para rodar;
+#   - o `gh pr merge <n>` e o `tea pr merge <n>` disparados de outro branch, como
+#     a `main`: a guarda julga o branch atual, e não o head do PR <n>. Só a API do
+#     forge diz qual é o head, e resolvê-lo poria a rede dentro do hook;
 #   - outro verbo que traz o branch da spec para a `main`: `git pull . {spec}`,
 #     `git rebase {spec}` e `git reset --hard {spec}` — e o merge por alias do
 #     git, que tem outro nome.
@@ -107,10 +135,11 @@ fi
 
 # --- 2. tentar provar que é apenas menção -------------------------------------
 DECISAO="verifica"
-# Os branches que o merge nomeia, um por linha. Até o Python provar quais são,
-# vale todo nome com cara de branch de spec: o falso positivo é uma spec a mais
-# conferida. `\n` e `\t` do JSON viram espaço para não grudarem no nome.
-ALVOS="$(printf '%s' "$INPUT" | sed 's/\\[nt]/ /g' |
+# Os branches que o merge ou o PR leva, um por linha. Até o Python provar quais
+# são, vale o branch atual e todo nome com cara de branch de spec: o falso
+# positivo é uma spec a mais conferida. `\n` e `\t` do JSON viram espaço para não
+# grudarem no nome.
+ALVOS="$(echo HEAD; printf '%s' "$INPUT" | sed 's/\\[nt]/ /g' |
     grep -oE '([A-Za-z0-9._-]+/)*[a-z]+/[0-9]{3}-[A-Za-z0-9._/-]*')"
 # O Python 3 que de fato executa, pela regra única do find-python.sh, ao lado.
 # Carregado só aqui, depois do filtro barato: o teste custa um processo.
@@ -287,6 +316,10 @@ def redireciona(tok):
 # `--input`) e GET quando não há. O endpoint é o primeiro argumento que não é
 # opção nem valor de opção. Método ou endpoint com `$` ou crase só se sabe na
 # execução: sem prova de que não é POST em pulls, vale como se fosse.
+#
+# Devolve se abre o PR e o branch que ele leva: o campo `head=`, sem o dono de
+# `dono:branch`, ou o atual sem ele. Com `--input`, o campo está num arquivo, e o
+# branch é None: sem prova.
 GH_API_VALOR = {"-X", "--method", "-f", "--raw-field", "-F", "--field",
                 "--input", "-H", "--header", "-q", "--jq", "-t", "--template",
                 "--hostname", "--cache", "-p", "--preview"}
@@ -297,7 +330,7 @@ def incognita(tok):
     return "$" in tok or "`" in tok
 
 def gh_api_abre_pr(args):
-    metodo, endpoint, parametro = None, None, False
+    metodo, endpoint, parametro, cabeca, entrada = None, None, False, None, False
     args = iter(args)
     for arg in args:
         if redireciona(arg):
@@ -318,11 +351,32 @@ def gh_api_abre_pr(args):
             continue
         if opcao in ("-X", "--method"):
             metodo = valor
+        elif opcao == "--input":
+            entrada = True
+        elif opcao in GH_API_PARAMETRO and valor.startswith("head="):
+            cabeca = valor[5:].rsplit(":", 1)[-1]
         parametro = parametro or opcao in GH_API_PARAMETRO
     if endpoint is None:
-        return False
+        return False, None
     post = parametro if metodo is None else metodo.upper() == "POST" or incognita(metodo)
-    return post and (PULLS.search(endpoint) is not None or incognita(endpoint))
+    abre = post and (PULLS.search(endpoint) is not None or incognita(endpoint))
+    return abre, cabeca or (None if entrada else "HEAD")
+
+# O branch que o `gh pr create` ou o `tea pr create` leva: o do `--head`, sem o
+# dono de `dono:branch`, ou o atual sem ele.
+def cabeca_do_pr(args):
+    args = iter(args)
+    for arg in args:
+        if redireciona(arg):
+            next(args, None)
+        elif arg in ("-H", "--head"):
+            return next(args, "HEAD").rsplit(":", 1)[-1]
+        elif arg.startswith("--head="):
+            return arg[7:].rsplit(":", 1)[-1]
+        elif arg.startswith("-H"):
+            # `-Hbranch` e `-H=branch`: a opção curta com o valor colado.
+            return arg[2:].lstrip("=").rsplit(":", 1)[-1]
+    return "HEAD"
 
 comandos, atual = [], []
 for tok in tokens:
@@ -339,9 +393,9 @@ comandos.append(atual)
 # depois continua alvo — `git merge 2>&1 x` mescla o `x`. O `2` de `2>&1` entra
 # na lista, e o validate o descarta.
 #
-# A lista só prova quais branches o merge nomeia quando cada alvo é literal. Alvo
-# com `$` ou crase — `"$B"`, `$(...)` — só se sabe na execução: sem prova, vale a
-# lista larga.
+# A lista só prova quais branches o merge ou o PR leva quando cada alvo é literal.
+# Alvo com `$` ou crase — `"$B"`, `$(...)` — só se sabe na execução: sem prova,
+# vale a lista larga. O PR leva o `--head`, ou o branch atual: `HEAD` na lista.
 verifica, alvos, incerto = False, [], False
 for palavras in comandos:
     j = 0
@@ -375,11 +429,20 @@ for palavras in comandos:
             resto = palavras[k + 1 : k + 3]
             if len(resto) == 2 and resto[0] in SUB_PR and resto[1] in ACOES:
                 verifica = True
+                alvo = cabeca_do_pr(palavras[k + 3 :]) if resto[1] in ("create", "c") else "HEAD"
+                alvos.append(alvo)
+                incerto = incerto or incognita(alvo)
         if (base == "gh" or "$" in palavras[k]) and palavras[k + 1 : k + 2] == ["api"]:
-            verifica = verifica or gh_api_abre_pr(palavras[k + 2 :])
+            abre, alvo = gh_api_abre_pr(palavras[k + 2 :])
+            if abre:
+                verifica = True
+                if alvo is not None:
+                    alvos.append(alvo)
+                incerto = incerto or alvo is None or incognita(alvo)
 
-# `alvos` na segunda linha é a prova de que a lista saiu do parse. Sem ela, vale
-# a lista larga montada pelo shell.
+# `alvos` na segunda linha é a prova de que a lista saiu do parse, ainda que
+# vazia: `git merge` sem branch nomeado não leva spec. Sem ela, vale a lista larga
+# montada pelo shell.
 if verifica and not incerto:
     print("verifica"); print("alvos"); print("\n".join(alvos))
 elif verifica:
@@ -407,11 +470,17 @@ fi
 # Exit 1, e não 0: o Claude Code mostra ao usuário a saída de erro do hook que
 # falha sem ser 2, e o hook do omp a repassa como aviso. Projeto anvil sem
 # validador não passa calado.
-VALIDATE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/validate.sh"
-if [ ! -f "$VALIDATE" ]; then
-    echo "guard-spec-merge: $VALIDATE nao encontrado — nem o git merge nem o PR do gh ou do tea foi verificado. Reinstale o anvil com /anvil-update." >&2
-    exit 1
-fi
+SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VALIDATE="$SCRIPTS/validate.sh"
+GATE="$SCRIPTS/gate.sh"
+for script in "$VALIDATE" "$GATE"; do
+    if [ ! -f "$script" ]; then
+        echo "guard-spec-merge: $script nao encontrado — nem o git merge nem o PR do gh ou do tea foi verificado. Reinstale o anvil com /anvil-update." >&2
+        exit 1
+    fi
+done
+# O validate e o gate leem o repositório do diretório corrente: o do projeto.
+cd "$ROOT" || exit 1
 
 set --
 while IFS= read -r alvo; do
@@ -419,15 +488,61 @@ while IFS= read -r alvo; do
 done <<EOF
 $ALVOS
 EOF
+# A lista provada e vazia: o comando nao leva branch nenhum.
+[ "$#" -gt 0 ] || exit 0
 
 if OUT="$(bash "$VALIDATE" ship-ready "$@" 2>&1)"; then
+    # --- 4. a suíte do commit que entra ---------------------------------------
+    # Commit sem a seção do gate, pelo `gate.sh has`, passa antes de o gate rodar,
+    # para não criar um worktree que só diria "nada a rodar".
+    HEAD_SHA="$(git rev-parse -q --verify 'HEAD^{commit}')"
+    VISTOS=" "
+    WT=""
+    remove_worktree() {
+        [ -z "$WT" ] && return
+        git worktree remove --force "$WT/arvore" >/dev/null 2>&1
+        rm -rf "$WT"
+        WT=""
+    }
+    trap remove_worktree EXIT
+    for alvo in "$@"; do
+        [ "$alvo" = "-" ] && alvo="@{-1}"
+        sha="$(git rev-parse -q --verify "$alvo^{commit}")" || continue
+        case "$VISTOS" in *" $sha "*) continue ;; esac
+        VISTOS="$VISTOS$sha "
+        bash "$GATE" has "$sha" >/dev/null 2>&1 || continue
+        bash "$GATE" check "$sha" >/dev/null 2>&1 && continue
+        if [ "$sha" = "$HEAD_SHA" ] && [ -z "$(git status --porcelain)" ]; then
+            SUITE="$(bash "$GATE" run 2>&1)"
+        else
+            WT="$(mktemp -d)"
+            if ! git worktree add --detach "$WT/arvore" "$sha" >/dev/null 2>&1; then
+                echo "Bloqueado: a guarda não conseguiu criar o worktree temporário para rodar a suíte do commit $sha ($alvo), que o merge ou o PR leva." >&2
+                exit 2
+            fi
+            SUITE="$(cd "$WT/arvore" && bash "$GATE" run 2>&1)"
+        fi
+        RC=$?
+        remove_worktree
+        [ "$RC" -eq 0 ] && continue
+        {
+            echo "Bloqueado: a suíte do projeto não passou no commit $sha ($alvo), que o"
+            echo "merge ou o PR leva. O fim da saída do gate:"
+            echo
+            printf '%s\n' "$SUITE" | tail -n 40
+            echo
+            echo "Corrija, commite e rode o gate com a árvore limpa:"
+            echo "bash ~/.claude/skills/anvil-docs/scripts/gate.sh run"
+            echo "O SHA verde fica registrado, e a guarda o deixa passar sem rodar a suíte de novo."
+        } >&2
+        exit 2
+    done
     exit 0
 fi
 
 cat >&2 <<'CABECALHO'
-Bloqueado: a spec deste branch, ou a do branch mesclado, nao esta pronta para o
-merge nem para o PR. A guarda confere o git merge e o PR do gh (gh pr, gh api) e
-do tea (tea pr).
+Bloqueado: a spec do branch que o merge ou o PR leva nao esta pronta. A guarda
+confere o git merge e o PR do gh (gh pr, gh api) e do tea (tea pr).
 CABECALHO
 printf '\n%s\n\n' "$OUT" >&2
 cat >&2 <<'RODAPE'

@@ -19,8 +19,8 @@ The remaining triggers live only here:
 - Starting any subagent → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path.
 - A fork you could settle by running something → prototype it with the **anvil-prototype** skill instead of asking.
 - Code → name the data shape first. Across a function boundary → **anvil-architect**. Fan-out → **anvil-swarm**. Bakeoff → **anvil-arena**. Contested design → **anvil-interrogate**.
-- Prose, your reply included → **anvil-unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before review → **no-comments**.
+- Prose, your reply included → **anvil-unslop**. Docs, PR descriptions, commit messages → **anvil-technical-writing**.
+- Before review → **anvil-no-comments**.
 - Shipping UI / IDE / CLI → exercise the real surface yourself before handing anything over.
 - A number you measured → **anvil-benchmark-checklist**.
 - Closing the trail → only after the user validates the work, tick the ticket's boxes the work delivered and set its `Status: resolved`. On a minimal spec, then run `/anvil-docs archive` on the same branch, before the PR.
@@ -88,7 +88,7 @@ and other punctuation dropped, unless the entry gives its file.
 
 **Spawn subagents freely inside a playbook step.** The chat that receives `/anvil-poteto` runs the playbook itself. Routed workflow skills (`anvil-interrogate`, `anvil-swarm`) set their own model. Respect it.
 
-**Defaults for every `Task` call.** `run_in_background: true`, agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role. Per-role lines in `.claude/rules/anvil.md` override the defaults below and the role models in the routed skills (`anvil-arena`, `anvil-swarm`, `anvil-interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `general-purpose`. Each code playbook reads its own line (`feature, refactoring` or `bug-fix`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
+**Defaults for every `Task` call.** `run_in_background: true`, agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role. Per-role lines in `.claude/rules/anvil.md` override the defaults below and the role models in the routed skills (`anvil-arena`, `anvil-swarm`, `anvil-interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `general-purpose`. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
 
 - Code, prose, and judgment: `opus`.
 - Trivial mechanical edits: `opus`, at a lower level.
@@ -110,9 +110,9 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. Large, cross-cutting, or unattended work, or a task no playbook fits, gets a playbook designed for it before starting, in the same shape as the bundled ones: named steps, each with a way to tell it is done.
 
-Investigation, Bug fix, Feature, Refactoring, Session pickup, Pause safely.
+Investigation, Bug fix, Hillclimb, Feature, Refactoring, Eval, Session pickup, Pause safely.
 
-> **Nota de adaptação.** O upstream traz 22 playbooks. O anvil vendoriza seis: os
+> **Nota de adaptação.** O upstream traz 22 playbooks. O anvil vendoriza oito: os
 > que não dependem de Graphite, de agente cloud do Cursor, de scripts em
 > TypeScript ou de skills de outro plugin. O que ficou de fora tem cobertura
 > equivalente aqui — PR pelas skills `anvil-open-pr` e `anvil-open-fast-pr`,
