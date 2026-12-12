@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-02T20:00:00Z
+Last updated: 2026-12-11T12:00:00Z
 
 ## Visão geral
 
@@ -31,7 +31,7 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs ativas
 
-Nenhuma.
+- [016 — pasta sem spec](./specs/016-extension-grill-ask-rounds/) — `extension/016-grill-ask-rounds`, sem `spec.md` e com `issues/` vazio: resto do arquivamento, fora do git. A spec fechada está em [archive/016](./specs/archive/016-extension-grill-ask-rounds/spec.md)
 
 ## Specs arquivadas
 
@@ -75,7 +75,8 @@ Nenhuma.
 - [glossary.md](./architecture/glossary.md) — o glossário: curadoria, harness, git
   e forge, referências, Iron, segurança, tickets e verificação, com os termos a evitar.
 - [overview.md](./architecture/overview.md) — as quatro camadas, o que o anvil
-  impõe, como o estado é lido do disco, os três harnesses, com a
+  impõe, com a árvore de `docs/` que inclui `layouts/` e as seis pastas
+  corporativas, como o estado é lido do disco, os três harnesses, com a
   `anvil-implement-spec` conduzindo a spec nos três, e a camada omp, com o
   piloto automático, e a herança do mosk.
 - **ADRs**
