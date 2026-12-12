@@ -410,7 +410,7 @@ update **não os re-adicionar** a cada sincronização.
 
 ```yaml
 strip: [agents]                      # metadados do Codex, que não usamos
-strip: [scripts, "playbooks/eval.md"]   # o que não sobreviveu do poteto-mode
+strip: [scripts, "playbooks/autonomous-run.md"]   # o que não sobreviveu do poteto-mode
 ```
 
 Sem o `strip` registrado, todo update traz de volta o que você tirou, e você
