@@ -147,7 +147,10 @@ A cauda não dispara:
   sessão principal gera o prompt da próxima sessão;
 - quando a skill para numa pergunta ao usuário: ela ainda não terminou;
 - dentro de uma execução do `anvil-auto`: quem decide o próximo passo ali é o
-  piloto, que termina oferecendo um grill novo.
+  piloto, que termina oferecendo um grill novo;
+- no `anvil-browser-qa` chamado por quem conduz uma spec, no passo da
+  verificação no app: ele devolve os casos que falharam a quem conduz, que segue
+  para o gate. A cauda dele só dispara quando o usuário o chama direto.
 
 Fora da lista — `anvil-commit`, `anvil-tdd`, `anvil-code-review` e `anvil-handoff`,
 por exemplo —, o `anvil-next` roda só a pedido do usuário, e a skill termina sem

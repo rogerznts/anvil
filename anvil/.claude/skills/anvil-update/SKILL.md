@@ -306,6 +306,9 @@ sem a cópia: aponte o `/anvil-boot`, que traz o perfil do template.
   diff docs/agents/verification.md ~/.claude/skills/anvil-docs/templates/verification-anvil.md
   ```
 
+  A seção `## Verificação no app` é do projeto, preenchida pelo `/anvil-boot`, e
+  sempre aparece nesse diff: não é divergência a resolver.
+
 - se a estrutura de rules ou templates mudou, sugira rodar `/anvil-boot` nos
   projetos
 
