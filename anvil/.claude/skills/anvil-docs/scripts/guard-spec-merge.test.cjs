@@ -189,6 +189,22 @@ test("a merge of a green SHA passes without running the suite", (t) => {
   assert.equal(runs(ran), before);
 });
 
+test("a merge of the spec branch archived after a green gate passes without running the suite", (t) => {
+  const { project, ran } = sandbox(t, { checkout: "feature/062-x" });
+  commit(project, { "src/app.js": "1\n" }, "work");
+  const gate = spawnSync(BASH, [GATE, "run"], { cwd: project, env: cleanEnv(), encoding: "utf8" });
+  assert.equal(gate.status, 0, gate.stdout + gate.stderr);
+  fs.mkdirSync(path.join(project, "docs", "specs", "archive"));
+  git(project, "mv", "docs/specs/062-feature-x", "docs/specs/archive/062-feature-x");
+  const archived = commit(project, { "docs/specs/archive/062-feature-x/issues/01-a.md": ticket("resolved") }, "archive");
+  git(project, "checkout", "-q", "main");
+  const before = runs(ran);
+  const r = guard(project, "git merge --no-ff feature/062-x");
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(runs(ran), before);
+  assert.ok(recorded(project, archived));
+});
+
 test("a merge of an unrecorded SHA runs the suite in its commit: green passes and records, red blocks", (t) => {
   const { project, ran, tips } = sandbox(t);
   const green = guard(project, "git merge feature/063-y");

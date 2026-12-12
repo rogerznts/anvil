@@ -97,9 +97,37 @@ test("check answers from the record: a recorded SHA by any name is 0, another co
   assert.equal(gate(project, "run").status, 0);
   assert.equal(gate(project, "check", sha.slice(0, 10)).status, 0);
   assert.equal(gate(project, "check", "HEAD").status, 0);
-  git(project, "commit", "-q", "--allow-empty", "-m", "next");
+  fs.writeFileSync(path.join(project, "next.txt"), "next\n");
+  git(project, "add", "-A");
+  git(project, "commit", "-qm", "next");
   assert.equal(gate(project, "check", "HEAD").status, 1);
   assert.equal(gate(project, "check", sha).status, 0);
+});
+
+test("check inherits the green across commits that touch only docs/, and a file outside docs/ breaks it", (t) => {
+  const commit = (project, file, text) => {
+    fs.mkdirSync(path.dirname(path.join(project, file)), { recursive: true });
+    fs.writeFileSync(path.join(project, file), text);
+    git(project, "add", "-A");
+    git(project, "commit", "-qm", file);
+  };
+  const docs = sandbox(t);
+  assert.equal(gate(docs.project, "run").status, 0);
+  commit(docs.project, "docs/specs/archive/001-feature-x/spec.md", "# X\n");
+  commit(docs.project, "docs/index.md", "# Docs\n");
+  assert.equal(gate(docs.project, "check", "HEAD").status, 0);
+  // A file of the green commit moved into docs/ leaves its old path changed.
+  git(docs.project, "mv", "README.md", "docs/README.md");
+  git(docs.project, "commit", "-qm", "move");
+  assert.equal(gate(docs.project, "check", "HEAD").status, 1);
+  commit(docs.project, "docs/later.md", "# Later\n");
+  assert.equal(gate(docs.project, "check", "HEAD").status, 1);
+  assert.equal(runs(docs.ran), 1);
+
+  const code = sandbox(t);
+  assert.equal(gate(code.project, "run").status, 0);
+  commit(code.project, "src/app.js", "1\n");
+  assert.equal(gate(code.project, "check", "HEAD").status, 1);
 });
 
 test("check of something that is not a commit exits 2", (t) => {
@@ -140,7 +168,9 @@ test("the record is shared between the worktrees of the repository", (t) => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(runs(ran), 1);
   assert.equal(gate(project, "check", sha).status, 0);
-  git(other, "commit", "-q", "--allow-empty", "-m", "on other");
+  fs.writeFileSync(path.join(other, "other.txt"), "other\n");
+  git(other, "add", "-A");
+  git(other, "commit", "-qm", "on other");
   const tip = git(other, "rev-parse", "HEAD");
   assert.equal(gate(project, "run").status, 0);
   assert.equal(gate(other, "check", tip).status, 1);

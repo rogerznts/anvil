@@ -17,7 +17,12 @@
 # A ultima linha diz o resultado e se o SHA foi registrado.
 #
 # check sai 0 se o commit ja passou verde, e 1 se nao passou. O commit vem por
-# qualquer nome que o git resolva: SHA inteiro ou abreviado, branch, HEAD.
+# qualquer nome que o git resolva: SHA inteiro ou abreviado, branch, HEAD. Commit
+# so de documento herda o verde: o check sai 0 tambem quando o ancestral
+# registrado mais proximo, entre os ultimos 1000 do git rev-list do commit, difere
+# dele so em arquivos sob docs/. E o caso do archive depois do gate da spec e da
+# linha PR: depois do PR, que nao rodam a suite. Um arquivo fora de docs/ no
+# caminho, rename inclusive, desfaz a heranca.
 #
 # O registro e $(git rev-parse --git-common-dir)/anvil-gate, um SHA por linha. Fica
 # dentro do .git, fora do versionamento, e e o mesmo em todos os worktrees do
@@ -42,8 +47,11 @@ record="$(git rev-parse --path-format=absolute --git-common-dir)/anvil-gate"
 
 if [ "$op" = check ]; then
     sha="$(git rev-parse --verify --quiet "${2:-}^{commit}")" || refuse "'${2:-}' não é um commit"
-    [ -f "$record" ] && grep -qxF "$sha" "$record"
-    exit
+    [ -f "$record" ] || exit 1
+    green="$(git rev-list --max-count=1000 "$sha" | grep -m1 -xFf "$record")" || exit 1
+    [ "$green" = "$sha" ] && exit 0
+    git diff --no-renames --name-only "$green" "$sha" | grep -qv '^docs/' && exit 1
+    exit 0
 fi
 
 rule=.claude/rules/anvil.md

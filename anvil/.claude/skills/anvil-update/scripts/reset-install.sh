@@ -414,12 +414,14 @@ else estado_diretivas="substituido"; fi
 # objeto com hooks.PreToolUse em lista, o arquivo fica intocado e o relatorio avisa.
 # O timeout, em segundos, comporta a suite de minutos que a guarda roda quando o
 # commit que entra nao passou verde; o padrao do Claude Code, 60s, a cortaria. A
-# entrada achada com outro timeout, ou sem ele, ganha este.
+# entrada achada com outro timeout, ou sem ele, ganha este. O python3 roda isolado
+# (-I), como na guarda: um PYTHONHOME ou PYTHONPATH vazado no ambiente, como o que
+# o AppImage do Iron passa aos terminais, o quebraria.
 SETTINGS="$U/.claude/settings.json"
 GUARDA_CMD='bash "$HOME/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh"'
 GUARDA_TIMEOUT=1800
 guarda_settings() {  # <estado|escreve>
-    python3 - "$1" "$SETTINGS" "$GUARDA_CMD" "$GUARDA_TIMEOUT" <<'PYEOF'
+    python3 -I - "$1" "$SETTINGS" "$GUARDA_CMD" "$GUARDA_TIMEOUT" <<'PYEOF'
 import json, os, sys
 modo, caminho, cmd, prazo = sys.argv[1:5]
 prazo = int(prazo)

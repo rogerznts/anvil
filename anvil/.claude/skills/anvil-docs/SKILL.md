@@ -209,7 +209,8 @@ a raiz do `git`, ou o diretório corrente no caso do `find-dupes`.
   `bash` da seção `## Comando de verificação` do `.claude/rules/anvil.md` e, no
   verde com a árvore limpa, registra o SHA do `HEAD` em
   `$(git rev-parse --git-common-dir)/anvil-gate`. `gate.sh check <sha>` sai `0`
-  se o commit já passou verde. Projeto sem a seção não roda nada e sai `0`.
+  se o commit já passou verde, ou se herda o verde: o ancestral registrado mais
+  próximo difere dele só em `docs/`. Projeto sem a seção não roda nada e sai `0`.
 - `bash ~/.claude/skills/anvil-docs/scripts/find-dupes.sh docs` — conteúdo
   duplicado: mesmo hash, mesmo identificador de artefato, mesmo título. O `adopt`
   roda no começo e no fim; vale rodar à mão depois de qualquer movimentação em

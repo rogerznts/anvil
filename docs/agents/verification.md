@@ -142,8 +142,9 @@ bash ~/.claude/skills/anvil-docs/scripts/gate.sh run
 Ele roda o bloco da raiz do repositório e sai com o código dele. No verde, e só
 com a árvore limpa, registra o SHA do `HEAD` num registro local do repositório,
 fora do versionamento e compartilhado entre os worktrees. `gate.sh check <sha>`
-responde se aquele commit já passou verde. O bloco rodado à mão não registra
-nada, e a guarda de merge roda a suíte de novo.
+responde se aquele commit já passou verde, ou se herda o verde: commit cujo
+ancestral registrado mais próximo difere dele só em `docs/` herda. O bloco rodado
+à mão não registra nada, e a guarda de merge roda a suíte de novo.
 
 **No fluxo da spec, pela `anvil-implement-spec`, o gate roda uma vez, sobre o
 branch da spec inteiro, depois da correção do review e antes de os tickets
@@ -169,8 +170,10 @@ sem registro roda o `gate.sh`, cujo vermelho bloqueia o merge. No ticket avulso,
 não é redundante com o gate por ticket: ela pega a interação entre tickets, que
 nenhum gate individual viu. No fluxo da spec, o gate da spec já é essa rodada:
 rodado pelo `gate.sh` com a árvore limpa, ele deixa verde o SHA que vai entrar, e
-a guarda não o repete. No piloto automático, a skill `anvil-auto`, essa rodada é
-a prova que ele roda antes de fechar a spec.
+a guarda não o repete. O commit só de documento que vem depois do gate — o
+`archive`, a linha `PR:` — herda o verde pelo `gate.sh check`, e a guarda também
+não roda a suíte por ele. No piloto automático, a skill `anvil-auto`, essa rodada
+é a prova que ele roda antes de fechar a spec.
 
 ### O laço curto, quando a suíte começar a doer
 
