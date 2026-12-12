@@ -8,7 +8,7 @@ A "control skill" citada no `bug-fix.md` e no `refactoring.md` passa a apontar p
 
 **Status:** ready-for-agent
 
-- [ ] `eval.md` e `hillclimb.md` fora do `strip` e copiados do upstream pelo `update`, com `decursor` e `rename` aplicadas
-- [ ] O `SKILL.md` do `anvil-poteto` lista os 8 playbooks, e a nota de adaptação diz 8
-- [ ] A control skill aponta para o `anvil-browser-qa` no `bug-fix.md` e no `refactoring.md`
-- [ ] `vendor-sync.sh verify` e `lock` em dia; o comando de verificação do `.claude/rules/anvil.md` sai `0`
+- [x] `eval.md` e `hillclimb.md` fora do `strip` e copiados do upstream pelo `update`, com `decursor` e `rename` aplicadas
+- [x] O `SKILL.md` do `anvil-poteto` lista os 8 playbooks, e a nota de adaptação diz 8
+- [x] A control skill aponta para o `anvil-browser-qa` no `bug-fix.md` e no `refactoring.md`
+- [x] `vendor-sync.sh verify` e `lock` em dia; o comando de verificação do `.claude/rules/anvil.md` sai `0`

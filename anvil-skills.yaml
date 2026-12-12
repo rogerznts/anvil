@@ -105,8 +105,8 @@ skills:
   - { name: anvil-in-your-own-words, source: pstack, path: skills/in-your-own-words, pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, invocable] }
   - { name: anvil-poteto,    source: pstack, path: skills/poteto-mode, pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, decursor, minimal-spec],
       strip: [scripts, references, "playbooks/autonomous-run.md", "playbooks/autopilot-full.md",
-              "playbooks/autopilot-stack.md", "playbooks/babysit.md", "playbooks/eval.md",
-              "playbooks/hillclimb.md", "playbooks/multi-phase-plan.md", "playbooks/opening-a-pr.md",
+              "playbooks/autopilot-stack.md", "playbooks/babysit.md",
+              "playbooks/multi-phase-plan.md", "playbooks/opening-a-pr.md",
               "playbooks/orchestrate.md", "playbooks/perf-issue.md", "playbooks/prototype.md",
               "playbooks/runtime-forensics.md", "playbooks/trace-forensics.md",
               "playbooks/visual-parity.md", "playbooks/worktree-cleanup.md",
