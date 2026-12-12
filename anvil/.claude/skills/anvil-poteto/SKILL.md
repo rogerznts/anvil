@@ -19,8 +19,8 @@ The remaining triggers live only here:
 - Starting any subagent → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path.
 - A fork you could settle by running something → prototype it with the **anvil-prototype** skill instead of asking.
 - Code → name the data shape first. Across a function boundary → **anvil-architect**. Fan-out → **anvil-swarm**. Bakeoff → **anvil-arena**. Contested design → **anvil-interrogate**.
-- Prose, your reply included → **anvil-unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before review → **no-comments**.
+- Prose, your reply included → **anvil-unslop**. Docs, PR descriptions, commit messages → **anvil-technical-writing**.
+- Before review → **anvil-no-comments**.
 - Shipping UI / IDE / CLI → exercise the real surface yourself before handing anything over.
 - A number you measured → **anvil-benchmark-checklist**.
 - Closing the trail → only after the user validates the work, tick the ticket's boxes the work delivered and set its `Status: resolved`. On a minimal spec, then run `/anvil-docs archive` on the same branch, before the PR.

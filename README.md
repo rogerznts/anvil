@@ -216,6 +216,8 @@ merge` passa sem mensagem. Num projeto anvil, ela lê a spec do projeto e chama 
 | `anvil-interrogate` | revisão adversarial: adversários tentam quebrar a mudança, e só sobrevive achado provado por execução | pstack |
 | `anvil-benchmark-checklist` | confere uma medição de desempenho antes de reportar ou agir sobre ela | pstack |
 | `anvil-in-your-own-words` | reformula, com as próprias palavras, o objetivo do usuário; o `interrogate` parte dela | pstack |
+| `anvil-correct` | acha os erros que os agentes repetem no repositório e torna cada um impossível: arquitetura, depois tipo, lint, teste e, por último, doc | pstack |
+| `anvil-no-comments` | antes do review, um subagente corta os comentários sem razão de existir e marca o código que pede reforma em vez de explicação | pstack |
 
 ### Interface
 
@@ -236,6 +238,7 @@ referência passa antes pelo `anvil-ui-study`, que entrega ao hallmark.
 | skill | para quê | origem |
 |---|---|---|
 | `anvil-unslop` | corta os tiques de LLM de qualquer texto. Vale sempre | pstack |
+| `anvil-technical-writing` | padrão de escrita técnica em camadas — Diátaxis, estilo Google, STE, Global English — para docs, RFCs, PRs e commits | pstack |
 | `anvil-writing-for-agents` | escrever documento que um agente vai ler: divulgação progressiva, ponteiro de contexto | mattpocock |
 | `anvil-wait-what` | *"essa mensagem não chegou — reformule"* | mattpocock |
 | `anvil-grill-me` | a entrevista sem diretório de trabalho | mattpocock |

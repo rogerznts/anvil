@@ -12,8 +12,8 @@ No `no-comments`, a `decursor` troca o `subagent_type: "comment-sicko"` por um s
 
 **Status:** ready-for-agent
 
-- [ ] As três entradas no `anvil-skills.yaml`, vendorizadas pelo `vendor-sync.sh vendor`, com as regras de julgamento aplicadas
-- [ ] O `comment-sicko` entra pelo `extra` e é despachado como subagente geral; o catálogo ganha a linha, se precisar
-- [ ] O `anvil-poteto` chama `anvil-no-comments` e `anvil-technical-writing` pelo nome novo
-- [ ] `CLAUDE.md` e `README.md` listam as skills; `anvil.lock` regenerado; `vendor-sync.sh verify` sai `0`
-- [ ] O comando de verificação do `.claude/rules/anvil.md` sai `0`
+- [x] As três entradas no `anvil-skills.yaml`, vendorizadas pelo `vendor-sync.sh vendor`, com as regras de julgamento aplicadas
+- [x] O `comment-sicko` entra pelo `extra` e é despachado como subagente geral; o catálogo ganha a linha, se precisar
+- [x] O `anvil-poteto` chama `anvil-no-comments` e `anvil-technical-writing` pelo nome novo
+- [x] `CLAUDE.md` e `README.md` listam as skills; `anvil.lock` regenerado; `vendor-sync.sh verify` sai `0`
+- [x] O comando de verificação do `.claude/rules/anvil.md` sai `0`

@@ -9,6 +9,7 @@ skill: anvil-browser-qa
 skill: anvil-code-review
 skill: anvil-codebase-design
 skill: anvil-commit
+skill: anvil-correct
 skill: anvil-diagnose
 skill: anvil-distill
 skill: anvil-docs
@@ -23,6 +24,7 @@ skill: anvil-implement
 skill: anvil-in-your-own-words
 skill: anvil-interrogate
 skill: anvil-next
+skill: anvil-no-comments
 skill: anvil-open-fast-pr
 skill: anvil-open-pr
 skill: anvil-poteto
@@ -38,6 +40,7 @@ skill: anvil-stack-payload
 skill: anvil-swarm
 skill: anvil-tdd
 skill: anvil-teach
+skill: anvil-technical-writing
 skill: anvil-to-questionnaire
 skill: anvil-to-spec
 skill: anvil-to-tickets
