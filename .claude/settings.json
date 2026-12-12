@@ -6,7 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/anvil/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh\""
+            "command": "bash \"$CLAUDE_PROJECT_DIR/anvil/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh\"",
+            "timeout": 1800
           }
         ]
       }

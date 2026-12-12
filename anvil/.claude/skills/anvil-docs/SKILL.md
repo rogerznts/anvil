@@ -198,10 +198,13 @@ a raiz do `git`, ou o diretório corrente no caso do `find-dupes`.
 - `bash ~/.claude/skills/anvil-docs/scripts/validate.sh docs-paths` — as saídas
   declaradas ficam sob os domínios canônicos. Consultivo, não bloqueia.
 - `bash ~/.claude/skills/anvil-docs/scripts/validate.sh ship-ready [branch...]` —
-  a spec do branch atual, e a de cada branch passado, está fechada (tickets
-  `resolved`, sem caixa `- [ ]` aberta) **e arquivada**, lida do commit de cada um. É o que o hook de merge
-  chama, passando os branches que o `git merge` nomeia, e é o que impõe o
-  `archive` antes do merge ou do PR.
+  a spec de cada branch passado, ou a do atual sem argumento, está fechada
+  (tickets `resolved`, sem caixa `- [ ]` aberta) **e arquivada**, lida do commit
+  de cada um. É o que o hook de merge chama, passando o branch que o merge ou o PR
+  leva — os que o `git merge` nomeia, o `--head` do PR, ou o atual —, e é o que
+  impõe o `archive` antes do merge ou do PR. Liberada a spec, o hook confere a
+  suíte do commit que entra pelo `gate.sh check`, e roda o gate quando ele não
+  passou verde.
 - `bash ~/.claude/skills/anvil-docs/scripts/gate.sh run` — o gate: roda o bloco
   `bash` da seção `## Comando de verificação` do `.claude/rules/anvil.md` e, no
   verde com a árvore limpa, registra o SHA do `HEAD` em

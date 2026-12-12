@@ -3,8 +3,8 @@
 #
 # Dois subcomandos, ambos com chamador real:
 #
-#   ship-ready   a spec do branch atual, e a de cada branch passado, está
-#                fechada e arquivada  (hook de merge)
+#   ship-ready   a spec de cada branch passado, ou a do atual sem argumento,
+#                está fechada e arquivada  (hook de merge)
 #   docs-paths   as saídas ficam sob os domínios canônicos  (aviso do verbo index)
 #
 # O verificador do mosk tinha oito subcomandos e 600 linhas. Cinco deles
@@ -25,11 +25,6 @@ has_git() { command -v git >/dev/null 2>&1; }
 get_repo_root() {
     has_git || return 1
     git rev-parse --show-toplevel 2>/dev/null
-}
-
-get_current_branch() {
-    has_git || return 1
-    git rev-parse --abbrev-ref HEAD 2>/dev/null
 }
 
 # Resolve a pasta da spec a partir do branch, SEMPRE por prefixo numérico.
@@ -76,24 +71,26 @@ read_entry() {
 
 # --- ship-ready ---------------------------------------------------------------
 
-# Sem argumento, confere a spec do branch atual. Cada argumento é um branch que
-# vai ser mesclado nele — o hook passa os que o `git merge` nomeia —, e a spec de
-# cada um também é conferida. Sem isso, o merge disparado da `main` passava: a
-# `main` não tem número, e a spec do branch que chegava nunca era lida.
+# Cada argumento é um branch que o merge ou o PR leva — o hook passa os que o
+# `git merge` nomeia, o `--head` do PR, ou `HEAD` —, e a spec de cada um é
+# conferida. Sem argumento, a do branch atual. O que se confere é o branch que
+# entra, e não o checkout: o merge disparado da `main` lê a spec do branch que
+# chega, e o PR de um branch sem spec, aberto de um checkout numa spec aberta,
+# não é julgado pela spec do checkout.
 cmd_ship_ready() {
-    local root branch ref name rc=0
+    local root ref name vistos=$'\n' rc=0
     root="$(get_repo_root)" || { echo "não é um repositório git."; return 0; }
-    branch="$(get_current_branch)" || { echo "branch não resolvido."; return 0; }
 
-    check_spec "$root" HEAD "$branch" || rc=1
+    [ "$#" -gt 0 ] || set -- HEAD
     for ref in "$@"; do
         # A spec sai do nome do branch, não do jeito de escrevê-lo: `-` e `@{-1}`
-        # são o branch anterior, e é o nome resolvido que tem o número.
+        # são o branch anterior, `HEAD` é o atual, e é o nome resolvido que tem o
+        # número.
         [ "$ref" = "-" ] && ref="@{-1}"
         name="$(git -C "$root" rev-parse --symbolic-full-name "$ref" 2>/dev/null)"
         name="${name:-$ref}"; name="${name#refs/heads/}"
-        # O branch atual já foi conferido, e pelo mesmo commit.
-        [ "$name" = "$branch" ] && continue
+        case "$vistos" in *$'\n'"$name"$'\n'*) continue ;; esac
+        vistos="$vistos$name"$'\n'
         check_spec "$root" "$ref" "$name" || rc=1
     done
     return "$rc"
@@ -234,8 +231,8 @@ usage() {
     cat <<'EOF'
 validate.sh <subcomando>
 
-  ship-ready [branch...]  a spec do branch atual, e a de cada branch passado,
-                          está fechada e arquivada (default)
+  ship-ready [branch...]  a spec de cada branch passado, ou a do atual sem
+                          argumento, está fechada e arquivada (default)
   docs-paths [--quiet]    as saídas ficam sob os domínios canônicos
 
 ship-ready sai 1 quando há ticket sem `Status: resolved`, ticket resolved com

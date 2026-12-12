@@ -10,9 +10,9 @@ Depois de liberar tickets e archive, a guarda confere o SHA do alvo com `gate.sh
 
 **Status:** ready-for-agent
 
-- [ ] PR com `--head` de um branch sem spec passa num checkout de spec aberta; `gh pr list` e `gh pr view` passam
-- [ ] Heredoc ou argumento que só cita `gh pr create` sem executá-lo não é bloqueado, sem abrir as sete formas de burla que a postura fail-closed fecha
-- [ ] Merge e PR com SHA verde passam sem rodar a suíte; SHA sem registro roda o gate, e o vermelho bloqueia; projeto sem comando de verificação passa
-- [ ] `guard-spec-merge.test.cjs` cobre os casos acima, alimentando o hook com o JSON de `PreToolUse`
-- [ ] O hook instalado no Claude Code e o da camada omp têm `timeout` para a suíte; a `anvil-update/SKILL.md` descreve isso
-- [ ] O comando de verificação do `.claude/rules/anvil.md` sai `0`
+- [x] PR com `--head` de um branch sem spec passa num checkout de spec aberta; `gh pr list` e `gh pr view` passam
+- [x] Heredoc ou argumento que só cita `gh pr create` sem executá-lo não é bloqueado, sem abrir as sete formas de burla que a postura fail-closed fecha
+- [x] Merge e PR com SHA verde passam sem rodar a suíte; SHA sem registro roda o gate, e o vermelho bloqueia; projeto sem comando de verificação passa
+- [x] `guard-spec-merge.test.cjs` cobre os casos acima, alimentando o hook com o JSON de `PreToolUse`
+- [x] O hook instalado no Claude Code e o da camada omp têm `timeout` para a suíte; a `anvil-update/SKILL.md` descreve isso
+- [x] O comando de verificação do `.claude/rules/anvil.md` sai `0`
