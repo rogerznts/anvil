@@ -268,6 +268,7 @@ referência passa antes pelo `anvil-ui-study`, que entrega ao hallmark.
 | `anvil-ui-hallmark` | página nova a partir de um tema sorteado de um catálogo de 50 e de uma forma entre 21 macroestruturas; escopo próprio de componente, com os oito estados; `redesign` e `audit` só quando nomeado | hallmark |
 | `anvil-ui-taste` | site de empresa no padrão de figma.com e x.ai: o tipo de negócio decide tudo, fotografia e produto reais, um momento por página e um gate de acabamento que confere tudo num navegador real. Pede Node 22+ e Chrome | taste |
 | `anvil-ui-study` | extrai o DNA de design de uma URL ou screenshot de referência, recusa cópia e template pago, e grava um `design.md` que o hallmark lê como sistema travado | autoral |
+| `anvil-cognitive-ux` | desenha, implementa, audita e valida a experiência de produto digital por cinco lentes de psicologia cognitiva — coerência, habituação, previsibilidade, tempo percebido e complexidade de decisão —, com gates de acessibilidade, integridade e desempenho e critério de aceite testável | autoral |
 
 ### Escrita e comunicação
 
