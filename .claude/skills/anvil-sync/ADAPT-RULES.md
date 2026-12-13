@@ -210,8 +210,12 @@ subagentes, agregação e entrega ao caller:
 +comments with class and consequence.
 ```
 
-Na `anvil-implement-spec`, que conduz a spec inteira, o delta é um parágrafo só,
-no passo do review:
+Na `anvil-implement-spec`, o fechamento único exige separar a fronteira de
+implementação do `resolved` do tracker. Preservar na sincronização a retomada
+por evidência, o avanço pelo que já foi integrado e verificado, o inventário
+por ticket antes de declarar bloqueio global e a cauda só ao fim da execução.
+Sem essa distinção, o passo 6 espera status que só o passo 8 pode gravar.
+O passo de review mantém este delta:
 
 ```diff
 -7. Once all tickets are complete, call the Skill tool with `anvil-code-review` on the integration branch. Fix all issues …
@@ -249,7 +253,8 @@ virar veredito por P1. Na `anvil-implement-spec` o review é um só, da spec
 inteira, e não deixa registro: o delta é a rodada 2, o fixed point das duas
 rodadas, que a skill dá em vez do histórico, a correção de todo achado da rodada
 1 com o veredito dos eixos intocado, e o gate da spec, que roda onde o perfil diz
-que se aplica; o frontier, os worktrees e o merge ficam como o upstream escreveu.
+que se aplica. A fronteira de implementação não dispensa nenhum aceite.
+Os worktrees e o merge ficam como o upstream escreveu.
 Quem decide isso é o `adr-0023` — a
 `implement-spec` conduz a spec com um review só no fim. Num merge em que o
 upstream mexa nesses seams, a versão do anvil ganha.

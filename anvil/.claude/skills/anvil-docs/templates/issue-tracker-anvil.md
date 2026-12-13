@@ -13,8 +13,8 @@ parte do repositório e sobrevivem ao merge.
   combinado**
 - Cada ticket declara suas arestas numa linha `Blocked by:` perto do topo
 - O estado de triagem é uma linha `Status:` perto do topo. Além do vocabulário
-  padrão, este perfil usa `resolved` para ticket concluído — um ticket está
-  desbloqueado quando todos os que ele lista estão `resolved`
+  padrão, este perfil usa `resolved` para ticket concluído. Para dependências,
+  veja **Trabalhar a frontier**.
 - Comentários e histórico são anexados ao fim do arquivo, sob `## Comments`
 - Ticket que foi para um PR ganha uma linha `PR:` logo abaixo do `Status:`, com
   a URL. Escrita pelas skills `anvil-open-pr` e `anvil-open-fast-pr` depois de
@@ -86,11 +86,13 @@ prefixo numérico em `docs/specs/`.
 
 ## Trabalhar a frontier
 
-Qualquer ticket cujos bloqueadores estejam todos `resolved`. Numa cadeia
-puramente linear isso é de cima para baixo.
+No ticket avulso, os bloqueadores precisam estar `resolved`. Na spec inteira,
+use a fronteira de implementação da `anvil-implement-spec`: o que já foi
+integrado e verificado pode liberar trabalho dependente antes do fechamento.
+Só quem conduz muda o `Status:` no passo 8, após a revisão e o gate aplicável.
 
-Ao concluir um ticket, marque `[x]` em cada critério de aceite que o trabalho
-entregou, marque `Status: resolved` e commite. O critério que deixou de valer não
+Marque `[x]` em cada critério entregue, com a evidência no ticket. No fechamento,
+marque `Status: resolved` e commite. O critério que deixou de valer não
 fica aberto: vira `- [x] ~~critério~~ — motivo`. O hook de merge varre `issues/`
 no commit do branch atrás de arquivo sem `Status: resolved`, ou com ele e alguma
 caixa `- [ ]` ainda aberta, e bloqueia o merge enquanto houver.
