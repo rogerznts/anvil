@@ -23,7 +23,7 @@ The remaining triggers live only here:
 - Before review → **anvil-no-comments**.
 - Shipping UI / IDE / CLI → exercise the real surface yourself before handing anything over.
 - A number you measured → **anvil-benchmark-checklist**.
-- Closing the trail → only after the user validates the work, tick the ticket's boxes the work delivered and set its `Status: resolved`. On a minimal spec, then run `/anvil-docs archive` on the same branch, before the PR.
+- Working on a ticket → as soon as you deliver and verify each criterion, tick its box and record the evidence in the ticket. Keep `Status: claimed` until all criteria are accounted for and the user validates the work. Only then set `Status: resolved`. On a minimal spec, then run `/anvil-docs archive` on the same branch, before the PR.
 - Landing a green stack → the **Shipping** playbook (the **anvil-open-pr** skill).
 - Bot review comments → judge each on its merits.
 - Long or unattended work → leave a decision trail as you go: what you tried, what it showed, what you chose.
