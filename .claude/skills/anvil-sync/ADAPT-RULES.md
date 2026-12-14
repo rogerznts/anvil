@@ -341,8 +341,9 @@ em que o upstream mexa nesse seam, a versão do anvil ganha.
 
 Só no `anvil-poteto`. Dá trilha ao trabalho rápido: a primeira mensagem, além de
 reformular o objetivo, propõe onde o trabalho fica registrado e segue sem
-esperar, e o fechamento marca o ticket e arquiva a spec mínima antes do PR. A
-proposta é o primeiro texto da resposta, antes de qualquer chamada de ferramenta,
+esperar. Cada critério entregue e verificado ganha sua marca e evidência no
+ticket. O aceite do usuário libera o fechamento, não a marcação dos critérios.
+A proposta é o primeiro texto da resposta, antes de qualquer chamada de ferramenta,
 inclusive a que lê o branch; o branch lido depois só a corrige, antes de a trilha
 nascer.
 
@@ -368,9 +369,11 @@ here", um logo depois do gatilho da primeira mensagem e outro logo antes do
 +  kept as you go. No **anvil-to-tickets**, no **anvil-implement**.
  …
  - A number you measured → **anvil-benchmark-checklist**.
-+- Closing the trail → only after the user validates the work, tick the ticket's
-+  boxes the work delivered and set its `Status: resolved`. On a minimal spec,
-+  then run `/anvil-docs archive` on the same branch, before the PR.
++- Working on a ticket → as soon as you deliver and verify each criterion, tick
++  its box and record the evidence in the ticket. Keep `Status: claimed` until
++  all criteria are accounted for and the user validates the work. Only then set
++  `Status: resolved`. On a minimal spec, then run `/anvil-docs archive` on the
++  same branch, before the PR.
  - Landing a green stack → the **Shipping** playbook (the **anvil-open-pr** skill).
 ```
 
