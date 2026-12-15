@@ -8,7 +8,12 @@
 # Bloqueia (exit 2) a INVOCAÇÃO de merge/PR quando a spec do branch tem ticket
 # sem `Status: resolved`, ou quando ela ainda não foi arquivada. Cobre o PR do
 # GitHub (`gh pr` e o `gh api` com POST em `repos/<o>/<r>/pulls`), o do Gitea
-# (`tea pr`) e o `git merge`.
+# (`tea pr`) e o `git merge`. Com o checkout na branch base, cobre também o `git
+# rebase`, o `git reset` e o `git pull .` que levam para ela um branch de spec:
+# o `git rebase {spec}` na `main` põe a spec na `main` como o merge, sem conferir
+# nada. Fora da branch base esses três passam: o `git rebase main` no branch da
+# spec é o jeito de atualizá-la, e o rebase de um branch sobre outro não toca a
+# base. Na branch base, alvo sem número de spec também passa, sem a suíte.
 #
 # É instalada uma vez por usuário e roda em todo repositório da máquina: o hook
 # do Claude Code fica no ~/.claude/settings.json, e o do omp em
@@ -92,16 +97,18 @@
 #     substring não vê `merge` ali, e o shell junta as partes na execução;
 #   - aspa `$'...'`, que o parse não entende: a aspa escapada dentro dela
 #     desalinha as outras;
-#   - merge por SHA, ou por alvo que não resolve para um branch de spec: sem
-#     nome de branch não há número, e sem número não há spec;
+#   - merge, rebase, reset ou pull por SHA, ou por alvo que não resolve para um
+#     branch de spec: sem nome de branch não há número, e sem número não há spec;
 #   - PR cujo `--head` não existe no repositório local: sem o commit, não há spec
 #     para ler nem suíte para rodar;
 #   - o `gh pr merge <n>` e o `tea pr merge <n>` disparados de outro branch, como
 #     a `main`: a guarda julga o branch atual, e não o head do PR <n>. Só a API do
 #     forge diz qual é o head, e resolvê-lo poria a rede dentro do hook;
-#   - outro verbo que traz o branch da spec para a `main`: `git pull . {spec}`,
-#     `git rebase {spec}` e `git reset --hard {spec}` — e o merge por alias do
-#     git, que tem outro nome.
+#   - o `git pull` de outro repositório que não o `.`, como `git pull origin
+#     {spec}`: o commit vem do remoto, e a guarda lê só o local. E o merge, o
+#     rebase, o reset e o pull por alias do git, que têm outro nome;
+#   - a branch base que o `resolve-git.sh` não resolve: sem ela, o rebase, o reset
+#     e o pull com alvo de spec são conferidos em qualquer checkout;
 #   - o PR por outra rota da API: `gh api graphql` com a mutation
 #     `createPullRequest`, `gh api -X PUT .../pulls/<n>/merge`, o `curl` direto na
 #     API do GitHub ou do Gitea. Do `gh api`, só o POST que cria o PR é conferido.
@@ -120,10 +127,10 @@ fi
 # --- 1. filtro barato ---------------------------------------------------------
 # `|| exit 0` seria fail-open: grep ausente devolve 127, indistinguível de "não
 # encontrou" (1). Só o 1 significa ausência; qualquer outro código verifica.
-# Os verbos: `gh pr`, `gh api`, `tea pr`/`tea pulls` e `git … merge`. Entre `git`
-# e `merge` não há limite: `git -C <caminho> merge` põe ali um caminho de
-# qualquer tamanho.
-printf '%s' "$INPUT" | grep -qE '(gh|tea)[^"]{0,4}(pr|pull)|gh[^"]{0,4}api|git.*merge'
+# Os verbos: `gh pr`, `gh api`, `tea pr`/`tea pulls` e `git … merge`, `rebase`,
+# `reset` ou `pull`. Entre `git` e o verbo não há limite: `git -C <caminho>
+# merge` põe ali um caminho de qualquer tamanho.
+printf '%s' "$INPUT" | grep -qE '(gh|tea)[^"]{0,4}(pr|pull)|gh[^"]{0,4}api|git.*(merge|rebase|reset|pull)'
 GREP_RC=$?
 if [ "$GREP_RC" -eq 1 ]; then
     [ "${GUARD_DECIDE_ONLY:-0}" = "1" ] && echo "ignora"
@@ -139,8 +146,9 @@ DECISAO="verifica"
 # são, vale o branch atual e todo nome com cara de branch de spec: o falso
 # positivo é uma spec a mais conferida. `\n` e `\t` do JSON viram espaço para não
 # grudarem no nome.
-ALVOS="$(echo HEAD; printf '%s' "$INPUT" | sed 's/\\[nt]/ /g' |
+LARGA="$(printf '%s' "$INPUT" | sed 's/\\[nt]/ /g' |
     grep -oE '([A-Za-z0-9._-]+/)*[a-z]+/[0-9]{3}-[A-Za-z0-9._/-]*')"
+ALVOS="$(echo HEAD; printf '%s\n' "$LARGA")"
 # O Python 3 que de fato executa, pela regra única do find-python.sh, ao lado.
 # Carregado só aqui, depois do filtro barato: o teste custa um processo.
 . "$(dirname "${BASH_SOURCE[0]}")/find-python.sh"
@@ -378,6 +386,59 @@ def cabeca_do_pr(args):
             return arg[2:].lstrip("=").rsplit(":", 1)[-1]
     return "HEAD"
 
+# O `git rebase`, o `git reset` e o `git pull .` levam um branch para o branch em
+# que agem, como o merge, e só importam quando esse branch é a base. Cada um
+# devolve o branch em que age, o sujeito, e os que ele leva, e o shell confere
+# os que têm número de spec quando o sujeito é a base.
+#
+# Os argumentos posicionais saem sem o valor das opções em `valor`, até o `--`,
+# que abre o pathspec.
+REBASE_VALOR = {"--onto", "-s", "--strategy", "-X", "--strategy-option", "-x", "--exec"}
+PULL_VALOR = {"-s", "--strategy", "-X", "--strategy-option", "--depth", "--deepen",
+              "--shallow-since", "--shallow-exclude", "-o", "--server-option",
+              "--upload-pack", "--negotiation-tip", "-j", "--jobs"}
+
+def argumentos(args, valor):
+    posicionais, valores, caminhos = [], {}, False
+    args = iter(args)
+    for arg in args:
+        if redireciona(arg):
+            next(args, None)
+        elif arg == "--":
+            caminhos = True
+            break
+        elif arg.startswith("--") and "=" in arg:
+            opcao, v = arg.split("=", 1)
+            valores[opcao] = v
+        elif arg in valor:
+            valores[arg] = next(args, "")
+        elif arg == "-" or not arg.startswith("-"):
+            posicionais.append(arg)
+    return posicionais, valores, caminhos
+
+# `git rebase [--onto <x>] [<upstream> [<branch>]]`: com o `<branch>`, o git troca
+# para ele antes, e é ele que recebe o `<x>` e o `<upstream>`.
+def rebase(args):
+    pos, valores, _ = argumentos(args, REBASE_VALOR)
+    sujeito = pos[1] if len(pos) > 1 else "HEAD"
+    return sujeito, [a for a in (valores.get("--onto"), pos[0] if pos else None) if a]
+
+# `git reset [<modo>] <commit>` move o branch atual. Com pathspec — o `--`, ou um
+# segundo posicional —, ele volta arquivos e não move nada.
+def reset(args):
+    pos, _, caminhos = argumentos(args, set())
+    return "HEAD", ([] if caminhos or len(pos) > 1 else pos[:1])
+
+# `git pull . <refspec>...` mescla branches do próprio repositório; de um refspec
+# `+a:b`, o que entra é o `a`.
+def pull(args):
+    pos, _, _ = argumentos(args, PULL_VALOR)
+    if pos[:1] != ["."]:
+        return "HEAD", []
+    return "HEAD", [r.lstrip("+").split(":", 1)[0] for r in pos[1:] if r.lstrip("+").split(":", 1)[0]]
+
+NA_BASE = {"rebase": rebase, "reset": reset, "pull": pull}
+
 comandos, atual = [], []
 for tok in tokens:
     if pontuacao(tok) and set(tok) & SEPARA and not redireciona(tok):
@@ -396,7 +457,10 @@ comandos.append(atual)
 # A lista só prova quais branches o merge ou o PR leva quando cada alvo é literal.
 # Alvo com `$` ou crase — `"$B"`, `$(...)` — só se sabe na execução: sem prova,
 # vale a lista larga. O PR leva o `--head`, ou o branch atual: `HEAD` na lista.
-verifica, alvos, incerto = False, [], False
+# No rebase, no reset e no pull, o alvo ou o sujeito incógnito vira `?`, e o shell
+# decide com a base: um sujeito `?` pode ser ela, e um alvo `?` na base vale a
+# lista larga.
+verifica, alvos, incerto, na_base = False, [], False, []
 for palavras in comandos:
     j = 0
     while j < len(palavras):
@@ -425,6 +489,12 @@ for palavras in comandos:
                     elif arg == "-" or not arg.startswith("-"):
                         alvos.append(arg)
                         incerto = incerto or "$" in arg or "`" in arg
+            elif s < len(palavras) and palavras[s] in NA_BASE:
+                sujeito, levados = NA_BASE[palavras[s]](palavras[s + 1 :])
+                sujeito = "?" if incognita(sujeito) else sujeito
+                for alvo in levados:
+                    verifica = True
+                    na_base.append("base\t%s\t%s" % (sujeito, "?" if incognita(alvo) else alvo))
         if base in FERRAMENTAS:
             resto = palavras[k + 1 : k + 3]
             if len(resto) == 2 and resto[0] in SUB_PR and resto[1] in ACOES:
@@ -444,7 +514,7 @@ for palavras in comandos:
 # vazia: `git merge` sem branch nomeado não leva spec. Sem ela, vale a lista larga
 # montada pelo shell.
 if verifica and not incerto:
-    print("verifica"); print("alvos"); print("\n".join(alvos))
+    print("verifica"); print("alvos"); print("\n".join(alvos + na_base))
 elif verifica:
     print("verifica")
 else:
@@ -482,9 +552,45 @@ done
 # O validate e o gate leem o repositório do diretório corrente: o do projeto.
 cd "$ROOT" || exit 1
 
+# O rebase, o reset e o pull chegam como `base<TAB>sujeito<TAB>alvo` e só entram
+# quando o sujeito é a branch base, e só os alvos com número de spec: os outros
+# não levam spec, e a suíte deles não é desta guarda. Sem base resolvida, todo
+# sujeito conta como ela.
+BASE="?"
+na_base() {  # <sujeito>
+    local nome
+    [ "$BASE" = "?" ] && BASE="$(bash "$SCRIPTS/resolve-git.sh" 2>/dev/null | sed -n 's/^base: //p')"
+    [ -n "$BASE" ] && [ "$1" != "?" ] || return 0
+    if [ "$1" = HEAD ]; then
+        nome="$(git symbolic-ref -q --short HEAD)"
+    else
+        nome="$(git rev-parse --symbolic-full-name "$1" 2>/dev/null)"
+        nome="${nome#refs/heads/}"
+    fi
+    [ "$nome" = "$BASE" ]
+}
+de_spec() {  # <alvo>
+    local nome ref="$1"
+    [ "$ref" = "-" ] && ref="@{-1}"
+    nome="$(git rev-parse --symbolic-full-name "$ref" 2>/dev/null)"
+    printf '%s' "${nome:-$ref}" | grep -qE '(^|/)[a-z]+/[0-9]{3}-'
+}
+
 set --
 while IFS= read -r alvo; do
-    [ -n "$alvo" ] && set -- "$@" "$alvo"
+    case "$alvo" in
+        "") ;;
+        base$'\t'*)
+            alvo="${alvo#base$'\t'}"
+            na_base "${alvo%%$'\t'*}" || continue
+            alvo="${alvo#*$'\t'}"
+            if [ "$alvo" = "?" ]; then
+                for alvo in $LARGA; do set -- "$@" "$alvo"; done
+            elif de_spec "$alvo"; then
+                set -- "$@" "$alvo"
+            fi ;;
+        *) set -- "$@" "$alvo" ;;
+    esac
 done <<EOF
 $ALVOS
 EOF
@@ -542,7 +648,8 @@ fi
 
 cat >&2 <<'CABECALHO'
 Bloqueado: a spec do branch que o merge ou o PR leva nao esta pronta. A guarda
-confere o git merge e o PR do gh (gh pr, gh api) e do tea (tea pr).
+confere o git merge e o PR do gh (gh pr, gh api) e do tea (tea pr), e, na branch
+base, o git rebase, o git reset e o git pull . que levam um branch de spec.
 CABECALHO
 printf '\n%s\n\n' "$OUT" >&2
 cat >&2 <<'RODAPE'

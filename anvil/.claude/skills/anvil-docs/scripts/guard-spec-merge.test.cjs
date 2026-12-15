@@ -131,6 +131,47 @@ test("a PR that carries the open spec, by --head or by the checkout, is blocked 
   }
 });
 
+test("on the base branch, rebase, reset and pull . of the open spec are blocked; of the archived spec they pass", (t) => {
+  for (const command of [
+    "git rebase feature/062-x",
+    "git rebase -i --onto feature/062-x HEAD~1",
+    "git rebase feature/062-x main",
+    "git reset --hard feature/062-x",
+    "git pull . feature/062-x",
+    "git pull --no-rebase . +feature/062-x:tmp",
+  ]) {
+    const { project, ran } = sandbox(t);
+    const r = guard(project, command);
+    assert.equal(r.status, 2, `${command}\n${r.stderr}`);
+    assert.match(r.stderr, /062-feature-x/);
+    assert.equal(runs(ran), 0);
+  }
+  for (const command of ["git rebase feature/063-y", "git reset --hard feature/063-y", "git pull . feature/063-y"]) {
+    const { project, ran, tips } = sandbox(t);
+    const r = guard(project, command);
+    assert.equal(r.status, 0, `${command}\n${r.stderr}`);
+    assert.equal(runs(ran), 1);
+    assert.ok(recorded(project, tips.done));
+  }
+});
+
+test("rebase, reset and pull off the base branch, or of a branch without spec on it, are not checked", (t) => {
+  for (const [checkout, commands] of [
+    ["feature/062-x", ["git rebase main", "git rebase -i HEAD~1", "git pull . main", "git reset --hard main"]],
+    ["chore/iron-cards", ["git rebase feature/062-x", "git reset --hard feature/062-x", "git pull . feature/062-x"]],
+    ["main", ["git rebase main feature/062-x", "git rebase chore/red", "git reset --hard chore/red", "git pull . chore/red",
+      "git reset feature/062-x -- README.md", "git pull origin feature/062-x"]],
+  ]) {
+    const { project, ran } = sandbox(t, { checkout });
+    for (const command of commands) {
+      const r = guard(project, command);
+      assert.equal(r.status, 0, `${checkout}: ${command}\n${r.stderr}`);
+      assert.equal(r.stderr, "");
+    }
+    assert.equal(runs(ran), 0);
+  }
+});
+
 test("read-only gh commands pass without checking anything, even with the python of the AppImage leaked", (t) => {
   const { project, ran } = sandbox(t, { checkout: "feature/062-x" });
   for (const extraEnv of [{}, LEAKED_PYTHON]) {
