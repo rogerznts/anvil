@@ -89,7 +89,10 @@ prefixo numérico em `docs/specs/`.
 No ticket avulso, os bloqueadores precisam estar `resolved`. Na spec inteira,
 use a fronteira de implementação da `anvil-implement-spec`: o que já foi
 integrado e verificado pode liberar trabalho dependente antes do fechamento.
-Só quem conduz muda o `Status:` no passo 8, após a revisão e o gate aplicável.
+Só quem conduz muda o `Status:`. Na spec inteira, ele marca `claimed` no despacho
+do implementer e `resolved` assim que o trabalho do ticket entra no branch da
+spec, com as caixas conferidas, como dizem as diretivas do anvil; a revisão e o
+gate continuam uma vez por spec, antes do merge.
 
 Marque `[x]` em cada critério entregue, com a evidência no ticket. No fechamento,
 marque `Status: resolved` e commite. O critério que deixou de valer não

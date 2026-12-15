@@ -51,13 +51,18 @@ Não conte achados. Uma mentira de contrato e um intervalo de linha errado conta
 A revisão roda em um de dois lugares, conforme quem conduz:
 
 - **A spec inteira, pela `anvil-implement-spec`.** Um review só, depois que
-  todos os tickets estão prontos. A rodada 1 mede o diff da spec inteira, com o
+  todos os tickets estão prontos. Os tickets fecham um a um: cada um vira
+  `resolved` assim que o trabalho dele entra no branch da spec, com as caixas
+  conferidas por quem conduz, e o review e o gate continuam uma vez por spec,
+  antes do merge. A rodada 1 mede o diff da spec inteira, com o
   fixed point no ponto em que o branch da spec saiu do branch base
   (`git merge-base <base> HEAD`). Um implementer novo corrige tudo o que ela
   levantou, P2 e P3 inclusive; só a rodada 1 sem achado nenhum dispensa a
   correção e a rodada 2. A rodada 2 mede só o diff dessa correção, com o `HEAD`
-  que a rodada 1 mediu como fixed point. **P1 aberto na rodada 2 para a
-  execução**: os tickets não fecham, e o P1 vai para quem conduz. P2 e P3 da
+  que a rodada 1 mediu como fixed point. O ticket em que cai um P1 do review
+  volta a `claimed` até a correção entrar, e então volta a `resolved`. **P1
+  aberto na rodada 2 para a execução**: o ticket dele fica em `claimed`, a spec
+  não fecha, e o P1 vai para quem conduz. P2 e P3 da
   rodada 2 vão para o relatório e não seguram o fechamento. **O veredito é dos
   eixos:** quem conduz não descarta nem reclassifica achado deles. Achado que
   quem conduz julga errado volta ao eixo que o levantou, com o motivo, antes da
@@ -150,8 +155,9 @@ novo depois do commit de documento, antes do merge, porque a guarda não o roda.
 bloco rodado à mão não registra nada, e a guarda de merge roda a suíte de novo.
 
 **No fluxo da spec, pela `anvil-implement-spec`, o gate roda uma vez, sobre o
-branch da spec inteiro, depois da correção do review e antes de os tickets
-fecharem.** O fim da spec segue esta ordem:
+branch da spec inteiro, depois da correção do review e antes do merge.** Os
+tickets já fecharam um a um, ao entrar no branch da spec; fechar cedo não
+dispensa o review nem o gate. O fim da spec segue esta ordem:
 
 1. **Review e correção**, como diz *Onde a revisão roda*.
 2. **A verificação no app, opcional.** Quem conduz pergunta ao usuário se ela
@@ -159,8 +165,9 @@ fecharem.** O fim da spec segue esta ordem:
    *Verificação no app*. Cada caso que falha vira P1 e vai a um implementer
    novo, que o corrige; a verificação roda de novo os casos que falharam antes
    do gate.
-3. **O gate, uma vez só**, pelo `gate.sh`. Vermelho, os tickets não fecham.
-4. **O fechamento dos tickets.**
+3. **O gate, uma vez só**, pelo `gate.sh`. Vermelho, a spec não fecha, e a
+   guarda de merge recusa o merge.
+4. **A conferência dos tickets**: todo ticket está `resolved`.
 
 Os commits de cada implementer seguem a regra dos commits do meio, abaixo. A
 bissecção volta a ser possível, e é o custo aceito para pagar um review e um gate
@@ -168,8 +175,9 @@ por spec, e não um por ticket.
 
 **Os commits do meio do ticket.** Commit que muda código roda o laço curto, se o
 projeto tiver um; sem ele, roda o gate. Commit só de documento ou de registro,
-como a linha `Review:`, não roda nada. O commit que devolve o ticket a `resolved`
-depois de um P1 fecha o ticket de novo, e roda o gate.
+como a linha `Review:` ou o `Status:` de um ticket da spec, não roda nada. No
+ticket avulso, o commit que devolve o ticket a `resolved` depois de um P1 fecha o
+ticket de novo, e roda o gate.
 
 **O gate não prende o trabalho.** Dispare-o em background e siga com a
 documentação e o registro do ticket enquanto ele roda; o commit que fecha o

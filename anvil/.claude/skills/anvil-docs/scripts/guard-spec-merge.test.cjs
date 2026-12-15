@@ -131,6 +131,22 @@ test("a PR that carries the open spec, by --head or by the checkout, is blocked 
   }
 });
 
+test("an archived spec with a ticket outside resolved, or resolved with an open box, blocks the merge without the suite", (t) => {
+  for (const [name, body, reason] of [
+    ["claimed", ticket("claimed"), /0 de 1 tickets resolvidos/],
+    ["open box", "# 01: A\n\n**Status:** resolved\n\n- [ ] done\n", /caixa de critério aberta/],
+  ]) {
+    const { project, ran } = sandbox(t);
+    git(project, "checkout", "-q", "-b", "feature/064-z", "main");
+    commit(project, { "docs/specs/archive/064-feature-z/issues/01-a.md": body }, "spec 064");
+    git(project, "checkout", "-q", "main");
+    const r = guard(project, "git merge --no-ff feature/064-z");
+    assert.equal(r.status, 2, `${name}\n${r.stderr}`);
+    assert.match(r.stderr, reason);
+    assert.equal(runs(ran), 0);
+  }
+});
+
 test("on the base branch, rebase, reset and pull . of the open spec are blocked; of the archived spec they pass", (t) => {
   for (const command of [
     "git rebase feature/062-x",
