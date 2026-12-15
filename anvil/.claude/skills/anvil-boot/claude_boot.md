@@ -192,6 +192,25 @@ autorais — `anvil-distill`, `anvil-browser-qa` e `anvil-docs` — trazem tamb�
 passo no próprio texto, com o comando e o momento, e tirar uma delas é apagar o
 passo junto. O que fazer com a linha do script vale para todas e mora só aqui.
 
+## Specs em paralelo
+
+O anvil não trava várias specs abertas ao mesmo tempo. A guarda de merge confere
+só o branch que o merge ou o PR leva: trabalhar e commitar numa spec não depende
+do estado das outras.
+
+- **Onde trabalhar.** Cada spec em paralelo fica melhor num worktree próprio, que
+  separa a árvore, as dependências e o servidor de cada uma. Trabalhar no checkout
+  principal, trocando de branch, também é um caminho válido.
+- **Quando outra spec entra na base.** O branch da spec aberta se atualiza, de
+  preferência com `git rebase <base>`: o histórico fica linear, e a guarda deixa
+  passar o rebase feito fora da branch base sem conferir nada. Branch já publicado
+  sobe depois do rebase com `git push --force-with-lease`.
+- **O merge também funciona.** A guarda deixa passar o `git merge <base>` dentro
+  do branch da spec aberta, porque o que ele leva é a base, que não tem spec. Com
+  o comando de verificação no `.claude/rules/anvil.md`, ela confere a suíte na
+  ponta da base, como em todo merge: o SHA já verde passa sem rodar, e a base
+  vermelha bloqueia o merge, que o rebase não confere.
+
 ## Integração na `anvil-implement-spec`
 
 A guarda de merge bloqueia `git merge` enquanto a spec está aberta e deixa passar
