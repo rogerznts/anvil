@@ -236,8 +236,7 @@ a spec do ponto que o disco indica, pela linha `next` do `stage.sh` da largada:
 - `anvil-to-tickets`: a spec existe, e você escreve só os tickets, na segunda parte
   de "Spec e tickets";
 - `end`: siga para o "Despacho". Ticket já `resolved` no disco não volta ao
-  frontier e, com todo ticket `resolved`, o despacho não roda e a spec vai para o
-  `PASS`;
+  frontier e, com todo ticket `resolved`, a skill retoma do passo 7, o review;
 - `anvil-wayfinder`: o `map.md` da spec tem decisão aberta, e decisão é do
   operador. A spec fica parada, como diz "Parada", com a decisão em "o que ainda
   espera decisão";
@@ -385,21 +384,17 @@ piloto, a skill muda em quatro pontos:
 1. **O branch de integração** é o branch da spec, que já existe e está no
    checkout. O passo 3 não cria outro branch nem abre PR de rascunho: o merge
    local ou o PR é do "Fechamento". O ticket que já está `resolved` no disco não
-   entra no frontier; com todos `resolved`, a skill não roda, e a spec vai para o
-   `PASS`.
+   entra no frontier; com todos `resolved`, a skill retoma do passo 7, porque o
+   `resolved` de cada ticket sai antes do review e do gate da spec.
 2. **O brief** de cada subagente leva a pasta da spec, o branch e a linha com o
    idioma de saída, além dos ponteiros que a skill manda passar.
 3. **O gate do passo 7** roda pelo script, como diz o `PASS`, e nunca por comando
    digitado por você. Anote o `HEAD` em que ele rodou. Saindo `0`, siga para o
-   passo 8. Diferente de `0`, os tickets não fecham: pule o passo 8.
-4. **O passo 8** grava `Status: resolved` em cada ticket de `issues/`, como o
-   perfil do tracker manda, sem linha `Review:`, e você o commita no branch da
-   spec:
-
-   ```bash
-   git add docs/specs/<pasta>/issues
-   git commit -m "docs(spec): resolve the tickets of spec <number>"
-   ```
+   passo 8. Diferente de `0`, a spec não fecha: pule o passo 8.
+4. **O passo 8** confere que cada ticket de `issues/` está `Status: resolved`.
+   Os tickets fecham um a um durante a execução, como dizem as diretivas, sem
+   linha `Review:`, cada mudança de `Status:` commitada por você no branch da
+   spec.
 
 O passo 9, a limpeza, roda sempre, também quando a execução para antes do passo
 8. Guarde para o relatório cada rodada do review como a `anvil-code-review` a

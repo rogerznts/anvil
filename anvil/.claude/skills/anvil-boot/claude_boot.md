@@ -230,10 +230,29 @@ branch, o omp integra, e os dois merges acima não se aplicam.
 
 **Caixas dos critérios.** O brief de cada implementer manda marcar `[x]` nas
 caixas do próprio ticket que o trabalho entregou, no mesmo commit, sem tocar no
-`Status:` nem em outro ticket. No **passo 8**, quem conduz confere as caixas de
-cada ticket antes de marcar `Status: resolved`: o critério que deixou de valer
-vira `- [x] ~~critério~~ — motivo`, nunca fica aberto. A guarda de merge recusa
-ticket `resolved` com `- [ ]`.
+`Status:` nem em outro ticket. Quem conduz confere as caixas do ticket antes de
+marcá-lo `resolved`: o critério que deixou de valer vira
+`- [x] ~~critério~~ — motivo`, nunca fica aberto, e o critério ainda sem prova
+deixa o ticket em `claimed`, no frontier. A guarda de merge recusa ticket
+`resolved` com `- [ ]`.
+
+**O `Status:` acompanha a execução.** Quem muda o `Status:` é quem conduz, nunca
+o implementer, e cada mudança é um commit só de registro no branch da spec:
+
+- **`claimed`**, ao despachar o implementer do ticket, commitado antes do
+  despacho, para que a cópia dele já parta do ticket em `claimed`;
+- **`resolved`**, assim que o trabalho do implementer entra no branch da spec e
+  as caixas do ticket estão conferidas. É o mesmo `resolved` do fechamento, dado
+  no fim de cada ticket, e não no passo 8;
+- **de volta a `claimed`**, o ticket em que cai um P1 do review da spec, até a
+  correção entrar no branch da spec; então ele volta a `resolved`, como no ticket
+  avulso;
+- **no passo 8**, quem conduz confere que todo ticket está `resolved`, depois do
+  review e do gate, em vez de marcar todos de uma vez.
+
+Fechar o ticket mais cedo não dispensa nada: o review e o gate continuam uma vez
+por spec, no passo 7 e antes do merge, e a guarda de merge continua exigindo todo
+ticket `resolved` e o gate verde.
 
 **Worktrees pelo workz.** Num projeto com a seção `## Worktrees` no
 `.claude/rules/anvil.md`, quem conduz cria o worktree de cada implementer pelo

@@ -30,8 +30,10 @@ isolação na raiz do projeto, com `omp config get task.isolation.enabled` e
   `task`, nunca um agente que rode review: o implementer recebe o ticket, chama a
   `anvil-tdd`, marca `[x]` nas caixas do próprio ticket que o trabalho entregou e
   commita junto, e não grava linha `Review:` nem mexe no `Status:` do ticket nem
-  em outro ticket. Quem fecha os tickets é o passo 8, que confere as caixas e marca
-  `Status: resolved`, e o review é só o do passo 7, sobre a spec.
+  em outro ticket. Quem muda o `Status:` é quem conduz, como dizem as diretivas:
+  `claimed` no despacho e `resolved` quando o trabalho do ticket entra no branch
+  da spec, com as caixas conferidas. O review é só o do passo 7, sobre a spec, e
+  o passo 8 confere que todo ticket está `resolved`.
 - **Isolação ligada no modo branch** (`true` e `branch`): "each in its own
   worktree on its own branch" é o `task` com `isolated: true` em **todo** item,
   um implementer por ticket do frontier. O omp copia o checkout a partir do `HEAD`

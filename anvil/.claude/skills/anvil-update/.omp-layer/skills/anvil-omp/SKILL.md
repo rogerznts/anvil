@@ -63,8 +63,9 @@ tocado.
   o trabalho no branch da spec, roda a `anvil-code-review` uma vez sobre o diff
   da spec inteira, a partir do ponto em que o branch saiu do branch base, e põe um
   implementer novo para corrigir tudo. Uma rodada 2 mede só o diff da correção:
-  P1 aberto nela para a execução, com o P1 no relatório, e os tickets não fecham.
-  Sem P1, fecha cada ticket com `Status: resolved`. Nenhum ticket ganha linha
+  P1 aberto nela para a execução, com o P1 no relatório, e o ticket dele fica em
+  `claimed`. Cada ticket vira `resolved` quando o trabalho dele entra no branch da
+  spec, e o passo 8 confere que todos estão. Nenhum ticket ganha linha
   `Review:`. Com a isolação no modo branch, os tickets independentes rodam ao
   mesmo tempo; sem ela, um por vez. Ver "Isolação".
 - `/skill:anvil-auto <pedido>` é o piloto automático: leva um roteiro de
