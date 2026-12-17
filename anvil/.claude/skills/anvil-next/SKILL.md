@@ -27,11 +27,13 @@ Skills alternativas só entram quando revelam uma rota plausível e menos óbvia
 
 Use somente nomes exatos do inventário de skills disponível no contexto ou citados pelos artefatos; não deduza aliases.
 
+Implementar uma spec com tickets — a pasta `docs/specs/{NNN}-{tipo}-{nome}/` com `issues/`, ou o seu frontier — vai para `anvil-implement-spec`, com a pasta da spec como argumento, e não para `anvil-implement`. Ela entra mesmo fora do inventário, porque tem `disable-model-invocation` e só o operador a chama. Não ponha `anvil-implement` como alternativa a ela. `anvil-implement` fica para o ticket avulso, fora do fluxo da spec ou um só que o usuário pediu.
+
 ## 3. Escreva o prompt
 
 Entregue um único bloco de código, pronto para copiar, com no máximo **120 palavras**. Inclua somente:
 
-- a skill a invocar, logo no início;
+- a skill a invocar, logo no início, como `/anvil-implement-spec docs/specs/010-feature-ajustes-go-live`;
 - o resultado pretendido e a primeira ação concreta;
 - os menores caminhos ou identificadores suficientes para recuperar o contexto;
 - o contexto volátil que ainda não está nesses artefatos;

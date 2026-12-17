@@ -15,7 +15,7 @@ The tickets form a **task graph**. The **implementation frontier** is the work y
 - **Implemented** means the required change is integrated and verified for its intended use. It can unblock dependent work before step 8. If only some prerequisites are proven, advance only work that depends on those results. Honor explicit sequencing requirements: if the dependency itself is a sign-off, wait for it.
 - **Ready for review** requires evidence for every applicable acceptance criterion, including required platforms. A missing check stays open, not waived. **Resolved** is tracker closure in step 8. These distinctions are for scheduling; don't add tracker statuses.
 
-Start every subagent with a fresh context window.
+Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -45,6 +45,6 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. Once all tickets are ready for review, call the Skill tool with `anvil-code-review` on the integration branch, with the point where it left the base branch (`git merge-base <base> HEAD`) as the fixed point. Fix all issues raised by the code review in a single fresh **implementer subagent**: every finding, P1, P2 and P3 alike; only a round with no finding at all skips the fix and round 2. Then call `anvil-code-review` again as round 2, with the tip the first review measured as the fixed point and its findings to remeasure, so it reads only the fix's diff; a fix that changed nothing leaves round 1's P1 open. The verdict is the axes': never drop or reclassify a finding they raised. A finding you judge wrong goes back to the axis that raised it, with your reason, before the fix: if the axis keeps it, it goes to the fix; if the axis withdraws it, it leaves on the axis's word. Per `docs/agents/verification.md`, a P1 still open after round 2 stops the run before step 8: leave the tickets unresolved and report it. Then, where that profile says the gate applies, run it once on the integration branch; a red gate stops the run before step 8 too. Write no `Review:` line.
 
-8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 
 9. Clean up all **implementer subagent** worktrees.

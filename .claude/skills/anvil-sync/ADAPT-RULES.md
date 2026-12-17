@@ -200,7 +200,7 @@ subagentes, agregação e entrega ao caller:
 
  - The brief: "Report … Skip anything tooling enforces.
 +  Classify each finding P1/P2/P3 per `docs/agents/verification.md` and state, in
-+  the same sentence, what breaks if it stays. Under 400 words."
++  the same sentence, what breaks if it stays."
 
 -End with a one-line summary: total findings per axis …
 +End with a verdict per axis and a ready-to-paste `Review:` line.
