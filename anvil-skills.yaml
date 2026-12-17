@@ -65,49 +65,49 @@ skills:
     keep: [RULE.md, VENDOR.md]
 
   # ---- mattpocock: fluxo principal -----------------------------------------
-  - { name: anvil-grill,        source: mattpocock, path: skills/engineering/grill-with-docs,          pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, invocable], strip: [agents] }
-  - { name: anvil-to-spec,      source: mattpocock, path: skills/engineering/to-spec,                  pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, invocable], keep: [scripts/new-spec.sh], strip: [agents] }
-  - { name: anvil-to-tickets,   source: mattpocock, path: skills/engineering/to-tickets,               pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, invocable], strip: [agents] }
-  - { name: anvil-implement,    source: mattpocock, path: skills/engineering/implement,                pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, invocable, verification-profile], strip: [agents] }
-  - { name: anvil-code-review,  source: mattpocock, path: skills/engineering/code-review,              pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, verification-profile], strip: [agents] }
-  - { name: anvil-implement-spec, source: mattpocock, path: skills/engineering/implement-spec,        pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, verification-profile], strip: [agents] }
-  - { name: anvil-pr,           source: mattpocock, path: skills/engineering/pr,                       pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
-  - { name: anvil-retro,        source: mattpocock, path: skills/engineering/retro,                    pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-grill,        source: mattpocock, path: skills/engineering/grill-with-docs,          pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, invocable], strip: [agents] }
+  - { name: anvil-to-spec,      source: mattpocock, path: skills/engineering/to-spec,                  pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, invocable], keep: [scripts/new-spec.sh], strip: [agents] }
+  - { name: anvil-to-tickets,   source: mattpocock, path: skills/engineering/to-tickets,               pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, invocable], strip: [agents] }
+  - { name: anvil-implement,    source: mattpocock, path: skills/engineering/implement,                pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, invocable, verification-profile], strip: [agents] }
+  - { name: anvil-code-review,  source: mattpocock, path: skills/engineering/code-review,              pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, verification-profile], strip: [agents] }
+  - { name: anvil-implement-spec, source: mattpocock, path: skills/engineering/implement-spec,        pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, verification-profile], strip: [agents] }
+  - { name: anvil-pr,           source: mattpocock, path: skills/engineering/pr,                       pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
+  - { name: anvil-retro,        source: mattpocock, path: skills/engineering/retro,                    pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
 
   # ---- mattpocock: setup e dependências ocultas ----------------------------
-  - { name: anvil-setup,           source: mattpocock, path: skills/engineering/setup-matt-pocock-skills, pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, docs-remap, tracker-profile, invocable], strip: [agents] }
-  - { name: anvil-grilling,        source: mattpocock, path: skills/productivity/grilling,              pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, ask-rounds, iron-grill], strip: [agents] }
-  - { name: anvil-domain-modeling, source: mattpocock, path: skills/engineering/domain-modeling,        pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
-  - { name: anvil-codebase-design, source: mattpocock, path: skills/engineering/codebase-design,        pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-setup,           source: mattpocock, path: skills/engineering/setup-matt-pocock-skills, pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, docs-remap, tracker-profile, invocable], strip: [agents] }
+  - { name: anvil-grilling,        source: mattpocock, path: skills/productivity/grilling,              pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, ask-rounds, iron-grill], strip: [agents] }
+  - { name: anvil-domain-modeling, source: mattpocock, path: skills/engineering/domain-modeling,        pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
+  - { name: anvil-codebase-design, source: mattpocock, path: skills/engineering/codebase-design,        pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
 
   # ---- mattpocock: extras --------------------------------------------------
-  - { name: anvil-wayfinder,          source: mattpocock, path: skills/engineering/wayfinder,           pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
-  - { name: anvil-prototype,          source: mattpocock, path: skills/engineering/prototype,           pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
-  - { name: anvil-research,           source: mattpocock, path: skills/engineering/research,            pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
-  - { name: anvil-diagnose,           source: mattpocock, path: skills/engineering/diagnosing-bugs,     pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
-  - { name: anvil-wizard,             source: mattpocock, path: skills/engineering/wizard,              pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
-  - { name: anvil-tdd,                source: mattpocock, path: skills/engineering/tdd,                 pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
-  - { name: anvil-grill-me,           source: mattpocock, path: skills/productivity/grill-me,           pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
-  - { name: anvil-handoff,            source: mattpocock, path: skills/productivity/handoff,            pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
-  - { name: anvil-teach,              source: mattpocock, path: skills/productivity/teach,              pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
-  - { name: anvil-wait-what,          source: mattpocock, path: skills/productivity/wait-what,          pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
-  - { name: anvil-writing-for-agents, source: mattpocock, path: skills/productivity/writing-for-agents, pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
-  - { name: anvil-to-questionnaire,   source: mattpocock, path: skills/productivity/to-questionnaire,   pin: d65391149dbb5fe76478e76fa8d5122b2aa5a70e, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-wayfinder,          source: mattpocock, path: skills/engineering/wayfinder,           pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-prototype,          source: mattpocock, path: skills/engineering/prototype,           pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-research,           source: mattpocock, path: skills/engineering/research,            pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-diagnose,           source: mattpocock, path: skills/engineering/diagnosing-bugs,     pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
+  - { name: anvil-wizard,             source: mattpocock, path: skills/engineering/wizard,              pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-tdd,                source: mattpocock, path: skills/engineering/tdd,                 pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
+  - { name: anvil-grill-me,           source: mattpocock, path: skills/productivity/grill-me,           pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-handoff,            source: mattpocock, path: skills/productivity/handoff,            pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-teach,              source: mattpocock, path: skills/productivity/teach,              pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-wait-what,          source: mattpocock, path: skills/productivity/wait-what,          pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, docs-remap], strip: [agents] }
+  - { name: anvil-writing-for-agents, source: mattpocock, path: skills/productivity/writing-for-agents, pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
+  - { name: anvil-to-questionnaire,   source: mattpocock, path: skills/productivity/to-questionnaire,   pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename], strip: [agents] }
 
   # ---- pstack --------------------------------------------------------------
-  - { name: anvil-unslop,    source: pstack, path: skills/unslop,      pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename] }
-  - { name: anvil-how,       source: pstack, path: skills/how,         pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, decursor, invocable] }
-  - { name: anvil-architect, source: pstack, path: skills/architect,   pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, decursor, invocable] }
-  - { name: anvil-arena,     source: pstack, path: skills/arena,       pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, decursor, invocable] }
-  - { name: anvil-swarm,     source: pstack, path: skills/swarm,       pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, decursor, invocable] }
-  - { name: anvil-interrogate, source: pstack, path: skills/interrogate, pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, decursor, invocable] }
-  - { name: anvil-benchmark-checklist, source: pstack, path: skills/benchmark-checklist, pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, invocable] }
-  - { name: anvil-in-your-own-words, source: pstack, path: skills/in-your-own-words, pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, invocable] }
-  - { name: anvil-correct,   source: pstack, path: skills/correct,     pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename] }
-  - { name: anvil-no-comments, source: pstack, path: skills/no-comments, pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, decursor, invocable],
+  - { name: anvil-unslop,    source: pstack, path: skills/unslop,      pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename] }
+  - { name: anvil-how,       source: pstack, path: skills/how,         pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, decursor, invocable] }
+  - { name: anvil-architect, source: pstack, path: skills/architect,   pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, decursor, invocable] }
+  - { name: anvil-arena,     source: pstack, path: skills/arena,       pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, decursor, invocable] }
+  - { name: anvil-swarm,     source: pstack, path: skills/swarm,       pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, decursor, invocable] }
+  - { name: anvil-interrogate, source: pstack, path: skills/interrogate, pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, decursor, invocable] }
+  - { name: anvil-benchmark-checklist, source: pstack, path: skills/benchmark-checklist, pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, invocable] }
+  - { name: anvil-in-your-own-words, source: pstack, path: skills/in-your-own-words, pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, invocable] }
+  - { name: anvil-correct,   source: pstack, path: skills/correct,     pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename] }
+  - { name: anvil-no-comments, source: pstack, path: skills/no-comments, pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, decursor, invocable],
       extra: ["agents/comment-sicko.md::references/comment-sicko.md"] }
-  - { name: anvil-technical-writing, source: pstack, path: skills/technical-writing, pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, decursor, invocable] }
-  - { name: anvil-poteto,    source: pstack, path: skills/poteto-mode, pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347, state: vendored, adapt: [rename, decursor, minimal-spec],
+  - { name: anvil-technical-writing, source: pstack, path: skills/technical-writing, pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, decursor, invocable] }
+  - { name: anvil-poteto,    source: pstack, path: skills/poteto-mode, pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052, state: vendored, adapt: [rename, decursor, minimal-spec],
       strip: [scripts, references, "playbooks/autonomous-run.md", "playbooks/autopilot-full.md",
               "playbooks/autopilot-stack.md", "playbooks/babysit.md",
               "playbooks/multi-phase-plan.md", "playbooks/opening-a-pr.md",
@@ -123,7 +123,7 @@ skills:
   # logo o lugar compartilhado é uma skill, não a pasta de uma delas.
   - name: anvil-principles
     source: pstack
-    pin: ca782ed8b3c2c521cead8e1720d55c3a5dbf2347
+    pin: 21fd23b108e61ccfbc99f48a07a3168dbec8e052
     state: vendored
     path: ""                 # sem árvore própria: esta skill é só o índice + extras
     adapt: []
@@ -171,7 +171,7 @@ skills:
   # saíram daqui também (ADR-0022). Fora, deliberadamente: evals/, os briefs para
   # testar a skill contra um baseline, e o README.md da pasta, a página de
   # instalação para humanos. O SKILL.md não carrega nenhum dos dois.
-  - { name: anvil-ui-taste, source: taste, path: skills/taste-skill, pin: d1a2bb41d927083ac7118f60cfc9cdf711810ea0, state: vendored, adapt: [rename], strip: [evals, README.md] }
+  - { name: anvil-ui-taste, source: taste, path: skills/taste-skill, pin: 952435f63acece7d2fcb4b4d3c1786c1c43603e0, state: vendored, adapt: [rename], strip: [evals, README.md] }
 
   # ---- cloudflare ----------------------------------------------------------
   # A pasta inteira, testes e validadores inclusos (ADR-0019). O README.md e o
@@ -179,7 +179,7 @@ skills:
   - name: anvil-security-audit
     source: cloudflare
     path: skills/security-audit
-    pin: c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
+    pin: ff8913ca900023b4b50b7d0db54fb9c321d7d29f
     state: vendored
     adapt: [rename]
     keep: [VENDOR.md]
