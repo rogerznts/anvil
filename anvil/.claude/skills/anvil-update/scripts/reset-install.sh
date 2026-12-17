@@ -41,7 +41,9 @@
 # A guarda de merge entra no ~/.claude/settings.json como uma entrada a mais em
 # hooks.PreToolUse, achada pelo comando exato, com timeout de 30 minutos, porque
 # ela roda a suíte do projeto; o resto do arquivo fica. O hook do omp vem com a
-# camada.
+# camada, e o prazo dele é a chave extensionHandlers.toolCallTimeoutMs do
+# ~/.omp/agent/config.yml, que o reset sobe para os mesmos 30 minutos pelo
+# `omp config set`, e nunca abaixa.
 # Depois do payload, o workz, que prepara os worktrees dos implementers: no PATH,
 # só a versão é relatada; ausente, no macOS com brew no PATH, entra por
 # `brew install rohansx/tap/workz`; fora disso, o relatório aponta a release
@@ -503,6 +505,27 @@ if [ ! -f "$FROM_ABS/.claude/skills/anvil-docs/scripts/guard-spec-merge.sh" ]; t
 elif ! acha_python; then estado_guarda="sem-python"
 else estado_guarda="$(guarda_settings estado)"; fi
 
+# O omp corta todo handler de tool_call em extensionHandlers.toolCallTimeoutMs,
+# 30s por padrao, e trata o corte como bloqueio: sem subir o prazo, o hook da
+# camada nunca conclui a suite que a guarda roda, e o merge ou o PR de um commit
+# que nao passou verde fica bloqueado. O prazo e o do hook do Claude Code. O
+# valor do usuario maior que ele fica; o `omp config` le e escreve o config.yml,
+# e sem omp no PATH o relatorio da a chave para escrever a mao.
+PRAZO_OMP_CHAVE="extensionHandlers.toolCallTimeoutMs"
+PRAZO_OMP_MS=$((GUARDA_TIMEOUT * 1000))
+estado_prazo_omp=""
+prazo_omp_atual=""
+if [ "$instala_omp" -eq 1 ] && printf '%s\n' "$novo_omp" | grep -qx "hooks/pre/guard-spec-merge.ts"; then
+    if ! command -v omp >/dev/null 2>&1; then estado_prazo_omp="sem-omp"
+    else
+        prazo_omp_atual="$(omp config get "$PRAZO_OMP_CHAVE" 2>/dev/null || true)"
+        case "$prazo_omp_atual" in
+            ''|*[!0-9]*) estado_prazo_omp="sobe" ;;
+            *) if [ "$prazo_omp_atual" -ge "$PRAZO_OMP_MS" ]; then estado_prazo_omp="em-dia"; else estado_prazo_omp="sobe"; fi ;;
+        esac
+    fi
+fi
+
 # O workz prepara os worktrees dos implementers. Presente no PATH, so a versao e
 # relatada. Ausente, so o macOS com brew no PATH instala, pelo tap do autor; fora
 # disso, o relatorio aponta a release para o usuario instalar. Um brew que falha
@@ -575,7 +598,10 @@ echo "órfãos, serão REMOVIDOS ($(conta "$orfaos$orfaos_ag")):"; lista "$orfao
 echo "não são do anvil, ficam intocados ($(conta "$alheios$alheios_ag")):"; lista "$alheios" "$alheios_ag"
 echo "preservados sempre:"
 for p in .claude/settings.local.json .claude/rules .omp/agent/config.yml; do
-    if [ -e "$U/$p" ]; then echo "  ~/$p"; fi
+    if [ -e "$U/$p" ]; then
+        if [ "$p" = .omp/agent/config.yml ] && [ "$estado_prazo_omp" = sobe ]; then echo "  ~/$p, fora da chave $PRAZO_OMP_CHAVE"
+        else echo "  ~/$p"; fi
+    fi
 done
 echo "  o resto de ~/.claude, ~/.agents e ~/.omp, fora do que está listado aqui"
 if [ "$raiz_espelho" -eq 1 ]; then
@@ -636,6 +662,11 @@ case "$estado_guarda" in
                       echo "  À mão, acrescente esta entrada à lista hooks.PreToolUse do ~/.claude/settings.json: $GUARDA_JSON"
                       echo "  Sem o arquivo, crie-o com: {\"hooks\": {\"PreToolUse\": [$GUARDA_JSON]}}"
                   fi ;;
+esac
+case "$estado_prazo_omp" in
+    sobe)    echo "guarda de merge no omp: $PRAZO_OMP_CHAVE sobe de ${prazo_omp_atual:-indefinido}ms para ${PRAZO_OMP_MS}ms no ~/.omp/agent/config.yml, para a suíte que a guarda roda; o resto do arquivo fica" ;;
+    em-dia)  echo "guarda de merge no omp: $PRAZO_OMP_CHAVE em dia (${prazo_omp_atual}ms)" ;;
+    sem-omp) echo "ATENÇÃO, guarda de merge no omp: sem omp no PATH para ajustar o prazo, e o omp corta o hook em 30s; acrescente ao ~/.omp/agent/config.yml a chave extensionHandlers.toolCallTimeoutMs: $PRAZO_OMP_MS" ;;
 esac
 case "$estado_workz" in
     presente) echo "workz: presente, ${versao_workz:-versão não informada}" ;;
@@ -756,6 +787,10 @@ esac
 case "$estado_guarda" in
     arquivo-novo|nova|prazo) guarda_settings escreve ;;
 esac
+resultado_prazo_omp=""
+if [ "$estado_prazo_omp" = sobe ] && ! omp config set "$PRAZO_OMP_CHAVE" "$PRAZO_OMP_MS" >/dev/null 2>&1; then
+    resultado_prazo_omp="ATENÇÃO, guarda de merge no omp: omp config set $PRAZO_OMP_CHAVE $PRAZO_OMP_MS falhou, e o omp corta o hook em 30s; rode o comando à mão"
+fi
 
 # workz: so o caso brew executa algo. A saida do brew vai para stderr, e o
 # relatorio fica no stdout.
@@ -774,6 +809,7 @@ fi
 echo
 echo "pronto. $(conta "$novo") skills e $(conta "$novo_ag") agentes instalados em ~/.claude, $(conta "$orfaos$orfaos_ag") órfão(s) removido(s)."
 if [ -n "$resultado_workz" ]; then echo "$resultado_workz"; fi
+if [ -n "$resultado_prazo_omp" ]; then echo "$resultado_prazo_omp"; fi
 if [ -n "$falhos_esp" ]; then
     echo "ATENÇÃO, espelho: o link de $(conta "$falhos_esp") skill(s) não pôde ser criado em ~/.agents/skills, e o Codex e o omp não as verão:"
     espelho "$falhos_esp"
