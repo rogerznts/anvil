@@ -52,7 +52,7 @@ e o merge da `anvil-implement-spec`, a rule `anvil-directives`, gerada do
 `claude_boot.md`, e três skills em `skills/`: o condutor `anvil-plan`, que encadeia
 o planejamento, o piloto automático `anvil-auto`, que leva o roteiro de várias
 specs do grill ao fechamento, e o manual `anvil-omp`. Os seus arquivos em `~/.omp/agent/` —
-`config.yml`, agentes, rules, skills — ficam intocados. Para tirar a camada, siga
+`config.yml`, fora dessa chave, agentes, rules, skills — ficam intocados. Para tirar a camada, siga
 o manual, em `~/.omp/agent/skills/anvil-omp/SKILL.md`.
 
 As **diretivas** saem do mesmo `claude_boot.md` do payload para os dois lugares. No
@@ -77,7 +77,11 @@ O **timeout** existe porque a guarda roda a suíte do projeto: quando o commit q
 o merge ou o PR leva não passou verde pelo `gate.sh`, ela roda o gate antes de
 liberar, e a suíte leva minutos. O padrão do Claude Code, 60 segundos, a
 cortaria; o hook ganha 30 minutos, e a entrada já registrada sem esse timeout, ou
-com outro, o recebe no próximo reset. O hook do omp tem o mesmo prazo, roda a
+com outro, o recebe no próximo reset. O hook do omp tem o mesmo prazo, e o reset
+sobe para ele a chave `extensionHandlers.toolCallTimeoutMs` do
+`~/.omp/agent/config.yml`, pelo `omp config set`, porque o omp corta todo hook de
+tool em 30 segundos por padrão; um valor seu maior fica, e sem `omp` no `PATH`
+o dry-run diz a chave para escrever à mão. O hook roda a
 guarda sem prender o omp e, estourado o prazo, bloqueia o comando: a guarda não
 concluiu, e o merge ou o PR não passa sem conferência.
 
@@ -325,7 +329,8 @@ sem a cópia: aponte o `/anvil-boot`, que traz o perfil do template.
 - as diretivas: o bloco do `~/.claude/CLAUDE.md` criado, trocado ou em dia
 - a guarda de merge: o hook do `~/.claude/settings.json` registrado agora, com o
   timeout acertado agora, já em dia, ou o `ATENÇÃO` com o comando para registrar
-  à mão
+  à mão; no omp, a chave `extensionHandlers.toolCallTimeoutMs` subida agora, já em
+  dia, ou o `ATENÇÃO` com a chave para escrever à mão
 - o workz: a versão presente, o `brew install` que rodou agora, ou o `ATENÇÃO`
   com a URL da release `v0.11.0` — sem Homebrew no macOS ou com o `brew install`
   que falhou

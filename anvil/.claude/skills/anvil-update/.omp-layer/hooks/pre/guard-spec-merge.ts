@@ -23,6 +23,8 @@
 // a suíte leva minutos. Por isso a guarda roda sem bloquear o omp, com o mesmo
 // timeout de 30 minutos do hook do Claude Code. Estourado o prazo, o comando é
 // bloqueado: a guarda não concluiu, e o merge ou o PR não passa sem conferência.
+// O omp corta o handler antes, em extensionHandlers.toolCallTimeoutMs, 30s por
+// padrão, e bloqueia também; o reset-install.sh sobe essa chave para o mesmo prazo.
 //
 // Instalado pelo /anvil-update em ~/.omp/agent/hooks/pre/. Não edite a cópia instalada:
 // o próximo update a reescreve.

@@ -46,7 +46,9 @@ pôr a camada numa máquina que ganhou o omp depois do anvil, rode o
 `/anvil-update`.
 
 Os seus arquivos em `~/.omp/agent/`, como `config.yml` e os agentes, rules e skills
-que você escreveu, ficam fora do lock e o update não os toca. A exceção é o arquivo
+que você escreveu, ficam fora do lock e o update não os toca, salvo a chave
+`extensionHandlers.toolCallTimeoutMs` do `config.yml`, que ele sobe para 30 minutos
+para o hook da guarda de merge rodar a suíte. A outra exceção é o arquivo
 seu com o caminho de um arquivo da camada: o dry-run o mostra como colisão e o
 update o substitui. Se `~/.omp/agent`, ou uma pasta no caminho da camada, for
 symlink ou arquivo, a camada inteira fica com você e nada em `~/.omp/agent/` é
