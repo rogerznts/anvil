@@ -14,6 +14,7 @@ Pronto quando: num projeto com `## Worktrees`, a pessoa escolhe a worktree, e a 
 
 Tipo: extension
 Depende de:
+Spec: 024
 
 Entra: num projeto com `.iron/`, toda skill do anvil que grava ou move um documento em `docs/` chama o `iron-card.sh` com ele, sem depender da sessão lembrar: roteiro, spec, ticket, discovery, ADR, glossário, QA e o arquivamento; uma checagem que, a partir das skills, lista cada caminho que uma skill grava sem chamar o script, rodada no CI do anvil.
 Fica de fora: decidir quais documentos ganham card, que é do script do Iron; o Iron ler `issues/` como card.
