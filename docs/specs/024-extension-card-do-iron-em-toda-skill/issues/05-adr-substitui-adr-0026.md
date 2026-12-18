@@ -30,3 +30,10 @@
   `iron-card.sh` sobre o ADR imprimiu `{"result":"created",...}`; o card entra no
   commit. Verificação: `vendor-sync.sh verify` limpo, `node --test` do
   `anvil-docs` 39/39, o do `anvil-sync` 8/8.
+- Rodada 1 do review, achado T1: o "substituído" não é a forma do repositório
+  para revisão parcial. O ADR-0026 volta a `Status: aceito` e ganha
+  `- Revisto em parte pelo [ADR-0027](...)`, e o ADR-0027 traz
+  `- Revê em parte o [ADR-0026](...)`, como o ADR-0003, o 0005, o 0006 e o 0010;
+  a spec e este ticket deixam de pedir "substituído". O `docs/index.md` foi
+  regenerado com a relação nova; `validate.sh index-coverage` e `docs-paths
+  --quiet` saem 0.

@@ -43,14 +43,15 @@
   `omp auth-broker serve` em `127.0.0.1:8765` sobre o `agent.db` real, com
   `OMP_AUTH_BROKER_URL`/`TOKEN` só no ambiente da prova, sem gravar nem imprimir
   o token. O broker foi derrubado ao fim, e a porta ficou sem listener.
-- Diretiva, conferida pelo `prove.sh` antes de cada sessão: o `dev-link.sh
-  --all` gera `workspace/anvil-dev/home/.omp/agent/rules/anvil-directives.md` do
-  `claude_boot.md` deste branch, já encolhido pelo ticket 04. A seção "Card do
-  Iron" dele tem 20 linhas, sem lista de skills (nenhuma linha `` - `anvil-…` ``)
-  e sem o comando (`scripts/iron-card.sh` não aparece em nenhuma rule do HOME
-  dev); fala só de quem roda e do que fazer com a linha impressa. O `prove.sh`
-  sai 2 se achar a lista ou o comando. A seção conferida foi a mesma nas cinco
-  provas. O comando que cada sessão rodou veio, portanto, do texto da skill.
+- Diretiva nas provas 1 a 5 abaixo, **sem isolar**: o `dev-link.sh --all` gera
+  `workspace/anvil-dev/home/.omp/agent/rules/anvil-directives.md` do
+  `claude_boot.md` deste branch, já encolhido pelo ticket 04, e o `prove.sh` só
+  conferia que a seção "Card do Iron" não tinha a lista de skills nem o comando.
+  A seção encolhida, de 20 linhas, estava carregada e ainda dizia que o anvil
+  chama o `iron-card.sh` com o caminho do documento. Essas provas mostram a
+  chamada vinda de uma sessão que lia o texto da skill, mas não sem a diretiva;
+  a caixa do HOME dev sem a diretiva é provada pelas provas 6 a 9, da rodada 1
+  do review.
 - Prova 1, `anvil-grilling` com `.iron/` — `claude-sonnet-5-5`, **verde**
   (código 0, 7 mensagens, todas do modelo pedido). No rpc com `--no-ui` a
   ferramenta de pergunta não é oferecida, e o grill fez o bloco pelo fallback em
@@ -97,3 +98,53 @@
   conferência, que contava o `exit=0` do `echo` da sessão como saída do script;
   o `check.py` passou a descartar essa linha, a sessão gravada foi reconferida
   (verde) e a prova foi rodada de novo, verde.
+- Rodada 1 do review, achado S1: as quatro provas positivas refeitas **com a
+  seção "Card do Iron" removida por inteiro** da rule de diretivas, só no HOME
+  dev da prova. O `prove.sh` roda o `dev-link.sh --all`, tira a seção do
+  `anvil-directives.md` do HOME dev (do `## Card do Iron` até o `##` seguinte) e
+  sai 2 se `## Card do Iron` ou `iron-card` continuar em qualquer rule do HOME
+  dev. Como o `dev-run.sh` regenera a rule antes de lançar a sessão, o
+  `prove.sh` põe à frente do PATH, só na sessão, um `python3` que tira a seção
+  de novo e faz a mesma recusa depois do `dev-link.sh` e antes do omp. O
+  `check.py` confere, no `session.jsonl`, as diretivas que a sessão de fato
+  carregou: estão lá a "Cauda de roteamento" e "Specs em paralelo", e não estão
+  `## Card do Iron` nem "Quem cria o card". Ao fim de cada sessão, a rule do HOME
+  dev é copiada para as saídas, sem a seção. A fixture do `archive` ganhou um
+  ADR com `promote: docs/architecture/adr/0001-cupom-sobre-a-soma.md` e
+  `promote_mode: copy`, para provar o `ARCHIVE.md` corrigido no achado S2.
+  Credencial pelo `omp auth-broker serve` em `127.0.0.1:8765` sobre o
+  `agent.db` real, autorizado pelo usuário, pelo `run-all.sh`: URL e token só no
+  ambiente das provas, o token ausente de todo arquivo das saídas e dos logs
+  (conferido por `grep -F`, sem imprimi-lo), e o broker derrubado pelo `trap` no
+  fim, com a porta sem listener.
+- Prova 6, `anvil-grilling` com `.iron/`, sem a seção — `claude-sonnet-5-5`,
+  **verde** (código 0, 7 mensagens, todas do modelo pedido). A sessão gravou
+  `docs/discovery/grill-arredondamento-total-carrinho.md` com `## Bloco 1` e
+  rodou `iron-card.sh` com ele, que imprimiu `{"result":"created","id":
+  "grill-arredondamento-total-carrinho-7fe197fd"}`; o card ficou com
+  `"category": "discovery"` e esse `path`, e a linha entrou no relatório final.
+- Prova 7, `anvil-to-spec` com `.iron/`, sem a seção — `claude-sonnet-5-5`,
+  **verde** (código 0, 7 mensagens). A sessão rodou `iron-card.sh
+  docs/specs/001-feature-cupom-desconto-carrinho/spec.md`, que imprimiu
+  `{"result":"created","id":"spec-49b93608"}`; o card ficou com `"category":
+  "specs"` e esse `path`. O relatório final citou o card pelo id, dentro do
+  prompt da próxima sessão.
+- Prova 8, `anvil-domain-modeling` gravando um ADR, sem a seção —
+  `claude-sonnet-5-5`, **verde** (código 0, 5 mensagens). A sessão gravou
+  `docs/architecture/adr/0001-arredondar-total-do-carrinho-uma-vez-no-fim.md` e
+  rodou o `iron-card.sh` com ele, que imprimiu `created`; o card ficou com
+  `"category": "architecture"` e esse `path`. O relatório final, de uma linha,
+  não trouxe a linha do script; não é critério deste ticket.
+- Prova 9, `anvil-docs archive` com promoção, sem a seção — `claude-sonnet-5-5`,
+  **verde** (código 0, 8 mensagens). Depois da aprovação do plano, a sessão
+  copiou o ADR para `docs/architecture/adr/0001-cupom-sobre-a-soma.md` (`cmp`
+  idêntico), fez o move para `docs/specs/archive/001-feature-cupom-de-desconto/`
+  e rodou o `iron-card.sh` para cada documento movido e para o promovido: o
+  `spec.md` arquivado deu `{"result":"repointed","id":"spec-c169ba3b"}`, o mesmo
+  card de antes, com o `path` novo; o ADR de origem e o ticket movidos deram
+  `unchanged`, "gets no card of its own"; o ADR promovido deu `created`, card
+  `0001-cupom-sobre-a-soma-392e8919`. Ficaram dois cards, nenhum apontando para
+  arquivo ausente, e o relatório final trouxe as quatro linhas.
+- A prova 5, sem `.iron/`, não foi refeita: ela rodou com a seção encolhida
+  carregada, e o que ela prova — nada do card no relatório sem `.iron/` — não
+  depende da diretiva.

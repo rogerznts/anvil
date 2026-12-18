@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-18T06:11:59Z
+Last updated: 2026-12-18T06:45:47Z
 
 ## Visão geral
 
@@ -24,7 +24,7 @@ Last updated: 2026-12-18T06:11:59Z
 ## Roteiro
 
 - **spec-em-worktree** — parada: nem pasta docs/specs/023-* nem branch local de spec com o número 023 — spec 023
-- **card-do-iron-em-toda-skill** — em andamento — [024](./specs/024-extension-card-do-iron-em-toda-skill/)
+- **card-do-iron-em-toda-skill** — parada: todos os tickets resolved, e a spec sem archive (checkout atual, extension/024-card-do-iron-em-toda-skill) — [024](./specs/024-extension-card-do-iron-em-toda-skill/)
 - **security-audit-vendor** — fechada — [013](./specs/archive/013-feature-security-audit-vendor/)
 - **security-audit-record** — fechada — [014](./specs/archive/014-feature-security-audit-record/)
 - **security-audit-record-metadata** — fechada — [015](./specs/archive/015-extension-security-audit-record-metadata/)
@@ -33,7 +33,7 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs ativas
 
-- [024 — Toda skill que grava ou move um documento em `docs/` chama o card do Iron](./specs/024-extension-card-do-iron-em-toda-skill/spec.md) — `extension/024-card-do-iron-em-toda-skill`, em andamento — 3/6
+- [024 — Toda skill que grava ou move um documento em `docs/` chama o card do Iron](./specs/024-extension-card-do-iron-em-toda-skill/spec.md) — `extension/024-card-do-iron-em-toda-skill`, pronto para arquivar — 6/6
 
 ## Specs arquivadas
 
@@ -134,9 +134,9 @@ Relatório da execução: [report.md](./specs/report.md)
   - [adr-0025](./architecture/adr/adr-0025-gancho-de-worktree-por-projeto.md)
     — o gancho de worktree do workz fica no `.claude/settings.json` do projeto, só no projeto que usa o workz; revê em parte o adr-0013
   - [adr-0026](./architecture/adr/adr-0026-card-do-iron-sai-por-diretiva.md)
-    — o card do Iron sai por uma diretiva e pela costura única do `iron-card.sh`; as skills vendorizadas não mudam, e só o poteto, que muda de fluxo, ganha a regra `minimal-spec`; exceção nomeada ao adr-0001; **substituído na parte do card pelo adr-0027**; a parte da `minimal-spec` continua valendo
+    — o card do Iron sai por uma diretiva e pela costura única do `iron-card.sh`; as skills vendorizadas não mudam, e só o poteto, que muda de fluxo, ganha a regra `minimal-spec`; exceção nomeada ao adr-0001; **revisto em parte pelo adr-0027**, na parte do card; a parte da `minimal-spec` continua valendo
   - [adr-0027](./architecture/adr/adr-0027-card-do-iron-sai-da-propria-skill.md)
-    — o card do Iron sai da própria skill, no ponto da gravação, e a checagem `iron-card-check.py` guarda a chamada no comando de verificação; as vendorizadas ganham a regra `iron-card`, exceção nomeada ao adr-0001; substitui o adr-0026 na parte do card
+    — o card do Iron sai da própria skill, no ponto da gravação, e a checagem `iron-card-check.py` guarda a chamada no comando de verificação; as vendorizadas ganham a regra `iron-card`, exceção nomeada ao adr-0001; revê em parte o adr-0026, na parte do card
 
 ### Project
 
