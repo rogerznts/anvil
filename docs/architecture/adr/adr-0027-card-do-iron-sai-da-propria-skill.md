@@ -3,7 +3,7 @@
 - Status: aceito
 - Data: 2026-12-18
 - Origem: [spec 024](../../specs/024-extension-card-do-iron-em-toda-skill/spec.md), toda skill que grava ou move um documento em `docs/` chama o card do Iron
-- Substitui o [ADR-0026](./adr-0026-card-do-iron-sai-por-diretiva.md) — o card do Iron sai por diretiva, e as skills vendorizadas não mudam — na parte do card; a parte da `minimal-spec` do poteto continua valendo
+- Revê em parte o [ADR-0026](./adr-0026-card-do-iron-sai-por-diretiva.md) — o card do Iron sai por diretiva, e as skills vendorizadas não mudam —: a chamada do card sai da própria skill; a parte da `minimal-spec` do poteto continua valendo
 - Exceção nomeada ao [ADR-0001](./adr-0001-skills-vendorizadas-seguem-o-padrao-original.md) — as skills vendorizadas seguem o padrão original —, pela regra `iron-card`, que continua valendo para o resto
 
 ## Contexto
@@ -41,8 +41,12 @@ ele imprime: vai para o relatório final da skill, e sem linha o relatório não
 menciona o card, o Iron nem o script. Editar um documento que já existe sem
 mudá-lo de lugar, como a linha `Review:` ou `Status:` de um ticket, não chama.
 Nas autorais, o passo entra direto no payload: o `adopt` e o `scaffold` do
-`anvil-docs` e o `anvil-auto` da camada omp o ganharam, e o `archive`, o
-`security`, o `anvil-distill` e o `anvil-browser-qa` já o tinham.
+`anvil-docs` e o `anvil-auto` da camada omp o ganharam; o `archive`, que já
+chamava para o `spec.md` arquivado, passa a chamar para cada documento que move
+para `archive/`, com o caminho novo, e para cada documento que a promoção grava
+ou altera em `copy` ou `append`; o `security`, o `anvil-distill` e o
+`anvil-browser-qa` já o tinham. A regra da linha impressa, que o ADR-0026 deixava
+só na diretiva, passa a estar no texto de cada uma delas, junto do comando.
 
 **As vendorizadas, pela regra `iron-card`.** A regra de julgamento nova do
 catálogo fechado, com a seção no `ADAPT-RULES.md` e o registro no `adapt:` do
@@ -69,8 +73,12 @@ as da camada omp inclusive, e acusa:
 - cada exceção que não casa com nenhuma menção, para a lista não apodrecer.
 
 A menção que não é gravação nem move — leitura, `docs/agents/`, `docs/index.md`,
-edição de documento existente — fica em `iron-card-exceptions.txt`, ao lado do
-script, uma por linha, com a skill, o caminho e o motivo. O script tem teste em
+edição de documento existente, formato num arquivo de referência que a skill só
+lê — fica em `iron-card-exceptions.txt`, ao lado do script, uma por linha, com o
+escopo, o caminho e o motivo. O escopo é a skill inteira ou, quando a skill
+também grava o caminho, só o arquivo que não o grava, como o `ADR-FORMAT.md` do
+`anvil-domain-modeling`. A exceção que só casa em arquivo que já traz a chamada
+também é acusada, porque não isenta nada. O script tem teste em
 `node --test`, sobre árvores de skills e manifestos temporários, e roda no
 comando de verificação do `.claude/rules/anvil.md`, que é o CI do anvil: o
 `gate.sh` e a guarda de merge o executam como o resto do comando.

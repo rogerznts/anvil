@@ -69,7 +69,7 @@ vê diferença: sem `.iron/`, o script não faz nada e não diz nada.
 10. Como quem usa o anvil com o Iron, quero que a spec mínima do `anvil-poteto` vire card pela própria skill, como as outras specs.
 11. Como quem usa o anvil com o Iron, quero que o `anvil-docs adopt` chame o script para cada documento que move ou cria, para a árvore adotada aparecer no Workspace com os caminhos novos.
 12. Como quem usa o anvil com o Iron, quero que o `anvil-docs scaffold` chame o script para os documentos que cria, para a árvore nova aparecer no Workspace.
-13. Como quem usa o anvil com o Iron, quero que o `anvil-docs archive` continue reapontando o card da spec para `archive/`, para ele nunca mostrar "arquivo ausente".
+13. Como quem usa o anvil com o Iron, quero que o `anvil-docs archive` chame o script para cada documento que move para `archive/` e para cada documento que a promoção grava, para nenhum card mostrar "arquivo ausente".
 14. Como quem usa o anvil com o Iron, quero que a destilação, o checklist de QA e o registro da auditoria continuem virando card, como desde a spec 019.
 15. Como quem usa o anvil com o Iron, quero que o relatório final da skill traga a linha do script só quando ele imprimir uma, para saber quando o Importar vai cobrir.
 16. Como quem usa o anvil sem o Iron, quero que nada mude no que a skill faz nem no que ela diz, para o anvil seguir como sempre.
@@ -81,7 +81,7 @@ vê diferença: sem `.iron/`, o script não faz nada e não diz nada.
 22. Como quem mantém o anvil, quero que cada menção a `docs/` que não é gravação fique registrada como exceção, com o motivo, para a checagem não virar ruído e a exceção ser revisável.
 23. Como quem mantém o anvil, quero que a checagem tenha teste automatizado, para ela não aprovar nem recusar por engano.
 24. Como quem mantém o anvil, quero o delta de cada vendorizada declarado no catálogo, para o merge 3-way saber o que é do anvil.
-25. Como quem mantém o anvil, quero a decisão de levar a chamada para dentro das vendorizadas gravada num ADR que substitui o ADR-0026, para ninguém refazer a discussão.
+25. Como quem mantém o anvil, quero a decisão de levar a chamada para dentro das vendorizadas gravada num ADR que revê em parte o ADR-0026, para ninguém refazer a discussão.
 26. Como quem mantém o anvil, quero a lista de quem chama num lugar só, que é a checagem sobre as skills, e não mais uma lista escrita à mão na diretiva.
 
 ## Implementation Decisions
@@ -100,9 +100,10 @@ vê diferença: sem `.iron/`, o script não faz nada e não diz nada.
     - cópia de anexo em `docs/discovery/`: depois de gravá-la;
     - adoção: para cada documento movido ou criado, depois do move;
     - scaffold: para cada documento criado;
-    - arquivamento, QA e auditoria: como já estão desde a spec 019.
+    - arquivamento: para cada documento movido da pasta da spec, com o caminho novo, depois do move, e para cada documento que a promoção grava ou altera em `copy` ou `append`;
+    - QA e auditoria: como já estão desde a spec 019.
   - **Fora do passo:** editar um documento que já existe sem mudá-lo de lugar, como a linha `Review:`, `Status:` ou `PR:` de um ticket, não chama o script. O card já existe ou o Iron lê o arquivo sozinho.
-- **As skills autorais.** O `anvil-docs` (verbos `adopt` e `scaffold`) e o piloto automático da camada omp (`anvil-auto`) ganham o passo direto no texto. O `anvil-docs archive` e `security`, o `anvil-distill` e o `anvil-browser-qa` já o têm e só são conferidos pela checagem.
+- **As skills autorais.** O `anvil-docs` (verbos `adopt` e `scaffold`) e o piloto automático da camada omp (`anvil-auto`) ganham o passo direto no texto. O `anvil-docs archive`, que só chamava para o `spec.md` arquivado, passa a chamar para cada documento movido e promovido. O `security`, o `anvil-distill` e o `anvil-browser-qa` já têm o comando e ganham no texto a regra da linha impressa, que antes apontava para a diretiva.
 - **As vendorizadas, pela regra nova `iron-card`.** Regra de julgamento do catálogo, no molde do `ask-rounds`, com a seção no `ADAPT-RULES.md` e o registro no `adapt:` do `anvil-skills.yaml`:
   - **Onde se aplica:** `anvil-to-spec`, `anvil-to-tickets`, `anvil-wayfinder`, `anvil-grilling`, `anvil-domain-modeling`, `anvil-research` e `anvil-poteto`.
   - **O delta:** um parágrafo por skill, no ponto em que ela grava o documento, com o comando e a regra da saída. Nada mais muda nelas.
@@ -111,27 +112,29 @@ vê diferença: sem `.iron/`, o script não faz nada e não diz nada.
 - **A checagem.** Um script do repositório, em `anvil-sync`, porque confere as skills do próprio anvil e não vai no degit:
   - **Entrada:** a árvore de skills do payload, incluindo as da camada omp.
   - **O que é gravação:** é a união de duas fontes:
-    - toda menção a um caminho sob `docs/` no texto de uma skill. A menção que não é gravação nem move fica numa lista de exceções ao lado do script, uma por linha, com a skill, o caminho e o motivo: leitura, `docs/agents/`, `docs/index.md` ou edição de documento existente;
+    - toda menção a um caminho sob `docs/` no texto de uma skill. A menção que não é gravação nem move fica numa lista de exceções ao lado do script, uma por linha, com o escopo, o caminho e o motivo: leitura, `docs/agents/`, `docs/index.md`, edição de documento existente ou formato: arquivo de referência que a skill só lê. O escopo é a skill inteira ou, quando a skill também grava o caminho, só o arquivo que não o grava (`<skill>/<arquivo>`);
     - toda skill com `iron-card` no `adapt:` do manifesto, que grava pelo perfil do tracker sem nomear o caminho.
-  - **Saída:** sai 0 quando toda menção de gravação tem a chamada do `iron-card.sh` no mesmo arquivo da skill, e toda skill com `iron-card` no manifesto a tem em algum arquivo. A cobertura é por arquivo, e não pela skill inteira, para que a chamada de um verbo, como a do `archive`, não aprove outro, como o `adopt`. Senão, sai 1 e lista cada skill, o arquivo e o caminho sem chamada, um por linha. Exceção que não casa com nenhuma menção também é acusada, para a lista não apodrecer.
+  - **Saída:** sai 0 quando toda menção de gravação tem a chamada do `iron-card.sh` no mesmo arquivo da skill, e toda skill com `iron-card` no manifesto a tem em algum arquivo. A cobertura é por arquivo, e não pela skill inteira, para que a chamada de um verbo, como a do `archive`, não aprove outro, como o `adopt`. Senão, sai 1 e lista cada skill, o arquivo e o caminho sem chamada, um por linha. Exceção que não casa com nenhuma menção, ou que só casa em arquivo que já traz a chamada, também é acusada, para a lista não apodrecer.
   - **O CI do anvil:** o repositório não tem CI hospedado. A checagem entra no comando de verificação do `.claude/rules/anvil.md`, ao lado do `vendor-sync.sh verify` e do `node --test`, com o custo medido, e roda pelo `gate.sh` e pela guarda de merge como o resto do comando.
 - **A diretiva "Card do Iron" encolhe.** No `claude_boot.md`, a lista de skills e momentos sai. A seção fica com quem chama, que é a sessão principal ou, num documento de subagente, ela ao receber o caminho, e com a regra da linha impressa. Ela aponta que cada skill traz a própria chamada e que a checagem a guarda. O parágrafo do `anvil-to-tickets` fora da lista também sai.
-- **ADR novo, que substitui o ADR-0026 na parte do card.** "O card do Iron sai da própria skill, e uma checagem guarda a chamada". Ele registra:
+- **ADR novo, que revê em parte o ADR-0026, na parte do card.** "O card do Iron sai da própria skill, e uma checagem guarda a chamada". Ele registra:
   - por que a diretiva não bastou, que é a consequência "contra" do ADR-0026;
   - a regra `iron-card` como exceção nomeada ao ADR-0001 — as skills vendorizadas seguem o padrão original;
   - a checagem como a lista de quem chama.
 
-  O ADR-0026 ganha `Status: substituído` na parte do card e continua valendo na parte da `minimal-spec` do poteto.
+  O ADR-0026 mantém `Status: aceito` e ganha a linha `- Revisto em parte pelo [ADR-0027](...)`, na forma do ADR-0003 e do ADR-0010, e continua valendo na parte da `minimal-spec` do poteto; o ADR novo traz `- Revê em parte o [ADR-0026](...)`.
 - **Glossário.** O termo **Card do Iron** fica como está. A checagem não ganha termo: é um script de manutenção, não conceito do domínio.
 
 ## Testing Decisions
 
-- **O que é um bom teste.** Afirma o que quem roda vê: o código de saída, as linhas listadas e o que fica no `.iron/workspace.json` do projeto. Não testa a redação do passo nem da diretiva.
+- **O que é um bom teste.** Afirma o que quem roda vê: o código de saída, as linhas listadas e o que fica em `.iron/cards/` do projeto. Não testa a redação do passo nem da diretiva.
 - **A checagem, pelo `node --test`.** O teste roda o script como CLI sobre árvores de skills temporárias e um manifesto temporário, e cobre:
   - toda gravação com chamada: sai 0 sem listar nada;
   - caminho sob `docs/` sem chamada e sem exceção: sai 1 e lista a skill, o arquivo e o caminho;
   - menção listada como exceção: não é acusada;
   - exceção que não casa com nenhuma menção: é acusada;
+  - exceção presa a um arquivo: isenta só as menções daquele arquivo;
+  - exceção que só casa em arquivo com a chamada: é acusada;
   - skill com `iron-card` no manifesto sem a chamada no texto: é acusada;
   - skill da camada omp: é lida como as do payload.
   - **Prior art:** `iron-card.test.cjs` e `guard-spec-merge.test.cjs`, que rodam o script de verdade sobre diretórios temporários.
@@ -142,14 +145,14 @@ vê diferença: sem `.iron/`, o script não faz nada e não diz nada.
   - a `anvil-to-spec` deixa o card da spec;
   - a `anvil-domain-modeling` deixa o card do ADR;
   - o `anvil-docs archive` deixa o card da spec reapontado para `docs/specs/archive/`;
-  - cada card aponta para o caminho certo no `.iron/workspace.json`;
+  - cada card aponta para o caminho certo em `.iron/cards/`;
   - sem `.iron/`, a `anvil-to-spec` termina sem nenhuma linha do card no relatório.
 
 ## Out of Scope
 
 - **Decidir quais documentos ganham card.** É do script do Iron (ADR 0009 do Iron). O anvil chama para todo documento gravado ou movido e repassa o que o Iron responde.
 - **O Iron ler `issues/` como card.** O anvil chama o script para ticket, e o Iron segue respondendo que ticket não ganha card.
-- **Mudar o `iron-card.sh`, o contrato com o Iron ou o formato do `.iron/workspace.json`.**
+- **Mudar o `iron-card.sh`, o contrato com o Iron ou o formato dos cards em `.iron/cards/`.**
 - **Chamar o script em edição de documento que já existe e não muda de lugar**, como as linhas `Review:`, `Status:` e `PR:` dos tickets.
 - **Documento fora de `docs/`**, como o `design.md` da `anvil-ui-study`, o handoff em diretório temporário e os `learning-records/` da `anvil-teach`.
 - **Um CI hospedado para o anvil.** A checagem roda no comando de verificação.

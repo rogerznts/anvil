@@ -216,3 +216,32 @@ ticket novo nessa spec, não uma spec mínima.", antes de criar qualquer arquivo
 Não rodou o `new-spec.sh`, ficou no branch da spec, e o ticket
 `issues/02-arredondar-total-a-centavos.md` nasceu na spec 001, `claimed` até a
 validação, com o teste e a correção commitados.
+
+## Spec 024: toda skill que grava ou move um documento em `docs/` chama o card do Iron
+
+Origem: `docs/specs/archive/024-extension-card-do-iron-em-toda-skill/`, rodada 1
+do review da spec.
+
+- **A40 · commit de documento com o tipo `test`.** Rodada 1, P3 (Standards). O
+  `ea79dfb`, que registra a prova do ticket 06, saiu como `test(spec-024): …`,
+  mas só muda o ticket; o tipo certo seria `docs(spec): …`. O histórico não é
+  reescrito. Enquanto ninguém mexer, quem filtrar o log por `test` acha um commit
+  sem teste.
+- **A41 · seis listas do catálogo de adaptações.** Rodada 1, P3 (Standards). O
+  catálogo fechado é listado à mão no `ADAPT-RULES.md`, no cabeçalho e no
+  `JUDGMENT_RULES` do `vendor-sync.sh`, no `anvil-sync/SKILL.md`, no cabeçalho do
+  `anvil-skills.yaml`, no `.claude/rules/project.md` e no `README.md`; o
+  `iron-grill` falta em cinco delas. Consolidar num ponteiro para o
+  `ADAPT-RULES.md`. Enquanto ninguém mexer, cada regra nova pede seis edições, e
+  a lista que ficar para trás mente sobre o catálogo.
+- **A42 · o comando de verificação copiado no `project.md`.** Rodada 1, P3
+  (Standards). O `.claude/rules/project.md` repete o bloco do comando de
+  verificação do `.claude/rules/anvil.md`, em vez de apontar para ele. Enquanto
+  ninguém mexer, mudar o comando pede duas edições, e o `gate.sh` só lê a do
+  `anvil.md`.
+- **A43 · a linha `repointed` do archive não chegou ao chat.** Rodada 1, P3
+  (Spec). Na prova 4 do ticket 06, a sessão rodou o `iron-card.sh` com o
+  `spec.md` arquivado e o card foi reapontado, mas o texto final foi só a cauda
+  do `anvil-next`, sem a linha impressa, que o `ARCHIVE.md` já pede no relatório.
+  É falha do modelo, não da chamada. Enquanto ninguém mexer, quem arquiva pode
+  não ver no chat que o card foi reapontado.
