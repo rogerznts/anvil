@@ -383,12 +383,14 @@ poteto abre ticket ou spec mínima — decide que o hotfix, o bugfix e a tarefa
 curta feitos pelo poteto deixam trilha em `docs/specs/`, com um custo à altura do
 trabalho: o "Why", a trilha de decisões e um ticket, sem `anvil-to-tickets` nem
 `anvil-implement`. O `adr-0026` — o card do Iron sai por diretiva, e as skills
-vendorizadas não mudam — registra por que só o poteto ganha regra: as outras
-skills recebem um passo a mais, e isso cabe numa diretiva; o poteto muda de
-fluxo justo na primeira mensagem e no fechamento, que a skill prescreve. Uma
+vendorizadas não mudam — registra por que o poteto ganha regra própria: ele muda
+de fluxo justo na primeira mensagem e no fechamento, que a skill prescreve. Uma
 diretiva que pedisse outra coisa nesses dois pontos disputaria com o gatilho
 colado na skill, e diretiva que a skill contradiz perde: é o argumento do
-`verification-profile` e do `ask-rounds`.
+`verification-profile` e do `ask-rounds`. O passo do card nas skills que gravam
+documento, o poteto inclusive, não é desta regra: desde o `adr-0027` — o card do
+Iron sai da própria skill, e uma checagem guarda a chamada —, ele vem da regra
+`iron-card`.
 
 **Por que não é `tracker-profile`.** O `tracker-profile` só faz o setup oferecer
 o perfil de tracker do anvil. Aqui o poteto passa a **usar** o perfil, sem
@@ -412,13 +414,95 @@ Nas skills vendorizadas que gravam um documento: `anvil-to-spec`,
 documento, a chamada do script do card do Iron com o caminho do documento e a
 regra da linha que ele imprime.
 
-O delta é um parágrafo por skill, e só ele:
+O delta é um parágrafo por skill, e só ele. O texto exato de cada um vem
+abaixo; no arquivo, cada parágrafo é uma linha só, e a linha de contexto, sem
+`+`, é a do upstream logo acima dele:
+
+`anvil-to-spec`:
 
 ```diff
-+Right after writing <the document>, run, from the project root,
-+`bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <path>`. A line it
+ 3. Write the spec using the template below, …
+ 
++When publishing writes the spec as a file in the repo, run, right after
++writing it and from the project root, `bash
++"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <spec file>`. A line it
 +prints goes into your final report; when it prints nothing, the report doesn't
 +mention the card, Iron or the script.
++
+```
+
+`anvil-to-tickets`:
+
+```diff
+ - **A real issue tracker (GitHub, Linear, …)** …
+ 
++When publishing writes the tickets as files in the repo, run, right after
++writing each file and from the project root, `bash
++"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <ticket file>`. A line
++it prints goes into your final report; when it prints nothing, the report
++doesn't mention the card, Iron or the script.
++
+```
+
+`anvil-wayfinder`:
+
+```diff
+ Two modes. Either way, **never resolve more than …
+ 
++Either way, whenever the tracker keeps the map or a ticket as a file in the
++repo, run, right after creating that file and from the project root, `bash
++"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <file>`. A line it
++prints goes into your final report; when it prints nothing, the report doesn't
++mention the card, Iron or the script.
++
+```
+
+`anvil-grilling`:
+
+```diff
+ After each block, record its decisions on disk, …
+ 
++Right after a record's first block is written, by you or by Iron's grill
++script, run, from the project root, `bash
++"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <record path>`, once
++per record. A line it prints goes into your final report; when it prints
++nothing, the report doesn't mention the card, Iron or the script.
++
+```
+
+`anvil-domain-modeling`:
+
+```diff
+ Create files lazily: only when you have something …
+ 
++Right after creating a glossary file, and after writing each ADR, run, from
++the project root, `bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh"
++<file>`; later edits to the glossary don't run it. A line it prints goes into
++your final report; when it prints nothing, the report doesn't mention the
++card, Iron or the script.
++
+```
+
+`anvil-research`:
+
+```diff
+ 3. Save it where the repo already keeps …
++
++When the agent returns the file's path, run, from the project root, `bash
++"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <path>`. A line it
++prints goes into your final report; when it prints nothing, the report doesn't
++mention the card, Iron or the script.
+```
+
+`anvil-poteto`:
+
+```diff
+ - First message, also → propose where the …
++- Trail created → right after you write the minimal spec's `spec.md`, or a new
++  ticket in an open spec, run, from the project root, `bash
++  "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <that file>`. A line it
++  prints goes into your final report; when it prints nothing, the report doesn't
++  mention the card, Iron or the script.
 ```
 
 | Skill | Onde fica o parágrafo | Quando chama |
@@ -441,7 +525,7 @@ chama.
 `docs/` chama o card do Iron — paga a consequência "contra" do `adr-0026` — o
 card do Iron sai por diretiva, e as skills vendorizadas não mudam —, e o
 `adr-0027` — o card do Iron sai da própria skill, e uma checagem guarda a
-chamada — o substitui na parte do card e registra esta regra como exceção nomeada
+chamada — o revê na parte do card e registra esta regra como exceção nomeada
 ao `adr-0001` — as skills vendorizadas seguem o padrão original. Na diretiva, a
 chamada fica longe do ponto da gravação e depende de a sessão lembrar dela: uma
 sessão longa, um subagente ou um harness que corte o contexto a perdem. A skill
@@ -465,9 +549,10 @@ bloco é o script do grill. No `anvil-poteto`, fica ao lado dos gatilhos da
 **Estreita.** O parágrafo é o delta inteiro: nada mais muda nas skills. No
 `anvil-domain-modeling`, o `ADR-FORMAT.md` e o `GLOSSARY-FORMAT.md` descrevem o
 formato e não ganham a chamada; as menções a `docs/` deles ficam na lista de
-exceções da checagem. Num merge em que o upstream mexa no trecho, o parágrafo do
-anvil ganha. Se o upstream deixar de gravar o documento, a regra sai da skill e
-do manifesto.
+exceções da checagem, presas a cada um desses dois arquivos, porque o `SKILL.md`
+grava os mesmos caminhos. Num merge em que o upstream mexa no trecho, o
+parágrafo do anvil ganha. Se o upstream deixar de gravar o documento, a regra
+sai da skill e do manifesto.
 
 ---
 
