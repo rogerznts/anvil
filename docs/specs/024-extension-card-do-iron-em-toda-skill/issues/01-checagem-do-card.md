@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** claimed
+**Status:** resolved
 
 - [x] O script recebe a árvore de skills e o manifesto, e lê também as skills da camada omp
 - [x] A lista de exceções existe ao lado do script, com skill, caminho e motivo por linha, e já cobre as menções de leitura do payload atual
