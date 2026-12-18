@@ -10,6 +10,7 @@
 anvil-boot  docs/agents/                     docs/agents/: perfis do projeto
 anvil-boot  docs/agents/issue-tracker.md     docs/agents/: perfil do tracker
 anvil-boot  docs/agents/verification.md      docs/agents/: perfil de verificação
+anvil-boot  docs/index.md                    docs/index.md: citado na regra de idioma das diretivas; quem o gera é o verbo index
 anvil-boot  docs/specs/                      leitura: as skills de fluxo publicam ali pelo perfil
 anvil-boot  docs/specs/archive/              leitura: a guarda confere a spec arquivada
 

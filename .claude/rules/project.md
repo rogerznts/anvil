@@ -104,9 +104,10 @@ verificação, que roda antes de commitar, é o comando do
 `.claude/rules/anvil.md`:
 
 ```bash
-bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify
-node --test anvil/.claude/skills/anvil-docs/scripts/*.test.cjs
-node --test .claude/skills/anvil-sync/scripts/*.test.cjs
+bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify &&
+node --test anvil/.claude/skills/anvil-docs/scripts/*.test.cjs &&
+node --test .claude/skills/anvil-sync/scripts/*.test.cjs &&
+python3 .claude/skills/anvil-sync/scripts/iron-card-check.py
 ```
 
 Os cenários de infraestrutura — degit, corrida do `new-spec.sh`,
