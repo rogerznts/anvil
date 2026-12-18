@@ -104,6 +104,8 @@ Ruling something out of scope is a scoping act, not a step on the route. When a 
 
 Two modes. Either way, **never resolve more than one ticket per session**, with the exception of research tickets.
 
+Either way, whenever the tracker keeps the map or a ticket as a file in the repo, run, right after creating that file and from the project root, `bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <file>`. A line it prints goes into your final report; when it prints nothing, the report doesn't mention the card, Iron or the script.
+
 ### Chart the map
 
 User invokes with a loose idea.

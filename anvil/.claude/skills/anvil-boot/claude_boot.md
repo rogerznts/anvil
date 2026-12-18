@@ -159,38 +159,23 @@ mudar quais skills têm cauda.
 
 ## Card do Iron
 
-Num projeto aberto no Iron, o documento que uma destas skills grava em `docs/`
-ganha o seu card no Workspace do Iron. Quem cria o card é o script do Iron, que
-decide sozinho o que ganha card; o anvil só o chama, pelo script do `anvil-docs`,
-da raiz do projeto, com o caminho do documento:
+Num projeto aberto no Iron, o documento que uma skill do anvil grava ou move em
+`docs/` ganha o seu card no Workspace do Iron. Quem cria o card é o script do
+Iron, que decide sozinho o que ganha card; o anvil só o chama, pelo script
+`iron-card.sh` do `anvil-docs`, da raiz do projeto, com o caminho do documento.
 
-```bash
-bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <documento>
-```
+Cada skill que grava ou move um documento traz a chamada no próprio texto, no
+ponto da gravação, com o comando e o momento. Quem guarda isso é a verificação
+do próprio anvil, que acusa a skill que grava sem chamar.
 
-Quem roda é a sessão principal, no momento que a lista dá. Num documento gravado
+Quem roda é a sessão principal, no momento que a skill dá. Num documento gravado
 por subagente, ela roda quando recebe o caminho dele.
-
-- `anvil-to-spec` — depois de gravar o `spec.md`
-- `anvil-grilling` — depois do primeiro bloco gravado no registro do grill
-- `anvil-domain-modeling` — depois de cada ADR, e na primeira gravação do
-  glossário
-- `anvil-research` e `anvil-distill` — quando o subagente devolve o caminho
-- `anvil-browser-qa` — depois de gravar o checklist
-- `anvil-docs`, nos verbos `security` e `archive`
-- `anvil-poteto` — depois de criar a spec mínima
 
 O script sai `0` em todo caso, e a skill segue como sempre: sem `.iron/` no
 projeto ele não imprime nada; com o Iron, imprime uma linha, o resultado do card
 ou o motivo de ele não ter sido criado. A linha vai para o relatório final da
 skill. Sem linha impressa, o relatório final não menciona o card, o Iron nem o
 script: nem que ele rodou, nem que ficou em silêncio, nem por quê.
-
-Fora da lista fica o `anvil-to-tickets`: o Iron lê `issues/` a cada pedido, e
-ticket não ganha card. Para acrescentar ou tirar uma skill, edite esta lista. As
-autorais — `anvil-distill`, `anvil-browser-qa` e `anvil-docs` — trazem também o
-passo no próprio texto, com o comando e o momento, e tirar uma delas é apagar o
-passo junto. O que fazer com a linha do script vale para todas e mora só aqui.
 
 ## Specs em paralelo
 

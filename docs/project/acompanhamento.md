@@ -216,3 +216,59 @@ ticket novo nessa spec, não uma spec mínima.", antes de criar qualquer arquivo
 Não rodou o `new-spec.sh`, ficou no branch da spec, e o ticket
 `issues/02-arredondar-total-a-centavos.md` nasceu na spec 001, `claimed` até a
 validação, com o teste e a correção commitados.
+
+## Spec 024: toda skill que grava ou move um documento em `docs/` chama o card do Iron
+
+Origem: `docs/specs/archive/024-extension-card-do-iron-em-toda-skill/`, rodada 1
+do review da spec.
+
+- **A40 · commit de documento com o tipo `test`.** Rodada 1, P3 (Standards). O
+  `ea79dfb`, que registra a prova do ticket 06, saiu como `test(spec-024): …`,
+  mas só muda o ticket; o tipo certo seria `docs(spec): …`. O histórico não é
+  reescrito. Enquanto ninguém mexer, quem filtrar o log por `test` acha um commit
+  sem teste.
+- **A41 · seis listas do catálogo de adaptações.** Rodada 1, P3 (Standards). O
+  catálogo fechado é listado à mão no `ADAPT-RULES.md`, no cabeçalho e no
+  `JUDGMENT_RULES` do `vendor-sync.sh`, no `anvil-sync/SKILL.md`, no cabeçalho do
+  `anvil-skills.yaml`, no `.claude/rules/project.md` e no `README.md`; o
+  `iron-grill` falta em cinco delas. Consolidar num ponteiro para o
+  `ADAPT-RULES.md`. Enquanto ninguém mexer, cada regra nova pede seis edições, e
+  a lista que ficar para trás mente sobre o catálogo.
+- **A42 · o comando de verificação copiado no `project.md`.** Rodada 1, P3
+  (Standards). O `.claude/rules/project.md` repete o bloco do comando de
+  verificação do `.claude/rules/anvil.md`, em vez de apontar para ele. Enquanto
+  ninguém mexer, mudar o comando pede duas edições, e o `gate.sh` só lê a do
+  `anvil.md`. Resolvido pela spec 023, que trocou a cópia por um ponteiro; o
+  merge da `main` no branch da 024 manteve o ponteiro.
+- **A43 · a linha `repointed` do archive não chegou ao chat.** Rodada 1, P3
+  (Spec). Na prova 4 do ticket 06, a sessão rodou o `iron-card.sh` com o
+  `spec.md` arquivado e o card foi reapontado, mas o texto final foi só a cauda
+  do `anvil-next`, sem a linha impressa, que o `ARCHIVE.md` já pede no relatório.
+  É falha do modelo, não da chamada. Enquanto ninguém mexer, quem arquiva pode
+  não ver no chat que o card foi reapontado.
+- **A44 · a prova sem `.iron/` rodou com a diretiva carregada.** Rodada 2, P3
+  (Spec). A prova 5 do ticket 06 não foi refeita sem a seção "Card do Iron", e a
+  seção encolhida diz o mesmo que a prova afirma ("sem linha impressa, o relatório
+  não menciona o card"). Rodar o cenário `noiron` com o `prove.sh` atual. Enquanto
+  ninguém mexer, esse critério não tem prova na condição que a spec pede; o
+  risco é baixo, porque o delta da `anvil-to-spec` traz a mesma regra.
+- **A45 · a linha de contexto do delta do `iron-card` no poteto.** Rodada 2, P3
+  (Standards). O `ADAPT-RULES.md` diz que a linha de contexto de cada delta é "a
+  do upstream", mas no `anvil-poteto` ela é o gatilho que a `minimal-spec`
+  acrescenta. Enquanto ninguém mexer, quem reaplicar a regra num ressync procura
+  no upstream uma linha que não existe lá.
+- **A46 · o ADR-0027 e o `append` do archive.** Rodada 2, P3 (Standards). O
+  ADR-0027 diz que editar documento existente sem mudá-lo de lugar não chama o
+  script, e no mesmo parágrafo manda o archive chamar para o destino alterado em
+  `append`. Nomear o `append` como exceção. Enquanto ninguém mexer, o registro da
+  decisão dá duas instruções opostas.
+- **A47 · mensagem de exceção malformada com o vocabulário antigo.** Rodada 2,
+  P3 (Standards). O `iron-card-check.py` diz "a exceção precisa de skill, caminho
+  e motivo", mas o primeiro campo agora é o escopo, `<skill>` ou
+  `<skill>/<arquivo>`. Enquanto ninguém mexer, quem errar a linha recebe uma
+  mensagem que não descreve o formato.
+- **A48 · tipo e escopo de dois commits da correção.** Rodada 2, observação
+  (Standards). O `8e4e6dd`, `refactor(anvil-docs)`, não toca o `anvil-docs`, e a
+  regra da saída do `SECURITY.md` entrou no `18825ba`, o `fix` do archive. O
+  histórico não é reescrito. Enquanto ninguém mexer, o log atribui mudanças ao
+  escopo errado.

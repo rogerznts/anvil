@@ -104,6 +104,16 @@ escreva, não commite e não se ofereça para fazer o trabalho por conta própri
 
    Numa recusa, trocar de branch é escolha do operador.
 
+## Card do Iron
+
+Os passos que gravam um documento em `docs/` rodam, da raiz do projeto e no
+momento que cada um dá, o script do card do Iron com o caminho do documento,
+uma vez por arquivo. Sem `.iron/` o script não diz nada, e uma falha dele nunca
+interrompe o piloto. Cada linha que ele imprimir vai para a sua mensagem final ao
+operador, e nunca para o `report.md`; sem linha impressa, a mensagem não menciona
+o card, o Iron nem o script. Editar um documento que já existe sem mudá-lo de
+lugar não chama o script.
+
 ## Entrada
 
 No branch base, a entrada é o `anvil-grill`, com o pedido como ponto de partida.
@@ -141,6 +151,13 @@ como `.md`, `.txt` ou `.csv`, é copiado como está. Arquivo que não é texto t
 texto extraído para `docs/discovery/<nome>.md`, que abre com uma linha dizendo de
 onde veio. Daí em diante, leia e cite a cópia em `docs/discovery/`, e nunca o
 caminho de fora. Nenhuma pergunta nem decisão do grill sai do anexo antes disso.
+
+Logo depois de gravar cada cópia, rode da raiz do projeto o script do card do Iron
+com o caminho dela:
+
+```bash
+bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/discovery/<arquivo>
+```
 
 ### O grill
 
@@ -235,6 +252,15 @@ estava limpa na largada, então tudo o que está fora de commit veio da entrada.
 git add -A
 git commit -m "docs(roadmap): record the roadmap confirmed by the operator"
 ```
+
+Feito o commit, rode da raiz do projeto o script do card do Iron com o roteiro:
+
+```bash
+bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/roadmap.md
+```
+
+A linha `Spec:` que a corrente acrescenta depois é edição do roteiro que já
+existe, e não chama o script.
 
 Se a entrada não mudou nenhum arquivo, não há o que commitar: o roteiro
 confirmado já está no branch base. Anote o commit dele com
@@ -852,6 +878,10 @@ git add docs/specs/<pasta>/discovery/<arquivo>
 git commit -m "docs(spec): record the research on <the round 2 P1 | the verification | ticket NN> of spec <number>"
 ```
 
+O passo do card do `anvil-research` vale também quando é você quem grava o
+arquivo: uma vez por arquivo, rode da raiz do projeto
+`bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/<pasta>/discovery/<arquivo>`.
+
 #### Decidir a rodada
 
 Leia a `## Conclusão`. A rodada a mais só abre com as quatro condições, conferidas
@@ -966,6 +996,13 @@ relatório que já está lá, que guarda as pastas das outras specs paradas em
 worktree: reescreva só a seção da entrada, o "Onde a corrente parou" e o "O que
 ainda espera decisão", e mantenha o resto como está. Sem relatório no checkout
 principal, escreva-o inteiro, como numa execução nova.
+
+Depois de cada commit do relatório, rode da raiz do projeto o script do card do
+Iron com ele:
+
+```bash
+bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/report.md
+```
 
 O relatório tem esta forma, com uma seção de segundo nível por entrada tocada na
 execução, na ordem, e as seções sem conteúdo ficam com "nenhum":

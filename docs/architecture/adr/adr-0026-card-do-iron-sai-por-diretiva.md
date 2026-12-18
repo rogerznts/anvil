@@ -5,6 +5,7 @@
 - Origem: [spec 019](../../specs/archive/019-feature-card-do-iron-nas-skills/spec.md), as skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima
 - Consome o ADR 0009 do [Iron](https://github.com/rogerznts/iron-workspace) — o Iron entrega o script do card, e as skills do anvil só o chamam —, sem reimplementar nada dele
 - Exceção nomeada ao [ADR-0001](./adr-0001-skills-vendorizadas-seguem-o-padrao-original.md) — as skills vendorizadas seguem o padrão original —, só no `anvil-poteto`, pela regra `minimal-spec`
+- Revisto em parte pelo [ADR-0027](./adr-0027-card-do-iron-sai-da-propria-skill.md): o card do Iron sai da própria skill, e uma checagem guarda a chamada; a parte da `minimal-spec` do `anvil-poteto` continua valendo
 
 ## Contexto
 

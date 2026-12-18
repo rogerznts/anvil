@@ -67,6 +67,9 @@ mundo lê.
 origem, então todo link dentro dele precisa resolver **no destino**, não onde ele
 está hoje. Antes de copiar, confira os links e avise se algum quebra.
 
+Cada destino que o `copy` grava ou o `append` cria ou altera ganha a chamada do
+card do Iron no passo 5, junto com os documentos movidos.
+
 Sem `promote:`, o artefato congela dentro da spec arquivada. Isso é o padrão e
 está certo — a maioria dos artefatos de spec é da spec.
 
@@ -84,16 +87,20 @@ não uma revisão da spec.
 ## 5. Card do Iron
 
 Logo depois do move, e antes do `index`, rode da raiz do projeto o script do card
-do Iron com o `spec.md` arquivado:
+do Iron uma vez por documento: cada arquivo que o move levou para
+`docs/specs/archive/{id}/`, com o caminho novo, e cada destino que o passo 3
+gravou ou alterou em `copy` ou `append`:
 
 ```bash
 bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh docs/specs/archive/{id}/spec.md
+bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh <cada outro documento movido ou promovido>
 ```
 
-Num projeto aberto no Iron, o card da spec passa a apontar para o arquivo, e o
-Workspace não mostra "arquivo ausente". Sem `.iron/` o script não diz nada, e
-uma falha dele nunca interrompe o `archive`; o que fazer com a saída está na
-seção "Card do Iron" das diretivas do anvil.
+Num projeto aberto no Iron, o card de cada documento movido passa a apontar para
+o arquivo, e o Workspace não mostra "arquivo ausente"; o que ganha card é decisão
+do script do Iron. Sem `.iron/` o script não diz nada, e uma falha dele nunca
+interrompe o `archive`. Cada linha que ele imprimir vai para o relatório final;
+sem linha impressa, o relatório não menciona o card, o Iron nem o script.
 
 ## 6. Índice e relatório
 
@@ -101,4 +108,5 @@ Rode o verbo `index`.
 
 Reporte: o que foi promovido e para onde · o que ficou congelado na spec · o que
 saiu como `manual` e ainda espera o usuário · ticket aberto, se o usuário
-arquivou mesmo assim · a linha do script do card do Iron, se ele imprimiu uma.
+arquivou mesmo assim · as linhas do script do card do Iron, se ele imprimiu
+alguma.

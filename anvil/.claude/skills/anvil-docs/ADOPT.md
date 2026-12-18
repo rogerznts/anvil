@@ -125,6 +125,22 @@ Para cada pasta de spec encontrada em layout antigo:
 O que sobrou sem classificação confiável vira pergunta, com um destino proposto e
 uma linha dizendo por que aquele destino.
 
+## 6. Card do Iron
+
+Depois dos moves, rode da raiz do projeto o script do card do Iron para cada
+documento que os passos 2 a 5 moveram ou criaram, um por arquivo e com o caminho
+novo, inclusive cada arquivo de uma pasta movida inteira, como a `docs/adr/`:
+
+```bash
+bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <caminho novo>
+```
+
+Num projeto aberto no Iron, o Workspace passa a ver a árvore adotada pelos
+caminhos novos; o que ganha card é decisão do script do Iron. Sem `.iron/` o
+script não diz nada, e uma falha dele nunca interrompe o `adopt`. Cada linha que
+ele imprimir vai para o relatório final; sem linha impressa, o relatório não
+menciona o card, o Iron nem o script.
+
 ## Saída
 
 Três condições, e a terceira é a que se esquece:
