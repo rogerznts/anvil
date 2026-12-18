@@ -114,11 +114,30 @@ commitado no branch base. Um roteiro
 que já existe com entrada inacabada é editado pelo grill, não substituído: uma
 entrada inacabada só sai com a sua resposta sobre ela.
 
+**Specs em worktree.** Junto do sim, o piloto pergunta onde as specs nascem: no
+checkout atual, como sempre, ou cada uma numa worktree da spec, com o checkout
+principal no branch base. A resposta vale para a execução inteira, fica no
+cabeçalho do relatório, e um sim que não a diz vale como o checkout atual. Com
+worktree, cada spec nasce pelo `new-spec.sh --worktree`; o `Spec:` da entrada é
+commitado no branch base e o branch da worktree avança até ele antes de qualquer
+commit da spec; a spec e os tickets são escritos e commitados na worktree, e a spec
+para antes do despacho, com a pasta no relatório e o handoff: abrir uma sessão do
+omp na pasta e chamar o `/skill:anvil-auto`. O piloto não despacha implementers no
+checkout principal, porque o omp aplica os commits dos implementers isolados no
+branch da pasta da sessão. A corrente segue pelas entradas que não dependem da
+spec parada. Na sessão aberta na worktree, o piloto retoma a spec, a implementa e
+fecha só ela: o merge local roda no checkout principal por `git -C`, com ele no
+branch base e sem nada fora de commit, o PR sai da worktree como sempre, o
+relatório do checkout principal ganha a seção da spec, e a execução termina sem
+seguir a corrente. A corrente continua quando você chama o piloto de novo no
+checkout principal. Remover a worktree fica com você.
+
 **O que ele faz sozinho.** Depois do sim, sem pausa, entrada por entrada, na ordem
 do roteiro e só quando as dependências da entrada fecharam:
 
 - abre o branch da spec pelo `new-spec.sh`, saído do branch base, e grava o
-  `Spec:` da entrada no branch base;
+  `Spec:` da entrada no branch base; com worktree, a spec nasce na worktree dela
+  e para antes do despacho;
 - roda o `anvil-to-spec` e o `anvil-to-tickets` e responde às pausas deles com a
   opção recomendada pela skill ou, sem recomendação, a mais conservadora;
 - implementa a spec pela `anvil-implement-spec`, com a tradução da rule
@@ -170,7 +189,9 @@ oferecendo um grill novo com essa lista como pauta.
 
 **Uma execução por vez.** O piloto conduz uma execução por vez, spec por spec, e o
 estado no disco tem um escritor só. Não há trava em arquivo: rodar duas execuções
-no mesmo checkout é erro de operação, e nada o impede.
+no mesmo checkout é erro de operação, e nada o impede. A retomada numa worktree
+escreve no checkout principal, o merge local e o relatório: ela não roda junto com
+uma execução no checkout principal.
 
 **O que ele nunca faz:**
 
