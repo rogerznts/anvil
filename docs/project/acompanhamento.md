@@ -245,3 +245,29 @@ do review da spec.
   do `anvil-next`, sem a linha impressa, que o `ARCHIVE.md` já pede no relatório.
   É falha do modelo, não da chamada. Enquanto ninguém mexer, quem arquiva pode
   não ver no chat que o card foi reapontado.
+- **A44 · a prova sem `.iron/` rodou com a diretiva carregada.** Rodada 2, P3
+  (Spec). A prova 5 do ticket 06 não foi refeita sem a seção "Card do Iron", e a
+  seção encolhida diz o mesmo que a prova afirma ("sem linha impressa, o relatório
+  não menciona o card"). Rodar o cenário `noiron` com o `prove.sh` atual. Enquanto
+  ninguém mexer, esse critério não tem prova na condição que a spec pede; o
+  risco é baixo, porque o delta da `anvil-to-spec` traz a mesma regra.
+- **A45 · a linha de contexto do delta do `iron-card` no poteto.** Rodada 2, P3
+  (Standards). O `ADAPT-RULES.md` diz que a linha de contexto de cada delta é "a
+  do upstream", mas no `anvil-poteto` ela é o gatilho que a `minimal-spec`
+  acrescenta. Enquanto ninguém mexer, quem reaplicar a regra num ressync procura
+  no upstream uma linha que não existe lá.
+- **A46 · o ADR-0027 e o `append` do archive.** Rodada 2, P3 (Standards). O
+  ADR-0027 diz que editar documento existente sem mudá-lo de lugar não chama o
+  script, e no mesmo parágrafo manda o archive chamar para o destino alterado em
+  `append`. Nomear o `append` como exceção. Enquanto ninguém mexer, o registro da
+  decisão dá duas instruções opostas.
+- **A47 · mensagem de exceção malformada com o vocabulário antigo.** Rodada 2,
+  P3 (Standards). O `iron-card-check.py` diz "a exceção precisa de skill, caminho
+  e motivo", mas o primeiro campo agora é o escopo, `<skill>` ou
+  `<skill>/<arquivo>`. Enquanto ninguém mexer, quem errar a linha recebe uma
+  mensagem que não descreve o formato.
+- **A48 · tipo e escopo de dois commits da correção.** Rodada 2, observação
+  (Standards). O `8e4e6dd`, `refactor(anvil-docs)`, não toca o `anvil-docs`, e a
+  regra da saída do `SECURITY.md` entrou no `18825ba`, o `fix` do archive. O
+  histórico não é reescrito. Enquanto ninguém mexer, o log atribui mudanças ao
+  escopo errado.
