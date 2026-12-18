@@ -4,6 +4,7 @@
 
 Tipo: extension
 Depende de:
+Spec: 023
 
 Entra: o `anvil-to-spec`, ao criar o branch da spec pelo `new-spec.sh`, oferece sempre criá-lo numa worktree nova, pela convenção do workz quando o projeto tem `## Worktrees` no `.claude/rules/anvil.md`, deixando o checkout principal no branch base; a pessoa escolhe entre a worktree e o checkout atual.
 Fica de fora: mover para uma worktree uma spec que já existe; remover a worktree no fim da spec.

@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-11T12:00:00Z
+Last updated: 2026-12-18T05:53:14Z
 
 ## Visão geral
 
@@ -15,6 +15,9 @@ Last updated: 2026-12-11T12:00:00Z
   - [gate-sem-criterio-de-parada.md](./discovery/gate-sem-criterio-de-parada.md)
     — por que um par de gates independentes entra em laço num documento, e o que
     muda nas skills
+  - [grill-spec-em-worktree.md](./discovery/grill-spec-em-worktree.md) — o
+    grill da spec 023: onde a spec nasce numa worktree, quem pergunta e como a
+    sessão segue
   - [piloto-automatico-decisoes-do-grill.md](./discovery/piloto-automatico-decisoes-do-grill.md)
     — handoff do grill das specs 007 e 008, com as decisões Q5–Q29 da 008 que
     não estão no ADR-0014
@@ -23,6 +26,8 @@ Last updated: 2026-12-11T12:00:00Z
 
 ## Roteiro
 
+- **spec-em-worktree** — fechada — [023](./specs/archive/023-extension-spec-em-worktree/)
+- **card-do-iron-em-toda-skill** — pendente
 - **security-audit-vendor** — fechada — [013](./specs/archive/013-feature-security-audit-vendor/)
 - **security-audit-record** — fechada — [014](./specs/archive/014-feature-security-audit-record/)
 - **security-audit-record-metadata** — fechada — [015](./specs/archive/015-extension-security-audit-record-metadata/)
@@ -35,6 +40,7 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs arquivadas
 
+- [023 — A spec pode nascer numa worktree própria](./specs/archive/023-extension-spec-em-worktree/spec.md) — `extension/023-spec-em-worktree`, 5 tickets
 - [022 — Verificação no app, gate com SHA verde e skills do pstack pelo manifesto](./specs/archive/022-feature-verificacao-no-app/spec.md) — `feature/022-verificacao-no-app`, 5 tickets
 - [021 — O cabeçalho da rule das diretivas tem uma fonte só](./specs/archive/021-extension-directives-rule-header/spec.md) — `extension/021-directives-rule-header`, 1 ticket
 - [020 — O `dev-link.sh` gera a rule das diretivas no HOME dev](./specs/archive/020-extension-dev-link-directives-rule/spec.md) — `extension/020-dev-link-directives-rule`, 1 ticket

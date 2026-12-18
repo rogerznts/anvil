@@ -3,6 +3,16 @@
 #
 #   new-spec.sh --type feature "cupom de desconto no checkout"
 #   new-spec.sh --type fix --short-name carrinho-vazio "descrição" --json
+#   new-spec.sh --type feature --worktree "cupom de desconto" --json
+#
+# Sem --worktree, o checkout atual troca para o branch da spec. Com --worktree,
+# o branch da spec nasce numa worktree nova a partir do branch base, no caminho
+# irmão `<repo>--<branch com / trocada por ->`, o que o `workz done` deduz do
+# branch, e o checkout principal fica no branch base. A pasta da spec nasce na
+# worktree; o JSON traz o caminho dela em `worktree`. Com `## Worktrees` e a
+# linha `provisionar:` no .claude/rules/anvil.md, o comando roda dentro dela; se
+# falha, worktree e branch são desfeitos e o número fica reservado. Os
+# docs/discovery/grill-*.md não rastreados vão para o mesmo caminho na worktree.
 #
 # Por que isto é um script e não um prompt: a reserva do número é uma CORRIDA
 # CONTRA OUTRO PROCESSO NO REMOTO. Duas pessoas criando spec ao mesmo tempo
@@ -20,14 +30,15 @@
 
 set -uo pipefail
 
-TYPE=""; SHORT=""; DESC=""; JSON=0; NO_PUSH=0
+TYPE=""; SHORT=""; DESC=""; JSON=0; NO_PUSH=0; WORKTREE=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --type)       TYPE="${2:-}"; shift 2 ;;
         --short-name) SHORT="${2:-}"; shift 2 ;;
         --json)       JSON=1; shift ;;
         --no-push)    NO_PUSH=1; shift ;;
-        -h|--help)    sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --worktree)   WORKTREE=1; shift ;;
+        -h|--help)    sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         -*)           echo "erro: argumento desconhecido: $1" >&2; exit 2 ;;
         *)            DESC="${DESC:+$DESC }$1"; shift ;;
     esac
@@ -48,7 +59,8 @@ SPECS="$ROOT/docs/specs"
 # o script para aqui, antes de reservar o número: nada é reservado nem criado. Só
 # a recusa do campo base para a spec; a de forge e a de login param só o PR. O
 # resolvedor é achado pelo caminho físico deste script, de qualquer pasta.
-RESOLVER="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../anvil-docs/scripts/resolve-git.sh"
+DOCS_SCRIPTS="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../anvil-docs/scripts"
+RESOLVER="$DOCS_SCRIPTS/resolve-git.sh"
 RESOLVER_OUT="$(cd "$ROOT" && bash "$RESOLVER" 2>&1)"
 BASE="$(printf '%s\n' "$RESOLVER_OUT" | sed -n 's/^base: //p')"
 if [ -z "$BASE" ]; then
@@ -150,17 +162,55 @@ fi
 [ -e "$SPEC_DIR" ] && { echo "erro: $SPEC_DIR já existe" >&2; exit 1; }
 git rev-parse --verify "$BRANCH" >/dev/null 2>&1 && { echo "erro: branch $BRANCH já existe" >&2; exit 1; }
 
-git checkout -q -b "$BRANCH" || { echo "erro: falha ao criar o branch $BRANCH" >&2; exit 1; }
-mkdir -p "$SPEC_DIR/issues"
+if [ "$WORKTREE" -eq 0 ]; then
+    git checkout -q -b "$BRANCH" || { echo "erro: falha ao criar o branch $BRANCH" >&2; exit 1; }
+    mkdir -p "$SPEC_DIR/issues"
+else
+    # O caminho, o `provisionar:` e o desfazer são os do gancho do implementer,
+    # pelo worktrees.sh do anvil-docs. O caminho sai físico, do checkout
+    # principal: o `workz done` o compara com o que deduz do branch, e quem lê o
+    # JSON escreve nele por caminho absoluto.
+    . "$DOCS_SCRIPTS/worktrees.sh"
+    PRINCIPAL="$(checkout_principal "$ROOT")"
+    WT="$(caminho_workz "$PRINCIPAL" "$BRANCH")"
+    [ -e "$WT" ] && { echo "erro: $WT já existe" >&2; exit 1; }
+    git worktree add -q -b "$BRANCH" "$WT" "$BASE" >&2 \
+        || { echo "erro: falha ao criar a worktree $WT no branch $BRANCH" >&2; exit 1; }
+
+    # Sem a seção, ou sem a linha, o projeto não usa o workz e a worktree fica sem
+    # provisionamento.
+    PROVISIONAR="$(provisionar_de "$ROOT/.claude/rules/anvil.md")"
+    if [ -n "$PROVISIONAR" ] && ! (cd "$WT" && sh -c "$PROVISIONAR" </dev/null) >&2; then
+        desfaz_worktree "$PRINCIPAL" "$BRANCH" "$WT"
+        reserva=""
+        [ "$RESERVADO" -eq 1 ] && reserva=" O número $NUM continua reservado no origin e não será reusado."
+        echo "erro: '$PROVISIONAR' falhou em $WT; a worktree e o branch $BRANCH foram desfeitos.$reserva A spec pode ser criada no checkout atual: chame de novo sem --worktree." >&2
+        exit 1
+    fi
+
+    SPEC_DIR="$WT/docs/specs/$DIR_NAME"
+    mkdir -p "$SPEC_DIR/issues"
+
+    # O registro do grill sem commit vai junto, para entrar no branch da spec. O
+    # rastreado já está no branch base, e portanto na worktree. Sem a pasta, não há
+    # registro, e o git avisaria que não a abre.
+    [ ! -d "$ROOT/docs/discovery" ] \
+        || git -C "$ROOT" ls-files -z --others --exclude-standard -- ':(glob)docs/discovery/grill-*.md' \
+        | while IFS= read -r -d '' grill; do
+            mkdir -p "$(dirname "$WT/$grill")" && mv "$ROOT/$grill" "$WT/$grill"
+        done
+fi
 
 if [ "$JSON" -eq 1 ]; then
-    printf '{"number":"%s","type":"%s","slug":"%s","branch":"%s","spec_dir":"%s","spec_file":"%s","issues_dir":"%s","reserved":%s}\n' \
+    printf '{"number":"%s","type":"%s","slug":"%s","branch":"%s","spec_dir":"%s","spec_file":"%s","issues_dir":"%s","reserved":%s%s}\n' \
         "$NUM" "$TYPE" "$SHORT" "$BRANCH" \
         "docs/specs/$DIR_NAME" "docs/specs/$DIR_NAME/spec.md" "docs/specs/$DIR_NAME/issues" \
-        "$([ "$RESERVADO" -eq 1 ] && echo true || echo false)"
+        "$([ "$RESERVADO" -eq 1 ] && echo true || echo false)" \
+        "$([ "$WORKTREE" -eq 1 ] && printf ',"worktree":"%s"' "$WT")"
 else
     echo "spec $NUM criada"
     echo "  branch : $BRANCH"
+    [ "$WORKTREE" -eq 1 ] && echo "  worktree: $WT"
     echo "  pasta  : docs/specs/$DIR_NAME"
     echo "  spec   : docs/specs/$DIR_NAME/spec.md   (ainda não escrita)"
     [ "$RESERVADO" -eq 1 ] && echo "  número reservado no origin" \
