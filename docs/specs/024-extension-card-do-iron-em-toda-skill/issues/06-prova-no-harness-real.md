@@ -4,7 +4,7 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] O HOME dev da prova não tem a diretiva "Card do Iron", e a prova confere isso antes de rodar
 - [ ] O grill deixa o card do registro em `docs/discovery/`
