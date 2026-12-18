@@ -50,9 +50,9 @@ bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh docs/security/audit-<data>
 ```
 
 Num projeto aberto no Iron, o registro ganha o seu card no Workspace. Sem
-`.iron/` o script não diz nada, e uma falha dele nunca interrompe o `security`;
-o que fazer com a saída está na seção "Card do Iron" das diretivas do anvil, e a
-linha que ele imprimir entra no relatório final ao lado da linha `record:`.
+`.iron/` o script não diz nada, e uma falha dele nunca interrompe o `security`.
+A linha que ele imprimir vai para o relatório final, ao lado da linha `record:`;
+sem linha impressa, o relatório não menciona o card, o Iron nem o script.
 
 ## Recusas
 

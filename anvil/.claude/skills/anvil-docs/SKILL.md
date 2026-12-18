@@ -191,7 +191,7 @@ confira o gatilho do `adopt`, em [Verbos](#verbos). Com gatilho, **pare e use
    o caminho dele:
 
    ```bash
-   bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <pasta>/README.md
+   bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/<pasta>/README.md
    ```
 
    Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe o
