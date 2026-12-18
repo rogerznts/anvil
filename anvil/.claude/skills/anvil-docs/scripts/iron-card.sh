@@ -7,7 +7,11 @@
 # Uso, da raiz do projeto, com o anvil na instalacao de usuario:
 #   bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh <documento>
 #
-# O documento e relativo a raiz do projeto, que e a raiz do git, ou absoluto.
+# O documento e relativo a raiz do projeto, que e a raiz do git do diretorio
+# corrente, ou absoluto. Absoluto, o projeto e a raiz do git da pasta dele, e
+# nao a do diretorio corrente: a spec que nasce numa worktree tem o card na
+# worktree, de onde quer que a sessao rode. O caminho segue para o Iron relativo
+# a essa raiz, ja sem os links simbolicos do caminho.
 #
 # Saida, no maximo uma linha, para o relatorio final da skill:
 #   - projeto sem .iron/: nada, e o script do Iron nao e chamado;
@@ -25,10 +29,18 @@ not_created() {  # <motivo>
     exit 0
 }
 
-root="$(git rev-parse --show-toplevel 2>/dev/null)" || root="$PWD"
+doc="${1:-}"
+dir="$PWD"
+case "$doc" in
+    /*) dir="$(cd "$(dirname "$doc")" 2>/dev/null && pwd -P)" || dir="$PWD" ;;
+esac
+root="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)" || root="$dir"
 [ -d "$root/.iron" ] || exit 0
 
-[ $# -ge 1 ] && [ -n "$1" ] || not_created "faltou o caminho do documento"
+[ -n "$doc" ] || not_created "faltou o caminho do documento"
+case "$doc" in
+    /*) case "$dir/" in "$root/"*) doc="${dir#"$root"}/${doc##*/}"; doc="${doc#/}" ;; esac ;;
+esac
 state="${IRON_STATE:-$HOME/.iron-workspace}"
 case "$state" in "~" | "~/"*) state="$HOME${state#\~}" ;; esac
 script="$state/bin/iron-card.mjs"
@@ -36,7 +48,7 @@ script="$state/bin/iron-card.mjs"
 command -v node >/dev/null 2>&1 || not_created "sem node no PATH"
 
 errors="$(mktemp)" || not_created "sem arquivo temporário para o erro do script"
-line="$(node "$script" "$root" "$1" 2>"$errors")"
+line="$(node "$script" "$root" "$doc" 2>"$errors")"
 status=$?
 reason=""
 while IFS= read -r l; do

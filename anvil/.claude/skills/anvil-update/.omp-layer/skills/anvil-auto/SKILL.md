@@ -998,7 +998,9 @@ ainda espera decisão", e mantenha o resto como está. Sem relatório no checkou
 principal, escreva-o inteiro, como numa execução nova.
 
 Depois de cada commit do relatório, rode da raiz do projeto o script do card do
-Iron com ele:
+Iron com ele; na retomada numa worktree, com o caminho absoluto do relatório do
+checkout principal, `<principal>/docs/specs/report.md`, para que o card seja o do
+checkout principal:
 
 ```bash
 bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/report.md

@@ -94,6 +94,47 @@ test("run from a subfolder still passes the git root as the project", (t) => {
   assert.deepEqual(calls(state), [project, DOC]);
 });
 
+test("an absolute document in a linked worktree, run from the main checkout, passes the worktree as the project", (t) => {
+  const { dir, project, home } = sandbox(t, { iron: false });
+  for (const args of [["-c", "user.name=t", "-c", "user.email=t@l", "commit", "-q", "--allow-empty", "-m", "init"], ["branch", "-q", "feature/001-x"]]) {
+    const r = spawnSync(GIT, ["-C", project, ...args], { encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+  }
+  fs.mkdirSync(path.join(project, ".iron"));
+  const worktree = path.join(dir, "project--001-x");
+  const add = spawnSync(GIT, ["-C", project, "worktree", "add", "-q", worktree, "feature/001-x"], { encoding: "utf8" });
+  assert.equal(add.status, 0, add.stderr);
+  fs.mkdirSync(path.join(worktree, ".iron"));
+  fs.mkdirSync(path.join(worktree, path.dirname(DOC)), { recursive: true });
+  fs.writeFileSync(path.join(worktree, DOC), "# X\n");
+  const state = fakeState(path.join(dir, "state"));
+  const r = run(project, [path.join(worktree, DOC)], { HOME: home, IRON_STATE: state });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, CREATED + "\n");
+  assert.deepEqual(calls(state), [worktree, DOC]);
+});
+
+test("an absolute document of a project, run from another repository, passes that project", (t) => {
+  const { dir, project, home } = sandbox(t);
+  const worktree = path.join(dir, "elsewhere");
+  fs.mkdirSync(worktree);
+  spawnSync(GIT, ["init", "-q", worktree], { encoding: "utf8" });
+  const state = fakeState(path.join(dir, "state"));
+  const r = run(worktree, [path.join(project, DOC)], { HOME: home, IRON_STATE: state });
+  assert.equal(r.status, 0);
+  assert.deepEqual(calls(state), [project, DOC]);
+});
+
+test("an absolute document reached through a symbolic link passes the project's own path", { skip: process.platform === "win32" }, (t) => {
+  const { dir, project, home } = sandbox(t);
+  const link = path.join(dir, "link");
+  fs.symlinkSync(project, link);
+  const state = fakeState(path.join(dir, "state"));
+  const r = run(project, [path.join(link, DOC)], { HOME: home, IRON_STATE: state });
+  assert.equal(r.status, 0);
+  assert.deepEqual(calls(state), [project, DOC]);
+});
+
 test("without IRON_STATE uses ~/.iron-workspace of the HOME", (t) => {
   const { project, home } = sandbox(t);
   const state = fakeState(path.join(home, ".iron-workspace"));
