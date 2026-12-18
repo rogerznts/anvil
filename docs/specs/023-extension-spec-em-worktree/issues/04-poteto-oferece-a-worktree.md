@@ -41,3 +41,4 @@ subagentes trabalham na pasta da sessão.
   - checkout atual: o checkout troca para `fix/001-hello-tchau`, sem worktree, e
     a implementação segue na mesma sessão, como hoje.
 - `vendor-sync.sh verify`: limpo.
+- Correção da rodada 1 do review (`ed0da06`): o `stage.sh` recebe a worktree como argumento (`stage.sh <worktree>`), a regra de "esta pasta é uma worktree" mora no helper `anvil-docs/scripts/worktrees.sh`, o aviso sem `docs/discovery/` sumiu, e as provas foram refeitas com sessões novas do omp: logs e sessões em `workspace/t03`, `t04` e `t05`; os roteiros antigos estão em `roteiro/` de cada pasta.

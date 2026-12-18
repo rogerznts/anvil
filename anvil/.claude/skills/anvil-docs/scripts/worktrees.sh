@@ -3,8 +3,8 @@
 # da anvil-plan, da camada omp; não roda sozinho.
 #
 # checkout_principal <dir>   imprime o checkout principal do repositório de
-#   <dir>, físico, achado pelo diretório comum do git: de dentro de um worktree,
-#   o `--show-toplevel` daria o worktree. Sai 1 fora de um repositório git. É a
+#   <dir>, físico, achado pelo diretório comum do git: de dentro de uma worktree,
+#   o `--show-toplevel` daria a worktree. Sai 1 fora de um repositório git. É a
 #   regra única de "esta pasta é uma worktree": é, quando o checkout principal é
 #   outro que não ela.
 # provisionar_de <anvil.md>  imprime o comando da linha `provisionar:` da seção

@@ -69,3 +69,5 @@ ele faz sozinho", "Uma execução por vez").
   acrescentam o caso da worktree; a contraprova em `workspace/t05/sw/` rodou a
   sequência de hoje (`new-spec.sh` sem a flag, `git checkout main`, commit do
   `Spec:`, `git checkout -B`) e deu o branch da spec no checkout, sem worktree.
+- Correção da rodada 1 do review (`ed0da06`): o `stage.sh` recebe a worktree como argumento (`stage.sh <worktree>`), a regra de "esta pasta é uma worktree" mora no helper `anvil-docs/scripts/worktrees.sh`, o aviso sem `docs/discovery/` sumiu, e as provas foram refeitas com sessões novas do omp: logs e sessões em `workspace/t03`, `t04` e `t05`; os roteiros antigos estão em `roteiro/` de cada pasta.
+- Na mesma correção, o piloto passou a recomendar a worktree, e um sim sem escolha vale como worktree. A caixa do `Spec:` cumpre na ordem real, que a spec agora descreve: o script cria a worktree, o `Spec:` é commitado no base e o branch da worktree avança até ele antes de qualquer commit da spec.

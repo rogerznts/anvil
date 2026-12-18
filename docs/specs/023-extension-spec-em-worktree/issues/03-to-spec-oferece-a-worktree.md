@@ -60,3 +60,4 @@ inteiro para `docs/agents/issue-tracker.md`, que era igual a ele; no `anvil-plan
 - Aberto, fora deste ticket: o `new-spec.sh --worktree` imprime no stderr
   `warning: could not open directory 'docs/discovery/'` quando o projeto não tem a
   pasta (o `git ls-files` do registro do grill); não muda o resultado.
+- Correção da rodada 1 do review (`ed0da06`): o `stage.sh` recebe a worktree como argumento (`stage.sh <worktree>`), a regra de "esta pasta é uma worktree" mora no helper `anvil-docs/scripts/worktrees.sh`, o aviso sem `docs/discovery/` sumiu, e as provas foram refeitas com sessões novas do omp: logs e sessões em `workspace/t03`, `t04` e `t05`; os roteiros antigos estão em `roteiro/` de cada pasta.
