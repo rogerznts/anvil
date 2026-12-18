@@ -16,14 +16,14 @@ que não fecha sozinha fica aberta no branch dela, e a corrente segue pelas entr
 que não dependem dela. A execução termina oferecendo um grill novo. Chamado no
 branch de uma spec aberta, você retoma a spec e depois segue a corrente.
 
-Junto do sim, o operador diz onde as specs da corrente nascem: no checkout atual,
-como descrito acima, ou cada uma na sua **worktree da spec**, com o **checkout
-principal** no branch base. Com worktree, a spec nasce na worktree, recebe a spec e
-os tickets e para antes do despacho, com a pasta no relatório: implementar pede uma
-sessão aberta na pasta, porque o omp aplica os commits dos implementers isolados no
-branch da pasta da sessão. A sessão aberta na worktree chama o piloto, que retoma
-a spec, fecha só ela e termina. Carregar uma skill é lê-la com o `read` em
-`skill://<nome>` e segui-la.
+Junto do sim, o operador diz onde as specs da corrente nascem: cada uma na sua
+**worktree da spec**, a recomendada, com o **checkout principal** no branch base,
+ou no checkout atual, como descrito acima. Com worktree, a spec nasce na worktree,
+recebe a spec e os tickets e para antes do despacho, com a pasta no relatório:
+implementar pede uma sessão aberta na pasta, porque o omp aplica os commits dos
+implementers isolados no branch da pasta da sessão. A sessão aberta na worktree
+chama o piloto, que retoma a spec, fecha só ela e termina. Carregar uma skill é
+lê-la com o `read` em `skill://<nome>` e segui-la.
 
 O argumento, se veio, é o pedido.
 
@@ -43,7 +43,8 @@ escreva, não commite e não se ofereça para fazer o trabalho por conta própri
 
    Com `next: refused`, a recusa é a linha `reason`, copiada como está: é o mesmo
    texto da `anvil-plan`. Senão, guarde as linhas `branch`, `base`,
-   `base_refusal`, `spec` e `next` para o passo 4.
+   `base_refusal`, `spec` e `next` para o passo 4, e a linha `principal`, que só
+   sai numa worktree da spec, para a "Retomada numa worktree".
 
 2. **Árvore limpa.** Rode `git status --porcelain`. Com qualquer linha na saída,
    recuse: o piloto commita no branch base, e o que está fora de commit entraria
@@ -205,19 +206,20 @@ Depois de escrever, rode o `roadmap.sh` de novo e confira, na ordem:
 Só o roteiro que passou nas duas conferências é mostrado. Leia o arquivo do disco e
 mostre-o inteiro, como está escrito, e termine a vez com duas perguntas juntas: se
 este é o roteiro que o piloto vai executar e onde as specs dele nascem. As opções
-da segunda são:
+da segunda, na ordem, são:
 
+- **cada uma numa worktree da spec**, a recomendada, como no perfil de tracker:
+  cada spec recebe a spec e os tickets na sua worktree e para antes do despacho,
+  com a pasta no relatório; a implementação e o fechamento de cada uma são de uma
+  sessão aberta na pasta dela, que chama o piloto de novo;
 - **no checkout atual**: cada spec vai da spec ao fechamento nesta execução, como o
-  piloto faz sem worktree;
-- **cada uma numa worktree da spec**: cada spec recebe a spec e os tickets na sua
-  worktree e para antes do despacho, com a pasta no relatório; a implementação e o
-  fechamento de cada uma são de uma sessão aberta na pasta dela, que chama o
-  piloto de novo.
+  piloto faz sem worktree.
 
 As perguntas são a última coisa da vez. A resposta decide:
 
 - sim: siga para a seção seguinte. A resposta sobre onde as specs nascem vale para
-  a execução inteira; um sim que não a diz vale como o checkout atual;
+  a execução inteira; um sim que não a diz vale como a recomendada, cada uma numa
+  worktree da spec;
 - uma correção ou uma pergunta: responda e volte ao grill no ponto que ela abriu.
   Depois, escreva, valide e mostre de novo, com as mesmas perguntas;
 - não, sem correção: pare sem commitar. O que foi escrito fica na árvore, e o
@@ -275,9 +277,9 @@ execução. Depois, o laço volta ao passo 1, no branch base.
 
 ### Retomada numa worktree
 
-A sessão está numa worktree da spec quando o checkout principal, o caminho da
-primeira linha `worktree` de `git worktree list --porcelain`, é outro que não o de
-`git rev-parse --show-toplevel`. Esse caminho é o `<principal>` daqui em diante.
+A sessão está numa worktree da spec quando o `stage.sh` da largada deu a linha
+`principal`: o script a dá só fora do checkout principal, e o caminho dela é o
+`<principal>` daqui em diante.
 Numa worktree, a retomada conduz só esta spec, e muda em três pontos:
 
 1. **O branch base fica no checkout principal.** O `git checkout <base>` falha

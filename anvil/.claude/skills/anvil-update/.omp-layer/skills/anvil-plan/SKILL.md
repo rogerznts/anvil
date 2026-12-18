@@ -29,14 +29,16 @@ bash ~/.omp/agent/skills/anvil-plan/stage.sh
 
 Se a spec desta conversa nasceu numa worktree da spec, porque o operador a
 escolheu na `anvil-to-spec`, a sessão continua no checkout principal, no branch
-base, e lá o script não acha a spec. Rode-o de dentro da worktree, com o caminho
-do campo `worktree` da saída do `new-spec.sh`, numa chamada só:
+base, e lá o script não acha a spec. Passe a ele o caminho do campo `worktree` da
+saída do `new-spec.sh`, ainda sem `cd`:
 
 ```bash
-cd <worktree> && bash ~/.omp/agent/skills/anvil-plan/stage.sh
+bash ~/.omp/agent/skills/anvil-plan/stage.sh <worktree>
 ```
 
-Toda chamada do script daqui em diante, inclusive a do fim, é essa.
+Toda chamada do script daqui em diante, inclusive a do fim, é essa. O script lê
+a spec na worktree e sabe, pela pasta de onde foi chamado, que a sessão está em
+outra.
 
 O script lê o branch e a pasta da spec e devolve as linhas `spec`, `next`,
 `reason` e `do`. A etapa não fica gravada em lugar nenhum. Ela sai do disco, pelo
@@ -129,10 +131,11 @@ acabou. Mostre ao operador a linha `handoff` do script, que diz `/clear` e depoi
 `/clear` vem antes porque a `anvil-implement-spec` lê a spec e os tickets do disco,
 e esta conversa só ocuparia a janela de quem conduz a execução.
 
-Com a spec numa worktree, a linha `handoff` diz, no lugar do `/clear`, a pasta da
-worktree onde abrir uma sessão nova do omp para chamar a
-`anvil-implement-spec`. A implementação não cabe nesta sessão: o omp aplica os
-commits dos implementers no branch da pasta da sessão, e esta está no branch base.
+Com a spec numa worktree que não é a pasta desta sessão, a linha `handoff` diz,
+no lugar do `/clear`, a pasta da worktree onde abrir uma sessão nova do omp para
+chamar a `anvil-implement-spec`. A implementação não cabe nesta sessão: o omp
+aplica os commits dos implementers no branch da pasta da sessão, e esta está no
+branch base. A sessão já aberta na worktree recebe o `/clear`, como sem worktree.
 Mostre a linha como ela sai, sem abrir a sessão por conta própria.
 
 ## Nunca

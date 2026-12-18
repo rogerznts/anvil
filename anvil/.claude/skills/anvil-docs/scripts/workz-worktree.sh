@@ -18,7 +18,7 @@
 # `create`:
 #   - o nome vem de `name`, depois `branch`, depois o nome-base de
 #     `worktree_path`, reduzido a [A-Za-z0-9._-] — o resto vira `-`;
-#   - branch `worktree-<nome>` a partir do commit atual do worktree de onde o
+#   - branch `worktree-<nome>` a partir do commit atual da pasta de onde o
 #     gancho é chamado — a worktree da spec, ou o checkout principal —, no caminho
 #     `<pai do repo>/<repo>--worktree-<nome>`, ancorado no checkout principal, o
 #     mesmo que o `workz done` deduz do branch. Outro caminho e o `remove` não
@@ -47,6 +47,8 @@ falha() {
 
 # O Python 3 que de fato executa, pela regra única do find-python.sh, ao lado.
 . "$(dirname "${BASH_SOURCE[0]}")/find-python.sh"
+# O checkout principal, o `provisionar:` e a convenção do workz, do worktrees.sh.
+. "$(dirname "${BASH_SOURCE[0]}")/worktrees.sh"
 
 exige_python() {
     acha_python ||
@@ -77,24 +79,13 @@ print(valor)
 ' "$1"
 }
 
-# Checkout principal, achado pelo diretório comum do git: chamado de dentro de um
-# worktree, o `--show-toplevel` daria o worktree.
 raiz_principal() {
-    local comum
-    comum="$(git -C "$1" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" ||
-        falha "$1 nao esta num repositorio git."
-    (cd "$(git -C "$(dirname "$comum")" rev-parse --show-toplevel)" && pwd -P) ||
-        falha "checkout principal nao encontrado a partir de $comum."
+    checkout_principal "$1" || falha "$1 nao esta num repositorio git."
 }
 
 exige_workz() {
     command -v workz >/dev/null 2>&1 ||
         falha "workz nao encontrado no PATH. Instale a v0.11.0 com /anvil-update ou de https://github.com/rohansx/workz/releases/tag/v0.11.0"
-}
-
-# O `workz done` acha o repositório pelo diretório atual: roda da raiz.
-workz_done() {
-    (cd "$1" && workz done "$2" --force --delete-branch)
 }
 
 criar() {
@@ -111,15 +102,12 @@ criar() {
     regra="$raiz/.claude/rules/anvil.md"
     grep -q '^## Worktrees[[:space:]]*$' "$regra" 2>/dev/null ||
         falha "$regra sem a secao ## Worktrees: o projeto nao usa o workz. Configure com /anvil-boot."
-    provisionar="$(awk '
-        /^## / { dentro = ($0 ~ /^## Worktrees[[:space:]]*$/); next }
-        dentro && /^provisionar:/ { sub(/^provisionar:[[:space:]]*/, ""); print; exit }
-    ' "$regra")"
+    provisionar="$(provisionar_de "$regra")"
     [ -n "$provisionar" ] ||
         falha "a secao ## Worktrees de $regra nao tem a linha provisionar: <comando>."
     exige_workz
 
-    wt="$(dirname "$raiz")/$(basename "$raiz")--$branch"
+    wt="$(caminho_workz "$raiz" "$branch")"
 
     if git -C "$raiz" worktree list --porcelain | grep -qxF "worktree $wt"; then
         echo "workz-worktree: reusando o worktree existente em $wt"
@@ -140,10 +128,7 @@ criar() {
 
     if ! (cd "$wt" && sh -c "$provisionar" </dev/null); then
         echo "workz-worktree: '$provisionar' falhou em $wt — desfazendo worktree e branch."
-        workz_done "$raiz" "$branch" || {
-            git -C "$raiz" worktree remove --force "$wt"
-            git -C "$raiz" branch -D "$branch"
-        }
+        desfaz_worktree "$raiz" "$branch" "$wt"
         exit 1
     fi
 
@@ -164,7 +149,7 @@ remover() {
     [ "$wt" != "$raiz" ] || falha "$wt e o checkout principal, nao um worktree."
     branch="$(git -C "$wt" symbolic-ref --quiet --short HEAD)" ||
         falha "$wt nao esta num branch: o workz done acha o worktree pelo branch."
-    esperado="$(dirname "$raiz")/$(basename "$raiz")--$(printf '%s' "$branch" | tr '/\\' '--')"
+    esperado="$(caminho_workz "$raiz" "$branch")"
     [ "$wt" = "$esperado" ] ||
         falha "$wt fora da convencao do workz done para o branch $branch ($esperado)."
     exige_workz

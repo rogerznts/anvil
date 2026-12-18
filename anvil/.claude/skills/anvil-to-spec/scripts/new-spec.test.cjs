@@ -47,9 +47,10 @@ const rule = ({ provisionar, section = true }) => [
 ].join("\n");
 
 // A project on main, pushed to a bare `origin` beside it, with a tracked grill
-// record committed and an untracked one beside it. A failing `workz` comes first
-// in the PATH, so the undo is the git's on every machine.
-function sandbox(t, rules) {
+// record committed and an untracked one beside it, or with a docs/ that has no
+// discovery/. A failing `workz` comes first in the PATH, so the undo is the git's
+// on every machine.
+function sandbox(t, rules, { discovery = true } = {}) {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "new-spec-")));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const origin = path.join(dir, "origin.git");
@@ -59,12 +60,13 @@ function sandbox(t, rules) {
   fs.chmodSync(path.join(bin, "workz"), 0o755);
   git(dir, "init", "-q", "--bare", "-b", "main", origin);
   git(dir, "init", "-q", "-b", "main", project);
-  write(project, { ".claude/rules/anvil.md": rules, "docs/discovery/grill-tracked.md": "tracked\n" });
+  write(project, { ".claude/rules/anvil.md": rules, "docs/agents/issue-tracker.md": "# Issue tracker\n" });
+  if (discovery) write(project, { "docs/discovery/grill-tracked.md": "tracked\n" });
   git(project, "add", "-A");
   git(project, "commit", "-qm", "init");
   git(project, "remote", "add", "origin", origin);
   git(project, "push", "-q", "origin", "main");
-  write(project, { "docs/discovery/grill-cupom.md": "untracked grill\n" });
+  if (discovery) write(project, { "docs/discovery/grill-cupom.md": "untracked grill\n" });
   return { dir, origin, project, env: cleanEnv({ PATH: `${bin}${path.delimiter}${process.env.PATH}` }) };
 }
 
@@ -116,6 +118,14 @@ test("with ## Worktrees, provisionar runs inside the worktree, and the text outp
   assert.equal(fs.readFileSync(path.join(wt, "provisioned"), "utf8").trim(), wt);
   assert.ok(!fs.existsSync(path.join(box.project, "provisioned")));
   assert.ok(r.stdout.split("\n").some((line) => line.trim() === `worktree: ${wt}`), r.stdout);
+});
+
+test("--worktree in a project without docs/discovery/ creates the spec and warns nothing", (t) => {
+  const box = sandbox(t, rule({ provisionar: "true" }), { discovery: false });
+  const r = newSpec(box, "--worktree", "--json");
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(fs.statSync(path.join(JSON.parse(r.stdout).worktree, "docs/specs/001-feature-cupom/issues")).isDirectory());
+  assert.equal(r.stderr, "");
 });
 
 test("a failing provisionar undoes worktree and branch, keeps the reservation, and points to the current checkout", (t) => {

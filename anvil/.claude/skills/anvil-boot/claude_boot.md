@@ -264,8 +264,8 @@ printf '{"name":"impl-018-t01"}' | bash "$HOME/.claude/skills/anvil-docs/scripts
 ```
 
 O stdout é só o caminho do worktree, no branch `worktree-<nome>`, a partir do
-commit atual do worktree de onde o script é chamado — a worktree da spec, quando
-a spec nasceu numa, ou o checkout principal —; é esse caminho que vai no brief.
+commit atual da pasta de onde o script é chamado — a worktree da spec, quando a
+spec nasceu numa, ou o checkout principal —; é esse caminho que vai no brief.
 No **passo 9 da `anvil-implement-spec`**, a limpeza dos worktrees, remova cada um com
 `bash "$HOME/.claude/skills/anvil-docs/scripts/workz-worktree.sh" remove <caminho>`,
 que também apaga o branch e libera a porta alocada. O gancho `WorktreeCreate` do

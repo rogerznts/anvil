@@ -141,7 +141,7 @@ A pergunta vale para todo lugar que cria spec pelo script:
   arquivos `docs/discovery/grill-*.md` do checkout principal que o git não
   rastreia. Os rastreados ficam onde estão, porque já estão no branch base.
 - **Gancho do implementer.** O `create` do gancho de worktree cria o worktree do
-  implementer a partir do commit atual do worktree de onde é chamado. Chamado no
+  implementer a partir do commit atual da pasta de onde é chamado. Chamado no
   checkout principal, o resultado é o de hoje. O caminho do worktree e a remoção
   continuam ancorados no checkout principal.
 - **Perfil de tracker.** O template do perfil, em "publish to the issue tracker",
@@ -149,9 +149,9 @@ A pergunta vale para todo lugar que cria spec pelo script:
   checkout atual como alternativa, e rodar com `--worktree` quando a pessoa a
   escolhe. Com a worktree, a sessão escreve a spec e os tickets nela, por caminho
   absoluto, e os commits saem de dentro dela.
-- **`anvil-plan`.** Com a spec numa worktree, o condutor roda o script de etapa
-  de dentro da worktree, e a linha de handoff do fim diz a pasta onde abrir a
-  sessão da `anvil-implement-spec`.
+- **`anvil-plan`.** Com a spec numa worktree, o condutor passa a worktree ao
+  script de etapa, e a linha de handoff do fim diz a pasta onde abrir a sessão da
+  `anvil-implement-spec` quando ela não é a pasta da sessão.
 - **`anvil-next`.** Quando a spec do próximo passo mora numa worktree diferente
   da pasta da sessão, o prompt diz a pasta onde abrir a sessão nova.
 - **`anvil-poteto`.** Na spec mínima, segue o perfil de tracker. Escolhida a
@@ -159,13 +159,14 @@ A pergunta vale para todo lugar que cria spec pelo script:
   A mudança na skill vendorizada entra como extensão da adaptação `minimal-spec`
   já registrada.
 - **`anvil-auto`.** A pergunta da worktree entra junto do sim do roteiro e vale
-  para a execução inteira. Com worktree, em "Abrir a spec", o `Spec:` do roteiro é
-  commitado no branch base antes de criar a worktree, que já nasce com ele; a
-  spec e os tickets são escritos e commitados na worktree; a spec para antes do
-  despacho, como parada, com a pasta no relatório; e a corrente segue pelas
-  entradas que não dependem dela. A retomada numa worktree fecha só aquela spec:
-  o merge local roda no checkout principal por `git -C`, o PR não muda, e a
-  execução termina sem seguir a corrente.
+  para a execução inteira. Com worktree, em "Abrir a spec", o script cria a
+  worktree, porque o número só existe depois dele; o `Spec:` do roteiro é
+  commitado no branch base e o branch da worktree avança até ele antes de
+  qualquer commit da spec; a spec e os tickets são escritos e commitados na
+  worktree; a spec para antes do despacho, como parada, com a pasta no
+  relatório; e a corrente segue pelas entradas que não dependem dela. A retomada
+  numa worktree fecha só aquela spec: o merge local roda no checkout principal
+  por `git -C`, o PR não muda, e a execução termina sem seguir a corrente.
 - **Glossário.** *Checkout principal* e *Worktree da spec* entraram no glossário
   no grill.
 

@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # Onde o planejamento de uma spec esta, lido do disco, para a skill anvil-plan.
 #
-# Uso, de dentro do repositorio, com a camada na instalacao de usuario:
-#   bash ~/.omp/agent/skills/anvil-plan/stage.sh
+# Uso, da pasta da sessao, com a camada na instalacao de usuario:
+#   bash ~/.omp/agent/skills/anvil-plan/stage.sh [worktree]
+#
+# Sem argumento, a spec e lida na pasta da sessao. Com o caminho de uma worktree
+# da spec que nao e a pasta da sessao, como a que o new-spec.sh --worktree cria
+# com a sessao no checkout principal, a spec e lida la.
 #
 # A spec sai do prefixo numerico do branch atual, {tipo}/{NNN}-{nome}, casado com
 # a pasta docs/specs/{NNN}-*/ pelo numero, como no perfil do tracker. Nada e
@@ -10,8 +14,12 @@
 # next, reason com o motivo, do com o que a skill faz, e, no fim, a handoff. Toda
 # etapa que o disco aponta e retomada, e retomada se propoe, nunca se carrega: o
 # do diz isso ao modelo, porque na prosa o haiku carregou a etapa sem o sim.
-# Rodado numa worktree da spec, que nao o checkout principal, a handoff diz a
-# pasta dela, onde abrir a sessao da implementacao.
+# Com a spec numa pasta que nao e a da sessao, a handoff diz essa pasta, onde
+# abrir a sessao da implementacao; na pasta da sessao, e o /clear.
+#
+# Lida a spec numa worktree, que nao o checkout principal, sai depois da base a
+# linha principal: o caminho do checkout principal, pela regra unica do
+# worktrees.sh do anvil-docs. No checkout principal, ela nao sai.
 #
 # Depois da linha branch sai a base: o branch base do projeto, o que o
 # resolve-git.sh do anvil-docs da (ADR-0015), para quem compara o branch atual com
@@ -74,6 +82,15 @@ base_lines() {
     fi
 }
 
+# A pasta da sessao, antes de ir para a worktree do argumento.
+session="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ $# -gt 0 ]; then
+    cd "$1" 2>/dev/null || {
+        echo "branch: -"; echo "spec: none"
+        emit refused "a worktree $1 não existe"
+        exit 0
+    }
+fi
 root="$(git rev-parse --show-toplevel 2>/dev/null)" || {
     echo "branch: -"; echo "spec: none"
     emit anvil-grill "fora de um repositório git"
@@ -87,6 +104,9 @@ branch="$(git branch --show-current)"
 num="$(printf '%s\n' "$branch" | sed -n 's|^[^/]*/\([0-9][0-9]*\)-.*|\1|p')"
 echo "branch: ${branch:-HEAD destacado}"
 base_lines
+. "$HOME/.claude/skills/anvil-docs/scripts/worktrees.sh"
+principal="$(checkout_principal .)"
+[ "$principal" = "$(pwd -P)" ] || echo "principal: $principal"
 
 spec_dir_in() {  # <diretorio pai>: a pasta de spec com o numero do branch
     local d p
@@ -130,11 +150,10 @@ done
 if [ -f "$dir/spec.md" ]; then
     if [ "$tickets" -gt 0 ]; then
         emit end "a spec.md existe e há $tickets ticket(s) de implementação em issues/"
-        # Numa worktree da spec, o checkout principal, a primeira worktree da
-        # lista, e outro: a implementacao pede uma sessao aberta nesta pasta.
-        main="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
-        if [ "$(cd "$main" 2>/dev/null && pwd -P)" != "$(pwd -P)" ]; then
-            echo "handoff: abra uma sessão nova do omp em $root, e nela /skill:anvil-implement-spec $dir"
+        # Com a spec noutra pasta que nao a da sessao, a implementacao pede uma
+        # sessao aberta la: o omp aplica os commits no branch da pasta da sessao.
+        if [ "$(cd "$session" 2>/dev/null && pwd -P)" != "$(pwd -P)" ]; then
+            echo "handoff: abra uma sessão nova do omp em $(pwd -P), e nela /skill:anvil-implement-spec $dir"
         else
             echo "handoff: /clear, e depois /skill:anvil-implement-spec $dir"
         fi

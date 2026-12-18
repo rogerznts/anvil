@@ -59,7 +59,8 @@ SPECS="$ROOT/docs/specs"
 # o script para aqui, antes de reservar o número: nada é reservado nem criado. Só
 # a recusa do campo base para a spec; a de forge e a de login param só o PR. O
 # resolvedor é achado pelo caminho físico deste script, de qualquer pasta.
-RESOLVER="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../anvil-docs/scripts/resolve-git.sh"
+DOCS_SCRIPTS="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../anvil-docs/scripts"
+RESOLVER="$DOCS_SCRIPTS/resolve-git.sh"
 RESOLVER_OUT="$(cd "$ROOT" && bash "$RESOLVER" 2>&1)"
 BASE="$(printf '%s\n' "$RESOLVER_OUT" | sed -n 's/^base: //p')"
 if [ -z "$BASE" ]; then
@@ -165,28 +166,22 @@ if [ "$WORKTREE" -eq 0 ]; then
     git checkout -q -b "$BRANCH" || { echo "erro: falha ao criar o branch $BRANCH" >&2; exit 1; }
     mkdir -p "$SPEC_DIR/issues"
 else
-    # Caminho físico: o `workz done` compara o caminho da worktree com o que ele
-    # deduz do branch, e quem lê o JSON escreve nele por caminho absoluto.
-    ROOT_P="$(cd "$ROOT" && pwd -P)"
-    WT="$(dirname "$ROOT_P")/$(basename "$ROOT_P")--$(printf '%s' "$BRANCH" | tr '/\\' '--')"
+    # O caminho, o `provisionar:` e o desfazer são os do gancho do implementer,
+    # pelo worktrees.sh do anvil-docs. O caminho sai físico, do checkout
+    # principal: o `workz done` o compara com o que deduz do branch, e quem lê o
+    # JSON escreve nele por caminho absoluto.
+    . "$DOCS_SCRIPTS/worktrees.sh"
+    PRINCIPAL="$(checkout_principal "$ROOT")"
+    WT="$(caminho_workz "$PRINCIPAL" "$BRANCH")"
     [ -e "$WT" ] && { echo "erro: $WT já existe" >&2; exit 1; }
     git worktree add -q -b "$BRANCH" "$WT" "$BASE" >&2 \
         || { echo "erro: falha ao criar a worktree $WT no branch $BRANCH" >&2; exit 1; }
 
-    # A mesma leitura da seção que o workz-worktree.sh faz. Sem a seção, ou sem a
-    # linha, o projeto não usa o workz e a worktree fica sem provisionamento.
-    PROVISIONAR="$(awk '
-        /^## / { dentro = ($0 ~ /^## Worktrees[[:space:]]*$/); next }
-        dentro && /^provisionar:/ { sub(/^provisionar:[[:space:]]*/, ""); print; exit }
-    ' "$ROOT/.claude/rules/anvil.md" 2>/dev/null)"
+    # Sem a seção, ou sem a linha, o projeto não usa o workz e a worktree fica sem
+    # provisionamento.
+    PROVISIONAR="$(provisionar_de "$ROOT/.claude/rules/anvil.md")"
     if [ -n "$PROVISIONAR" ] && ! (cd "$WT" && sh -c "$PROVISIONAR" </dev/null) >&2; then
-        # O `workz done` libera também a porta que um `--isolated` alocou; o git
-        # desfaz o que ele deixar.
-        if command -v workz >/dev/null 2>&1; then
-            (cd "$ROOT" && workz done "$BRANCH" --force --delete-branch) >&2
-        fi
-        [ -e "$WT" ] && git worktree remove --force "$WT" >&2
-        git show-ref --verify --quiet "refs/heads/$BRANCH" && git branch -q -D "$BRANCH" >&2
+        desfaz_worktree "$PRINCIPAL" "$BRANCH" "$WT"
         reserva=""
         [ "$RESERVADO" -eq 1 ] && reserva=" O número $NUM continua reservado no origin e não será reusado."
         echo "erro: '$PROVISIONAR' falhou em $WT; a worktree e o branch $BRANCH foram desfeitos.$reserva A spec pode ser criada no checkout atual: chame de novo sem --worktree." >&2
@@ -197,8 +192,10 @@ else
     mkdir -p "$SPEC_DIR/issues"
 
     # O registro do grill sem commit vai junto, para entrar no branch da spec. O
-    # rastreado já está no branch base, e portanto na worktree.
-    git -C "$ROOT" ls-files -z --others --exclude-standard -- ':(glob)docs/discovery/grill-*.md' \
+    # rastreado já está no branch base, e portanto na worktree. Sem a pasta, não há
+    # registro, e o git avisaria que não a abre.
+    [ ! -d "$ROOT/docs/discovery" ] \
+        || git -C "$ROOT" ls-files -z --others --exclude-standard -- ':(glob)docs/discovery/grill-*.md' \
         | while IFS= read -r -d '' grill; do
             mkdir -p "$(dirname "$WT/$grill")" && mv "$ROOT/$grill" "$WT/$grill"
         done

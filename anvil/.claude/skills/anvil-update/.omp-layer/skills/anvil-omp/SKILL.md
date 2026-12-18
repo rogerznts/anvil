@@ -114,14 +114,15 @@ commitado no branch base. Um roteiro
 que já existe com entrada inacabada é editado pelo grill, não substituído: uma
 entrada inacabada só sai com a sua resposta sobre ela.
 
-**Specs em worktree.** Junto do sim, o piloto pergunta onde as specs nascem: no
-checkout atual, como sempre, ou cada uma numa worktree da spec, com o checkout
-principal no branch base. A resposta vale para a execução inteira, fica no
-cabeçalho do relatório, e um sim que não a diz vale como o checkout atual. Com
-worktree, cada spec nasce pelo `new-spec.sh --worktree`; o `Spec:` da entrada é
-commitado no branch base e o branch da worktree avança até ele antes de qualquer
-commit da spec; a spec e os tickets são escritos e commitados na worktree, e a spec
-para antes do despacho, com a pasta no relatório e o handoff: abrir uma sessão do
+**Specs em worktree.** Junto do sim, o piloto pergunta onde as specs nascem: cada
+uma numa worktree da spec, a recomendada, como no perfil de tracker, com o
+checkout principal no branch base, ou no checkout atual, como sempre. A resposta
+vale para a execução inteira, fica no cabeçalho do relatório, e um sim que não a
+diz vale como a recomendada, a worktree. Com worktree, cada spec nasce pelo
+`new-spec.sh --worktree`; o `Spec:` da entrada é commitado no branch base e o
+branch da worktree avança até ele antes de qualquer commit da spec; a spec e os
+tickets são escritos e commitados na worktree, e a spec para antes do despacho,
+com a pasta no relatório e o handoff: abrir uma sessão do
 omp na pasta e chamar o `/skill:anvil-auto`. O piloto não despacha implementers no
 checkout principal, porque o omp aplica os commits dos implementers isolados no
 branch da pasta da sessão. A corrente segue pelas entradas que não dependem da

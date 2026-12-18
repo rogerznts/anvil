@@ -366,9 +366,11 @@ here", dois logo depois do gatilho da primeira mensagem e um logo antes do
 +  correct the proposal to a ticket before creating anything. On an open spec's
 +  branch (`{type}/{NNN}-…`), propose a new ticket in that spec, unless it is a
 +  minimal spec — one ticket, a `spec.md` with `## Why` — whose ticket is still
-+  open: then the trail is that ticket, and that is how a minimal spec born in a
-+  worktree resumes in the session opened in its folder. On any other
-+  branch, propose a minimal spec, with the type you suggest among `new-spec.sh`'s.
++  open and records the goal you were given: then the trail is that ticket. That
++  is how a minimal spec born in a worktree resumes in the session opened in its
++  folder, called there with the same goal; any other goal gets its new ticket.
++  On any other branch, propose a minimal spec, with the type you suggest among
++  `new-spec.sh`'s.
 +  The user may correct the destination or the type, or decline the trail;
 +  declined, work with no spec and no ticket. A minimal
 +  spec is born through `new-spec.sh`, as `docs/agents/issue-tracker.md` says,
@@ -411,19 +413,31 @@ espera de uma trilha que segue sem esperar. O que o perfil não cobre é o que s
 poteto faz: ele implementa na própria sessão e despacha subagentes, e tanto a
 sessão quanto os subagentes trabalham na pasta da sessão. Com a spec numa
 worktree, seguir dali mandaria o trabalho para o checkout principal; por isso o
-poteto para depois de criar a trilha, e a sessão aberta na worktree retoma pelo
-ticket aberto, em vez de propor um ticket novo na spec que já é dela.
+poteto para depois de criar a trilha, e a sessão aberta na worktree, chamada com
+o mesmo objetivo, retoma pelo ticket aberto, em vez de propor um ticket novo na
+spec que já é dela. A retomada vale só para o objetivo que o ticket aberto
+registra: no branch de uma spec mínima, outro objetivo continua ganhando o seu
+ticket novo, como antes.
+
+A parada no meio do fluxo é um terceiro ponto, além dos dois que o `adr-0026`
+nomeia, a primeira mensagem e o fechamento. O argumento é o mesmo: o poteto
+segue para implementar depois de criar a trilha, e uma diretiva que mandasse
+parar ali disputaria com a skill. A spec 023 não abriu ADR para isso; o registro
+do terceiro ponto é este parágrafo.
 
 **Por que não é `tracker-profile`.** O `tracker-profile` só faz o setup oferecer
 o perfil de tracker do anvil. Aqui o poteto passa a **usar** o perfil, sem
 copiá-lo: o `new-spec.sh`, a pasta, o formato do ticket e o fechamento da spec
 continuam no `docs/agents/issue-tracker.md` e no `anvil-docs`.
 
-**Estreita.** Os três gatilhos são o delta inteiro: os outros gatilhos, os
-princípios, a autonomia, os subagentes e os playbooks ficam verbatim, e o resto
-do arquivo também. Quem recusa a trilha usa o poteto como o upstream escreveu. O
-card do Iron da spec mínima sai pela diretiva do `claude_boot.md`, não por esta
-regra. Num merge em que o upstream mexa nesse trecho, a versão do anvil ganha.
+**Estreita no texto, não no efeito.** Os três gatilhos são o delta inteiro: os
+outros gatilhos, os princípios, a autonomia, os subagentes e os playbooks ficam
+verbatim, e o resto do arquivo também. O efeito vai além do texto num caso: com
+a spec mínima numa worktree, o gatilho "Minimal spec born in a worktree" suspende
+a autonomia e os subagentes da sessão, que não implementa nada e para. Quem
+recusa a trilha usa o poteto como o upstream escreveu. O card do Iron da spec
+mínima sai pela diretiva do `claude_boot.md`, não por esta regra. Num merge em
+que o upstream mexa nesse trecho, a versão do anvil ganha.
 
 ---
 
