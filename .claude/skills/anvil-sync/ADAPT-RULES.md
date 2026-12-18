@@ -439,7 +439,10 @@ chama.
 
 **Por que existe.** A spec 024 — toda skill que grava ou move um documento em
 `docs/` chama o card do Iron — paga a consequência "contra" do `adr-0026` — o
-card do Iron sai por diretiva, e as skills vendorizadas não mudam. Na diretiva, a
+card do Iron sai por diretiva, e as skills vendorizadas não mudam —, e o
+`adr-0027` — o card do Iron sai da própria skill, e uma checagem guarda a
+chamada — o substitui na parte do card e registra esta regra como exceção nomeada
+ao `adr-0001` — as skills vendorizadas seguem o padrão original. Na diretiva, a
 chamada fica longe do ponto da gravação e depende de a sessão lembrar dela: uma
 sessão longa, um subagente ou um harness que corte o contexto a perdem. A skill
 prescreve a gravação, e o passo do card mora ao lado dela. A checagem

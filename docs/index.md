@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-18T12:00:00Z
+Last updated: 2026-12-18T06:11:59Z
 
 ## Visão geral
 
@@ -23,7 +23,7 @@ Last updated: 2026-12-18T12:00:00Z
 
 ## Roteiro
 
-- **spec-em-worktree** — em andamento — spec 023
+- **spec-em-worktree** — parada: nem pasta docs/specs/023-* nem branch local de spec com o número 023 — spec 023
 - **card-do-iron-em-toda-skill** — em andamento — [024](./specs/024-extension-card-do-iron-em-toda-skill/)
 - **security-audit-vendor** — fechada — [013](./specs/archive/013-feature-security-audit-vendor/)
 - **security-audit-record** — fechada — [014](./specs/archive/014-feature-security-audit-record/)
@@ -33,7 +33,7 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs ativas
 
-- [024 — Toda skill que grava ou move um documento em `docs/` chama o card do Iron](./specs/024-extension-card-do-iron-em-toda-skill/spec.md) — `extension/024-card-do-iron-em-toda-skill`, em andamento — 0/6
+- [024 — Toda skill que grava ou move um documento em `docs/` chama o card do Iron](./specs/024-extension-card-do-iron-em-toda-skill/spec.md) — `extension/024-card-do-iron-em-toda-skill`, em andamento — 3/6
 
 ## Specs arquivadas
 
@@ -84,7 +84,7 @@ Relatório da execução: [report.md](./specs/report.md)
   piloto automático, e a herança do mosk.
 - **ADRs**
   - [adr-0001](./architecture/adr/adr-0001-skills-vendorizadas-seguem-o-padrao-original.md)
-    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021 e no adr-0026**
+    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021, no adr-0026 e no adr-0027**
   - [adr-0002](./architecture/adr/adr-0002-organizacao-documental-e-um-perfil-de-tracker.md)
     — a organização documental é um perfil de issue tracker
   - [adr-0003](./architecture/adr/adr-0003-sem-maquina-de-fases.md)
@@ -134,7 +134,9 @@ Relatório da execução: [report.md](./specs/report.md)
   - [adr-0025](./architecture/adr/adr-0025-gancho-de-worktree-por-projeto.md)
     — o gancho de worktree do workz fica no `.claude/settings.json` do projeto, só no projeto que usa o workz; revê em parte o adr-0013
   - [adr-0026](./architecture/adr/adr-0026-card-do-iron-sai-por-diretiva.md)
-    — o card do Iron sai por uma diretiva e pela costura única do `iron-card.sh`; as skills vendorizadas não mudam, e só o poteto, que muda de fluxo, ganha a regra `minimal-spec`; exceção nomeada ao adr-0001
+    — o card do Iron sai por uma diretiva e pela costura única do `iron-card.sh`; as skills vendorizadas não mudam, e só o poteto, que muda de fluxo, ganha a regra `minimal-spec`; exceção nomeada ao adr-0001; **substituído na parte do card pelo adr-0027**; a parte da `minimal-spec` continua valendo
+  - [adr-0027](./architecture/adr/adr-0027-card-do-iron-sai-da-propria-skill.md)
+    — o card do Iron sai da própria skill, no ponto da gravação, e a checagem `iron-card-check.py` guarda a chamada no comando de verificação; as vendorizadas ganham a regra `iron-card`, exceção nomeada ao adr-0001; substitui o adr-0026 na parte do card
 
 ### Project
 

@@ -1,0 +1,9 @@
+{
+  "id": "adr-0027-card-do-iron-sai-da-propria-skill-c0835e5c",
+  "title": "ADR-0027 — O card do Iron sai da própria skill, e uma checagem guarda a chamada",
+  "category": "architecture",
+  "view": "document",
+  "path": "docs/architecture/adr/adr-0027-card-do-iron-sai-da-propria-skill.md",
+  "rank": "z7",
+  "created": "2026-12-18"
+}
