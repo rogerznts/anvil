@@ -80,6 +80,9 @@ anvil-code-review  docs/agents/verification.md   docs/agents/: perfil de verific
 anvil-diagnose  docs/architecture/glossary.md  leitura do glossário
 
 anvil-domain-modeling  docs/architecture/glossary-map.md  leitura: o mapa aponta os contextos; a skill não o cria
+# O SKILL.md grava estes dois e traz a chamada; o iron-card do manifesto a guarda.
+anvil-domain-modeling  docs/architecture/adr/        formato; a gravação e a chamada estão no SKILL.md
+anvil-domain-modeling  docs/architecture/glossary.md formato; a gravação e a chamada estão no SKILL.md
 
 anvil-implement-spec  docs/agents/verification.md  docs/agents/: perfil de verificação
 
