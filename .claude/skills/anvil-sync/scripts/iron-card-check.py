@@ -92,7 +92,7 @@ def read_exceptions(path):
                 continue
             fields = line.split(None, 2)
             if len(fields) < 3:
-                die(f"{path}, linha {n}: a exceção precisa de skill, caminho e motivo")
+                die(f"{path}, linha {n}: a exceção precisa de escopo, caminho e motivo")
             skill, _, rel = fields[0].partition("/")
             out.append((fields[0], skill, rel or None, fields[1], n))
     return out

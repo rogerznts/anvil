@@ -454,7 +454,8 @@ regra da linha que ele imprime.
 
 O delta é um parágrafo por skill, e só ele. O texto exato de cada um vem
 abaixo; no arquivo, cada parágrafo é uma linha só, e a linha de contexto, sem
-`+`, é a do upstream logo acima dele:
+`+`, é a que fica logo acima dele na skill já adaptada: a do upstream, menos no
+`anvil-poteto`, em que é o gatilho "First message, also" da `minimal-spec`:
 
 `anvil-to-spec`:
 
@@ -557,7 +558,8 @@ Onde a skill grava pelo perfil do tracker, o parágrafo condiciona a chamada a o
 tracker gravar arquivo no repositório: num tracker remoto, não há documento.
 Quem decide o que ganha card é o script do Iron; o anvil chama para todo
 documento gravado. Editar um documento que já existe, sem mudá-lo de lugar, não
-chama.
+chama; a exceção é o `append` do `archive` num destino que já existe, que muda o
+conteúdo que o card mostra.
 
 **Por que existe.** A spec 024 — toda skill que grava ou move um documento em
 `docs/` chama o card do Iron — paga a consequência "contra" do `adr-0026` — o

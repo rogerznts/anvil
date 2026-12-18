@@ -39,7 +39,9 @@ da gravação, o comando
 caminho do documento gravado ou, no move, o caminho novo, e a regra da linha que
 ele imprime: vai para o relatório final da skill, e sem linha o relatório não
 menciona o card, o Iron nem o script. Editar um documento que já existe sem
-mudá-lo de lugar, como a linha `Review:` ou `Status:` de um ticket, não chama.
+mudá-lo de lugar, como a linha `Review:` ou `Status:` de um ticket, não chama; a
+exceção é o `append` do `archive` num destino que já existe, que muda o conteúdo
+que o card mostra.
 Nas autorais, o passo entra direto no payload: o `adopt` e o `scaffold` do
 `anvil-docs` e o `anvil-auto` da camada omp o ganharam; o `archive`, que já
 chamava para o `spec.md` arquivado, passa a chamar para cada documento que move

@@ -256,19 +256,36 @@ do review da spec.
   (Standards). O `ADAPT-RULES.md` diz que a linha de contexto de cada delta é "a
   do upstream", mas no `anvil-poteto` ela é o gatilho que a `minimal-spec`
   acrescenta. Enquanto ninguém mexer, quem reaplicar a regra num ressync procura
-  no upstream uma linha que não existe lá.
+  no upstream uma linha que não existe lá. Resolvido no diagnóstico das specs 023
+  e 024: o `ADAPT-RULES.md` diz que a linha é a da skill já adaptada e ressalva o
+  poteto.
 - **A46 · o ADR-0027 e o `append` do archive.** Rodada 2, P3 (Standards). O
   ADR-0027 diz que editar documento existente sem mudá-lo de lugar não chama o
   script, e no mesmo parágrafo manda o archive chamar para o destino alterado em
   `append`. Nomear o `append` como exceção. Enquanto ninguém mexer, o registro da
-  decisão dá duas instruções opostas.
+  decisão dá duas instruções opostas. Resolvido no diagnóstico das specs 023 e
+  024: o ADR-0027 e o `ADAPT-RULES.md` nomeiam o `append` como exceção.
 - **A47 · mensagem de exceção malformada com o vocabulário antigo.** Rodada 2,
   P3 (Standards). O `iron-card-check.py` diz "a exceção precisa de skill, caminho
   e motivo", mas o primeiro campo agora é o escopo, `<skill>` ou
   `<skill>/<arquivo>`. Enquanto ninguém mexer, quem errar a linha recebe uma
-  mensagem que não descreve o formato.
+  mensagem que não descreve o formato. Resolvido no diagnóstico das specs 023 e
+  024: a mensagem fala em escopo.
 - **A48 · tipo e escopo de dois commits da correção.** Rodada 2, observação
   (Standards). O `8e4e6dd`, `refactor(anvil-docs)`, não toca o `anvil-docs`, e a
   regra da saída do `SECURITY.md` entrou no `18825ba`, o `fix` do archive. O
   histórico não é reescrito. Enquanto ninguém mexer, o log atribui mudanças ao
   escopo errado.
+- **A49 · spec mínima numa worktree com o `.iron/` só no checkout principal.**
+  Diagnóstico das specs 023 e 024. Com o `.iron/` ignorado pelo git, a worktree
+  da spec nasce sem ele, e o `iron-card.sh`, que agora toma o projeto da pasta
+  do documento, fica em silêncio: a spec mínima não ganha card. Num projeto que
+  rastreia o `.iron/cards/`, como este, o card nasce na worktree. Enquanto
+  ninguém mexer, num projeto com o `.iron/` fora do git o card da spec nascida
+  numa worktree só aparece pelo Importar do Iron.
+- **A50 · a chamada do card para o `report.md` não cria card.** Diagnóstico das
+  specs 023 e 024. O Iron não dá card a `docs/specs/report.md` (regra
+  `cardlessDocument`), e o `anvil-auto` o chama por contrato, porque quem decide
+  o que ganha card é o Iron. Enquanto ninguém mexer, a chamada só devolve
+  `unchanged`; se o Iron passar a dar card ao relatório, ele já chega ao checkout
+  certo.
