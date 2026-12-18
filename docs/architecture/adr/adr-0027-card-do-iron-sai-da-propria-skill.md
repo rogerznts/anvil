@@ -2,7 +2,7 @@
 
 - Status: aceito
 - Data: 2026-12-18
-- Origem: [spec 024](../../specs/024-extension-card-do-iron-em-toda-skill/spec.md), toda skill que grava ou move um documento em `docs/` chama o card do Iron
+- Origem: [spec 024](../../specs/archive/024-extension-card-do-iron-em-toda-skill/spec.md), toda skill que grava ou move um documento em `docs/` chama o card do Iron
 - Revê em parte o [ADR-0026](./adr-0026-card-do-iron-sai-por-diretiva.md) — o card do Iron sai por diretiva, e as skills vendorizadas não mudam —: a chamada do card sai da própria skill; a parte da `minimal-spec` do poteto continua valendo
 - Exceção nomeada ao [ADR-0001](./adr-0001-skills-vendorizadas-seguem-o-padrao-original.md) — as skills vendorizadas seguem o padrão original —, pela regra `iron-card`, que continua valendo para o resto
 

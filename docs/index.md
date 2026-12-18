@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-18T06:45:47Z
+Last updated: 2026-12-18T09:30:00Z
 
 ## Visão geral
 
@@ -24,19 +24,16 @@ Last updated: 2026-12-18T06:45:47Z
 ## Roteiro
 
 - **spec-em-worktree** — parada: nem pasta docs/specs/023-* nem branch local de spec com o número 023 — spec 023
-- **card-do-iron-em-toda-skill** — parada: todos os tickets resolved, e a spec sem archive (checkout atual, extension/024-card-do-iron-em-toda-skill) — [024](./specs/024-extension-card-do-iron-em-toda-skill/)
+- **card-do-iron-em-toda-skill** — fechada — [024](./specs/archive/024-extension-card-do-iron-em-toda-skill/)
 - **security-audit-vendor** — fechada — [013](./specs/archive/013-feature-security-audit-vendor/)
 - **security-audit-record** — fechada — [014](./specs/archive/014-feature-security-audit-record/)
 - **security-audit-record-metadata** — fechada — [015](./specs/archive/015-extension-security-audit-record-metadata/)
 
 Relatório da execução: [report.md](./specs/report.md)
 
-## Specs ativas
-
-- [024 — Toda skill que grava ou move um documento em `docs/` chama o card do Iron](./specs/024-extension-card-do-iron-em-toda-skill/spec.md) — `extension/024-card-do-iron-em-toda-skill`, pronto para arquivar — 6/6
-
 ## Specs arquivadas
 
+- [024 — Toda skill que grava ou move um documento em `docs/` chama o card do Iron](./specs/archive/024-extension-card-do-iron-em-toda-skill/spec.md) — `extension/024-card-do-iron-em-toda-skill`, 6 tickets
 - [022 — Verificação no app, gate com SHA verde e skills do pstack pelo manifesto](./specs/archive/022-feature-verificacao-no-app/spec.md) — `feature/022-verificacao-no-app`, 5 tickets
 - [021 — O cabeçalho da rule das diretivas tem uma fonte só](./specs/archive/021-extension-directives-rule-header/spec.md) — `extension/021-directives-rule-header`, 1 ticket
 - [020 — O `dev-link.sh` gera a rule das diretivas no HOME dev](./specs/archive/020-extension-dev-link-directives-rule/spec.md) — `extension/020-dev-link-directives-rule`, 1 ticket
