@@ -8,7 +8,7 @@ aberta na worktree retoma a spec, fecha só ela e termina.
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] A pergunta da worktree vem junto da pergunta do sim do roteiro e vale para a execução inteira
 - [ ] Com worktree, o `Spec:` do roteiro é commitado no branch base antes de criar a worktree, e a worktree já nasce com ele

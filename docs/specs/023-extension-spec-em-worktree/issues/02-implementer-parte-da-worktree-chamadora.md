@@ -7,7 +7,7 @@ faz o que faz hoje.
 
 **Blocked by:** None (can start immediately)
 
-**Status:** claimed
+**Status:** resolved
 
 - [x] Chamado de dentro de uma worktree da spec, o `create` do gancho de worktree cria o worktree do implementer a partir do commit atual dessa worktree
 - [x] Chamado do checkout principal, o worktree do implementer nasce do commit atual do checkout principal, como hoje
