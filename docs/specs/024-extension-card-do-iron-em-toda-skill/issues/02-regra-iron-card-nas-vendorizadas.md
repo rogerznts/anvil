@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** claimed
+**Status:** resolved
 
 - [x] O `ADAPT-RULES.md` tem a seção `iron-card` e a linha na tabela do catálogo
 - [x] As sete vendorizadas declaram `iron-card` no `adapt:` do manifesto
