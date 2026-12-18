@@ -47,7 +47,8 @@ sources:
 #               pergunta pela ferramenta do harness, em blocos de até 10
 #   minimal-spec
 #               julgamento — a skill aplica, o script sinaliza; o poteto
-#               propõe ticket na spec aberta ou spec mínima, e fecha a trilha
+#               propõe ticket na spec aberta ou spec mínima, e fecha a trilha;
+#               com a spec mínima numa worktree, para com o handoff para a pasta
 #   invocable   mecânica — o script aplica; tira a trava disable-model-invocation
 #
 # keep: arquivos do anvil DENTRO da skill vendorizada. O sync não os toca, não
