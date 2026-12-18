@@ -72,7 +72,7 @@ Gravada a checklist, rode da raiz do projeto o script do card do Iron com o cami
 bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh <caminho da checklist>
 ```
 
-Num projeto aberto no Iron, a checklist ganha o seu card no Workspace. O que fazer com a saída do script está na seção "Card do Iron" das diretivas do anvil.
+Num projeto aberto no Iron, a checklist ganha o seu card no Workspace. Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe a QA. A linha que ele imprimir vai junto com o caminho da checklist, no passo 3; sem linha impressa, você informa o caminho sem mencionar o card, o Iron nem o script.
 
 ## 3. Escolha o modo
 

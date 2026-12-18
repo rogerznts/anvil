@@ -95,6 +95,16 @@ escreva, não commite e não se ofereça para fazer o trabalho por conta própri
 
    Numa recusa, trocar de branch é escolha do operador.
 
+## Card do Iron
+
+Os passos que gravam um documento em `docs/` rodam, da raiz do projeto e no
+momento que cada um dá, o script do card do Iron com o caminho do documento,
+uma vez por arquivo. Sem `.iron/` o script não diz nada, e uma falha dele nunca
+interrompe o piloto. Cada linha que ele imprimir vai para a sua mensagem final ao
+operador, e nunca para o `report.md`; sem linha impressa, a mensagem não menciona
+o card, o Iron nem o script. Editar um documento que já existe sem mudá-lo de
+lugar não chama o script.
+
 ## Entrada
 
 No branch base, a entrada é o `anvil-grill`, com o pedido como ponto de partida.
@@ -139,10 +149,6 @@ com o caminho dela:
 ```bash
 bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/discovery/<arquivo>
 ```
-
-Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe o piloto.
-Cada linha que ele imprimir vai para a sua mensagem final ao operador; sem linha
-impressa, a mensagem não menciona o card, o Iron nem o script.
 
 ### O grill
 
@@ -233,11 +239,8 @@ Feito o commit, rode da raiz do projeto o script do card do Iron com o roteiro:
 bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/roadmap.md
 ```
 
-Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe o piloto.
-A linha que ele imprimir vai para a sua mensagem final ao operador; sem linha
-impressa, a mensagem não menciona o card, o Iron nem o script. A linha `Spec:`
-que a corrente acrescenta depois é edição do roteiro que já existe, e não chama
-o script.
+A linha `Spec:` que a corrente acrescenta depois é edição do roteiro que já
+existe, e não chama o script.
 
 Se a entrada não mudou nenhum arquivo, não há o que commitar: o roteiro
 confirmado já está no branch base. Anote o commit dele com
@@ -762,8 +765,6 @@ git commit -m "docs(spec): record the research on <the round 2 P1 | the verifica
 O passo do card do `anvil-research` vale também quando é você quem grava o
 arquivo: uma vez por arquivo, rode da raiz do projeto
 `bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/<pasta>/discovery/<arquivo>`.
-A linha que ele imprimir vai para a sua mensagem final ao operador; sem linha
-impressa, a mensagem não menciona o card, o Iron nem o script.
 
 #### Decidir a rodada
 
@@ -866,11 +867,6 @@ Iron com ele:
 ```bash
 bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/report.md
 ```
-
-Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe o piloto.
-A linha que ele imprimir vai para a sua mensagem final ao operador, e não para o
-`report.md`; sem linha impressa, a mensagem não menciona o card, o Iron nem o
-script.
 
 O relatório tem esta forma, com uma seção de segundo nível por entrada tocada na
 execução, na ordem, e as seções sem conteúdo ficam com "nenhum":

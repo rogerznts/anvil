@@ -100,8 +100,9 @@ da raiz do projeto o script do card do Iron com esse caminho:
 bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh <caminho da destilação>
 ```
 
-Num projeto aberto no Iron, a destilação ganha o seu card no Workspace. O que
-fazer com a saída do script está na seção "Card do Iron" das diretivas do anvil.
+Num projeto aberto no Iron, a destilação ganha o seu card no Workspace. Sem
+`.iron/` o script não diz nada, e uma falha dele nunca interrompe a destilação.
 
 Depois mostre o caminho, o resumo de três linhas que ele devolveu e a linha do
-script do card, se ele imprimiu uma.
+script do card, se ele imprimiu uma; sem linha impressa, não mencione o card, o
+Iron nem o script.

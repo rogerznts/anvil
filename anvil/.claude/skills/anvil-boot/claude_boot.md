@@ -165,9 +165,8 @@ Iron, que decide sozinho o que ganha card; o anvil só o chama, pelo script
 `iron-card.sh` do `anvil-docs`, da raiz do projeto, com o caminho do documento.
 
 Cada skill que grava ou move um documento traz a chamada no próprio texto, no
-ponto da gravação, com o comando e o momento. Quem guarda isso é a checagem
-`iron-card-check.py` do repositório do anvil, que acusa a skill que grava sem
-chamar.
+ponto da gravação, com o comando e o momento. Quem guarda isso é a verificação
+do próprio anvil, que acusa a skill que grava sem chamar.
 
 Quem roda é a sessão principal, no momento que a skill dá. Num documento gravado
 por subagente, ela roda quando recebe o caminho dele.
