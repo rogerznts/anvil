@@ -106,6 +106,7 @@ verificação, que roda antes de commitar, é o comando do
 ```bash
 bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify
 node --test anvil/.claude/skills/anvil-docs/scripts/*.test.cjs
+node --test .claude/skills/anvil-sync/scripts/*.test.cjs
 ```
 
 Os cenários de infraestrutura — degit, corrida do `new-spec.sh`,
