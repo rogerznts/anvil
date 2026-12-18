@@ -19,23 +19,29 @@ Gravação é a união de duas fontes:
     tracker sem nomear o caminho. Ela conta como chamada quando algum .md da
     skill traz a chamada.
 
-A menção que não é gravação nem move — leitura, docs/agents/, docs/index.md ou
-edição de documento que já existe — fica na lista de exceções. Uma por linha,
-três campos separados por espaço: a skill, o caminho como aparece no texto e o
-motivo, que é o resto da linha. A exceção vale para a skill inteira. Linha em
+A menção que não é gravação nem move — leitura, docs/agents/, docs/index.md,
+edição de documento que já existe ou formato num arquivo de referência que a
+skill só lê — fica na lista de exceções. Uma por linha, três campos separados
+por espaço: o escopo, o caminho como aparece no texto e o motivo, que é o resto
+da linha. O escopo <skill> vale para a skill inteira; <skill>/<arquivo>, com o
+arquivo relativo à skill, vale só para as menções daquele arquivo. Linha em
 branco e linha que começa com # são ignoradas:
 
     anvil-tdd  docs/architecture/glossary.md  leitura do glossário
+    anvil-domain-modeling/ADR-FORMAT.md  docs/architecture/adr/  formato: arquivo de referência que a skill só lê
 
 Sai 0 quando toda gravação tem a chamada. Senão, sai 1 e imprime uma linha por
 falta:
 
     sem chamada: <skill>/<arquivo> <caminho>
     sem chamada: <skill> (iron-card no adapt: do manifesto)
-    exceção sem menção: <skill> <caminho> (linha <N>)
+    exceção sem menção: <escopo> <caminho> (linha <N>)
+    exceção em arquivo com chamada: <escopo> <caminho> (linha <N>)
 
-A última acusa a exceção que não casa com nenhuma menção da skill, para a lista
-não apodrecer. Sai 2 em erro de uso ou exceção sem os três campos.
+As duas últimas acusam a exceção que não casa com nenhuma menção do escopo e a
+que só casa com menções de arquivos que já trazem a chamada, onde ela não
+isenta nada, para a lista não apodrecer. Sai 2 em erro de uso ou exceção sem os
+três campos.
 """
 
 import argparse
@@ -87,7 +93,8 @@ def read_exceptions(path):
             fields = line.split(None, 2)
             if len(fields) < 3:
                 die(f"{path}, linha {n}: a exceção precisa de skill, caminho e motivo")
-            out.append((fields[0], fields[1], n))
+            skill, _, rel = fields[0].partition("/")
+            out.append((fields[0], skill, rel or None, fields[1], n))
     return out
 
 
@@ -108,11 +115,11 @@ def main():
             die(f"não encontrado: {p}")
 
     exceptions = read_exceptions(args.exceptions)
-    excepted = {(skill, p) for skill, p, _ in exceptions}
+    excepted = {(skill, rel, p) for _, skill, rel, p, _ in exceptions}
 
-    mentioned = set()  # (skill, caminho)
+    mentions = []  # (skill, arquivo, caminho, o arquivo traz a chamada)
     calling = set()  # skills com a chamada em algum .md
-    missing = []
+    reports = []
     for skill, rel, full in skill_files(args.skills):
         with open(full, encoding="utf-8") as fh:
             text = fh.read()
@@ -125,22 +132,25 @@ def main():
             if p == "docs/" or p in seen:
                 continue
             seen.add(p)
-            mentioned.add((skill, p))
-            if not has_call and (skill, p) not in excepted:
-                missing.append(f"sem chamada: {skill}/{rel} {p}")
+            mentions.append((skill, rel, p, has_call))
+            if not has_call and (skill, None, p) not in excepted and (skill, rel, p) not in excepted:
+                reports.append(f"sem chamada: {skill}/{rel} {p}")
 
     for skill in iron_card_skills(args.manifest):
         # Sem nenhum .md com a chamada, ausente do payload inclusive.
         if skill not in calling:
-            missing.append(f"sem chamada: {skill} (iron-card no adapt: do manifesto)")
+            reports.append(f"sem chamada: {skill} (iron-card no adapt: do manifesto)")
 
-    for skill, p, n in exceptions:
-        if (skill, p) not in mentioned:
-            missing.append(f"exceção sem menção: {skill} {p} (linha {n})")
+    for scope, skill, rel, p, n in exceptions:
+        hits = [call for s, r, q, call in mentions if s == skill and q == p and rel in (None, r)]
+        if not hits:
+            reports.append(f"exceção sem menção: {scope} {p} (linha {n})")
+        elif all(hits):
+            reports.append(f"exceção em arquivo com chamada: {scope} {p} (linha {n})")
 
-    for line in missing:
+    for line in reports:
         print(line)
-    sys.exit(1 if missing else 0)
+    sys.exit(1 if reports else 0)
 
 
 if __name__ == "__main__":

@@ -126,3 +126,42 @@ test("a skill of the omp layer is read as a skill of its own", (t) => {
   assert.equal(r.status, 1);
   assert.deepEqual(r.lines, ["sem chamada: anvil-auto/SKILL.md docs/specs/report.md"]);
 });
+
+test("an exception bound to a file exempts only the mentions of that file", (t) => {
+  const r = check(sandbox(t, {
+    files: {
+      "skill-g/SKILL.md": `Write \`docs/architecture/adr/0001-x.md\`, then run ${CALL} <adr>.\n`,
+      "skill-g/ADR-FORMAT.md": "ADRs live in `docs/architecture/adr/`.\n",
+      "skill-g/NOTES.md": "Keep ADRs in `docs/architecture/adr/`.\n",
+    },
+    exceptions: [
+      "skill-g/ADR-FORMAT.md  docs/architecture/adr/  formato: arquivo de referência que a skill só lê",
+      "skill-g/OTHER.md  docs/architecture/adr/  formato: arquivo que não menciona o caminho",
+    ],
+  }));
+  assert.equal(r.status, 1);
+  assert.deepEqual(r.lines, [
+    "sem chamada: skill-g/NOTES.md docs/architecture/adr/",
+    "exceção sem menção: skill-g/OTHER.md docs/architecture/adr/ (linha 4)",
+  ]);
+});
+
+test("an exception that only matches mentions in files with the call is reported", (t) => {
+  const r = check(sandbox(t, {
+    files: {
+      "skill-h/SKILL.md": `Read \`docs/agents/verification.md\`, write \`docs/qa/x.md\` and run ${CALL} docs/qa/x.md.\n`,
+      "skill-h/ADOPT.md": `Move \`docs/prd.md\` to \`docs/prd/index.md\`, then run ${CALL} docs/prd/index.md.\n`,
+      "skill-h/INDEX.md": "Read `docs/agents/verification.md`.\n",
+    },
+    exceptions: [
+      "skill-h  docs/agents/verification.md  docs/agents/: perfil de verificação",
+      "skill-h  docs/prd.md  leitura: origem do move",
+      "skill-h/ADOPT.md  docs/prd.md  leitura: origem do move",
+    ],
+  }));
+  assert.equal(r.status, 1);
+  assert.deepEqual(r.lines, [
+    "exceção em arquivo com chamada: skill-h docs/prd.md (linha 4)",
+    "exceção em arquivo com chamada: skill-h/ADOPT.md docs/prd.md (linha 5)",
+  ]);
+});

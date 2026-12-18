@@ -1,9 +1,12 @@
 # Exceções da checagem do card do Iron, iron-card-check.py.
 #
-# Cada linha é uma menção a docs/ que não é gravação nem move: a skill, o caminho
-# como aparece no texto e o motivo. A exceção vale para a skill inteira, então
-# um caminho que a skill também grava não entra aqui. O formato está no
-# cabeçalho do script.
+# Cada linha é uma menção a docs/ que não é gravação nem move: o escopo, o caminho
+# como aparece no texto e o motivo. Os motivos aceitos são leitura, docs/agents/,
+# docs/index.md, edição de documento existente e formato: arquivo de referência
+# que a skill só lê. O escopo <skill> vale para a skill inteira, então um caminho
+# que a skill também grava só entra preso ao arquivo que não o grava, com o
+# escopo <skill>/<arquivo>. Exceção que só casa em arquivo com a chamada é
+# acusada. O formato está no cabeçalho do script.
 
 # ---- autorais ------------------------------------------------------------------
 
@@ -14,25 +17,11 @@ anvil-boot  docs/index.md                    docs/index.md: citado na regra de i
 anvil-boot  docs/specs/                      leitura: as skills de fluxo publicam ali pelo perfil
 anvil-boot  docs/specs/archive/              leitura: a guarda confere a spec arquivada
 
-anvil-docs  docs/notes.md                    leitura: exemplo de arquivo solto que o adopt lê antes de mover
-anvil-docs  docs/architecture/context.md     leitura: glossário do layout antigo, origem do move do adopt
-anvil-docs  docs/architecture/context-map.md leitura: mapa do layout antigo, origem do move do adopt
-anvil-docs  docs/adr                         leitura: a checagem do layout antigo procura ADRs ali
-anvil-docs  docs/adr/                        leitura: ADRs do layout antigo, origem do move do adopt
-anvil-docs  docs/prd.md                      leitura: monolito não-conforme, origem do move do adopt
-anvil-docs  docs/architecture.md             leitura: monolito não-conforme, origem do move do adopt
-anvil-docs  docs/stories/                    leitura: pasta não-conforme, origem do move do adopt
-anvil-docs  docs/epics/                      leitura: pasta não-conforme, origem do move do adopt
-anvil-docs  docs/agents/domain.md            docs/agents/: perfil de domínio
 anvil-docs  docs/agents/issue-tracker.md     docs/agents/: perfil do tracker
 anvil-docs  docs/agents/verification.md      docs/agents/: perfil de verificação
 anvil-docs  docs/index.md                    docs/index.md: gerado pelo verbo index
-anvil-docs  docs/<domínio>/                  leitura: regra de onde o documento mora; quem grava é a skill que o produz
 anvil-docs  docs/specs                       leitura: nome do perfil do tracker
 anvil-docs  docs/specs/                      leitura: convenção de nome e lugar das specs
-anvil-docs  docs/specs/{NNN}-{tipo}-{nome}   leitura: convenção de nome da pasta da spec
-anvil-docs  docs/specs/012-feature-checkout-coupon  leitura: exemplo da convenção de nome
-anvil-docs  docs/architecture/adr/adr-0007-coupon-service.md  leitura: exemplo do front-matter promote:, aplicado pelo archive
 anvil-docs  docs/specs/roadmap.md            leitura: o index e o perfil leem o roteiro, que o piloto grava
 anvil-docs  docs/specs/report.md             leitura: o index e o perfil leem o relatório, que o piloto grava
 anvil-docs  docs/specs/*/                    leitura: o index lista as specs ativas
@@ -56,13 +45,6 @@ anvil-update  docs/agents/verification.md    docs/agents/: perfil de verificaç�
 
 # ---- autorais da camada omp ------------------------------------------------------
 
-anvil-auto  docs/agents/issue-tracker.md     docs/agents/: perfil do tracker
-anvil-auto  docs/agents/verification.md      docs/agents/: perfil de verificação
-anvil-auto  docs/index.md                    docs/index.md: gerado pelo verbo index
-anvil-auto  docs/specs/<pasta>               edição de documento existente: commita a pasta que a to-spec e a to-tickets gravaram
-anvil-auto  docs/specs/<pasta>/spec.md       leitura: grep do link na spec
-anvil-auto  docs/specs/<pasta>/issues/*.md   leitura: grep do link nos tickets
-anvil-auto  docs/specs/<pasta>/discovery/research-*.md  leitura: grep da rodada a mais nas pesquisas
 
 anvil-omp   docs/specs                       leitura: nome do perfil do tracker
 anvil-omp   docs/specs/roadmap.md            leitura: descreve o roteiro, que o anvil-auto grava
@@ -81,16 +63,15 @@ anvil-code-review  docs/agents/verification.md   docs/agents/: perfil de verific
 anvil-diagnose  docs/architecture/glossary.md  leitura do glossário
 
 anvil-domain-modeling  docs/architecture/glossary-map.md  leitura: o mapa aponta os contextos; a skill não o cria
-# O SKILL.md grava estes dois e traz a chamada; o iron-card do manifesto a guarda.
-anvil-domain-modeling  docs/architecture/adr/        formato; a gravação e a chamada estão no SKILL.md
-anvil-domain-modeling  docs/architecture/glossary.md formato; a gravação e a chamada estão no SKILL.md
+# O SKILL.md grava estes dois e traz a chamada; as exceções ficam presas aos arquivos de formato.
+anvil-domain-modeling/ADR-FORMAT.md       docs/architecture/adr/         formato: arquivo de referência que a skill só lê
+anvil-domain-modeling/GLOSSARY-FORMAT.md  docs/architecture/glossary.md  formato: arquivo de referência que a skill só lê
 
 anvil-implement-spec  docs/agents/verification.md  docs/agents/: perfil de verificação
 
 anvil-next  docs/specs/{NNN}-{tipo}-{nome}/      leitura: pasta da spec como argumento da próxima skill
 anvil-next  docs/specs/010-feature-ajustes-go-live  leitura: exemplo de argumento
 
-anvil-poteto  docs/agents/issue-tracker.md   docs/agents/: perfil do tracker
 anvil-poteto  docs/architecture/adr/         leitura dos ADRs
 
 anvil-pr  docs/architecture/glossary.md      leitura do glossário
