@@ -64,17 +64,50 @@ propósito. Nunca resolva uma na outra por igualdade; use o prefixo numérico.
 
 ## Quando uma skill disser "publish to the issue tracker"
 
-Rode `bash ~/.claude/skills/anvil-to-spec/scripts/new-spec.sh --json`, da raiz do
-projeto. O script vem da instalação de usuário do anvil, e o branch e a pasta
-nascem no repositório em que ele roda.
+Se você **já está** num branch de spec, não rode o script e não crie branch
+novo: resolva a pasta pelo prefixo numérico do branch atual. Se a spec desta
+conversa já nasceu numa worktree da spec, também não: a pasta é a dela, dentro da
+worktree, como em **Spec numa worktree**, abaixo.
+
+Nos outros casos, antes de rodar o script, pergunte sempre onde a spec nasce, pelo
+`AskUserQuestion`, com duas opções:
+
+- **numa worktree nova**, a recomendada: o branch da spec nasce numa worktree da
+  spec ao lado do repositório, e o checkout principal fica no branch base;
+- **no checkout atual**: o checkout atual troca para o branch da spec.
+
+Então rode, da raiz do projeto,
+`bash ~/.claude/skills/anvil-to-spec/scripts/new-spec.sh --json`, com
+`--worktree` quando a escolha foi a worktree. O script vem da instalação de
+usuário do anvil, e o branch e a pasta nascem no repositório em que ele roda.
 
 O script reserva o próximo número **atomicamente no `origin`**, num ref imutável
 `refs/spec-numbers/{NNN}`, antes de criar o branch. Duas pessoas criando spec ao
 mesmo tempo nunca colidem. O número final pode diferir da sua previsão se outra
 criação ganhou a corrida — confie sempre na saída JSON, nunca na previsão.
 
-Se você **já está** num branch de spec, não rode o script e não crie branch
-novo: resolva a pasta pelo prefixo numérico do branch atual.
+### Spec numa worktree
+
+Com `--worktree`, o JSON traz o caminho absoluto da worktree no campo `worktree`.
+A sessão continua no checkout principal, no branch base, e a spec mora na
+worktree: a pasta da spec é `<worktree>/<spec_dir do JSON>`. A spec e os tickets
+são escritos nela, por caminho absoluto, nunca no `docs/specs/` do checkout
+principal, e os commits saem de dentro da worktree:
+
+```bash
+git -C <worktree> add -A
+git -C <worktree> commit -m "docs(spec): add spec <number>"
+```
+
+Os tickets, do mesmo jeito, vão para `<worktree>/<spec_dir do JSON>/issues/`, com
+`docs(spec): add the tickets of spec <number>`.
+
+Se o `provisionar:` do projeto falha, o script desfaz a worktree e o branch e diz
+o motivo. O número fica reservado e não volta. Mostre a mensagem e ofereça criar a
+spec no checkout atual, rodando o script de novo sem `--worktree`.
+
+Implementar a spec pede uma sessão aberta na pasta da worktree, e não esta: o
+handoff diz a pasta.
 
 ## Quando uma skill disser "fetch the relevant ticket"
 

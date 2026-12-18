@@ -47,7 +47,8 @@ sources:
 #               pergunta pela ferramenta do harness, em blocos de até 10
 #   minimal-spec
 #               julgamento — a skill aplica, o script sinaliza; o poteto
-#               propõe ticket na spec aberta ou spec mínima, e fecha a trilha
+#               propõe ticket na spec aberta ou spec mínima, e fecha a trilha;
+#               com a spec mínima numa worktree, para com o handoff para a pasta
 #   invocable   mecânica — o script aplica; tira a trava disable-model-invocation
 #
 # keep: arquivos do anvil DENTRO da skill vendorizada. O sync não os toca, não
@@ -66,7 +67,7 @@ skills:
 
   # ---- mattpocock: fluxo principal -----------------------------------------
   - { name: anvil-grill,        source: mattpocock, path: skills/engineering/grill-with-docs,          pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, invocable], strip: [agents] }
-  - { name: anvil-to-spec,      source: mattpocock, path: skills/engineering/to-spec,                  pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, invocable], keep: [scripts/new-spec.sh], strip: [agents] }
+  - { name: anvil-to-spec,      source: mattpocock, path: skills/engineering/to-spec,                  pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, invocable], keep: [scripts/new-spec.sh, scripts/new-spec.test.cjs], strip: [agents] }
   - { name: anvil-to-tickets,   source: mattpocock, path: skills/engineering/to-tickets,               pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, invocable], strip: [agents] }
   - { name: anvil-implement,    source: mattpocock, path: skills/engineering/implement,                pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, invocable, verification-profile], strip: [agents] }
   - { name: anvil-code-review,  source: mattpocock, path: skills/engineering/code-review,              pin: 61703f8f71d668e40369940cc95e0d758d02e67b, state: vendored, adapt: [rename, verification-profile], strip: [agents] }

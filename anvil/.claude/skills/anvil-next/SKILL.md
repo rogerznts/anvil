@@ -29,6 +29,8 @@ Use somente nomes exatos do inventário de skills disponível no contexto ou cit
 
 Implementar uma spec com tickets — a pasta `docs/specs/{NNN}-{tipo}-{nome}/` com `issues/`, ou o seu frontier — vai para `anvil-implement-spec`, com a pasta da spec como argumento, e não para `anvil-implement`. Ela entra mesmo fora do inventário, porque tem `disable-model-invocation` e só o operador a chama. Não ponha `anvil-implement` como alternativa a ela. `anvil-implement` fica para o ticket avulso, fora do fluxo da spec ou um só que o usuário pediu.
 
+A spec do próximo passo pode morar numa worktree da spec diferente da pasta desta sessão, como a que a `anvil-to-spec` cria com o checkout principal no branch base. A pasta é a da linha `worktree` que, em `git worktree list --porcelain`, vem antes da linha `branch refs/heads/{tipo}/{NNN}-{nome}` da spec. Se ela não é a de `git rev-parse --show-toplevel`, o trabalho da spec só anda numa sessão aberta lá: os caminhos e os commits são os do branch da pasta da sessão.
+
 ## 3. Escreva o prompt
 
 Entregue um único bloco de código, pronto para copiar, com no máximo **120 palavras**. Inclua somente:
@@ -38,6 +40,8 @@ Entregue um único bloco de código, pronto para copiar, com no máximo **120 pa
 - os menores caminhos ou identificadores suficientes para recuperar o contexto;
 - o contexto volátil que ainda não está nesses artefatos;
 - o critério de conclusão ou a verificação esperada.
+
+Com a spec numa worktree diferente da pasta desta sessão, a linha logo antes do bloco diz a pasta onde abrir a sessão nova, pelo caminho absoluto, como `Abra a sessão nova em /caminho/repo--feature-010-ajustes-go-live.` A linha fica fora do bloco porque é para quem abre a sessão, e não para ela.
 
 Depois do bloco, acrescente `Alternativas:` com no máximo duas linhas apenas quando houver rotas não óbvias úteis. Cada linha segue `<skill> — <quando preferir>`.
 
