@@ -33,7 +33,7 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs ativas
 
-- [024 — Toda skill que grava ou move um documento em `docs/` chama o card do Iron](./specs/024-extension-card-do-iron-em-toda-skill/spec.md) — `extension/024-card-do-iron-em-toda-skill`, especificado
+- [024 — Toda skill que grava ou move um documento em `docs/` chama o card do Iron](./specs/024-extension-card-do-iron-em-toda-skill/spec.md) — `extension/024-card-do-iron-em-toda-skill`, em andamento — 0/6
 
 ## Specs arquivadas
 
