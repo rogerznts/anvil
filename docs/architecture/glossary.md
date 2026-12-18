@@ -109,6 +109,16 @@ O branch de onde todo trabalho sai e para onde volta, pelo merge local ou pelo
 PR: a `main` ou a `master`, ou outro que o projeto declarar.
 _Avoid_: main, branch principal, trunk, branch de integração, branch estável
 
+**Checkout principal**:
+A pasta onde o repositório foi clonado, que continua no branch base enquanto as
+specs andam em worktrees da spec.
+_Avoid_: árvore principal, repo principal, raiz
+
+**Worktree da spec**:
+A pasta separada, fora do checkout principal, que tem o branch de uma spec desde
+que ela nasce e onde a spec é escrita e implementada.
+_Avoid_: worktree do implementer, cópia, clone
+
 ### Referências
 
 **Upstream vendorizado**:
