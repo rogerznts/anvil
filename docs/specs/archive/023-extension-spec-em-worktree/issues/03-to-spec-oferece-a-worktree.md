@@ -8,6 +8,7 @@ handoff diz a pasta onde abrir a sessão da implementação.
 **Blocked by:** 01
 
 **Status:** resolved
+**PR:** https://github.com/rogerznts/anvil/pull/24
 
 - [x] O template do perfil de tracker, em "publish to the issue tracker", manda perguntar sempre, com a worktree recomendada e o checkout atual como alternativa, e rodar o script com `--worktree` quando a pessoa escolhe a worktree
 - [x] O perfil diz que, com a worktree, a spec e os tickets são escritos e commitados dentro dela, por caminho absoluto

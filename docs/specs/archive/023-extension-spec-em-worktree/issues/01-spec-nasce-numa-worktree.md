@@ -7,6 +7,7 @@ usa o workz, com o checkout principal ainda no branch base. Sem a flag, nada mud
 **Blocked by:** None (can start immediately)
 
 **Status:** resolved
+**PR:** https://github.com/rogerznts/anvil/pull/24
 
 - [x] Com `--worktree`, o branch da spec existe numa worktree no caminho irmão `<repo>--<tipo>-<NNN>-<nome>`, a convenção do `workz done`, e o checkout principal continua no branch base
 - [x] A pasta da spec, com `issues/`, nasce dentro da worktree, e não no checkout principal
