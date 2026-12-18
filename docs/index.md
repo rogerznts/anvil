@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-11T12:00:00Z
+Last updated: 2026-12-18T12:00:00Z
 
 ## Visão geral
 
@@ -23,6 +23,8 @@ Last updated: 2026-12-11T12:00:00Z
 
 ## Roteiro
 
+- **spec-em-worktree** — em andamento — spec 023
+- **card-do-iron-em-toda-skill** — em andamento — [024](./specs/024-extension-card-do-iron-em-toda-skill/)
 - **security-audit-vendor** — fechada — [013](./specs/archive/013-feature-security-audit-vendor/)
 - **security-audit-record** — fechada — [014](./specs/archive/014-feature-security-audit-record/)
 - **security-audit-record-metadata** — fechada — [015](./specs/archive/015-extension-security-audit-record-metadata/)
@@ -31,7 +33,7 @@ Relatório da execução: [report.md](./specs/report.md)
 
 ## Specs ativas
 
-- [016 — pasta sem spec](./specs/016-extension-grill-ask-rounds/) — `extension/016-grill-ask-rounds`, sem `spec.md` e com `issues/` vazio: resto do arquivamento, fora do git. A spec fechada está em [archive/016](./specs/archive/016-extension-grill-ask-rounds/spec.md)
+- [024 — Toda skill que grava ou move um documento em `docs/` chama o card do Iron](./specs/024-extension-card-do-iron-em-toda-skill/spec.md) — `extension/024-card-do-iron-em-toda-skill`, especificado
 
 ## Specs arquivadas
 
