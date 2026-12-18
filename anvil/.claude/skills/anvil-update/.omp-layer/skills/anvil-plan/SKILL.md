@@ -27,6 +27,17 @@ de usuário. No diretório em que a sessão está, que é a raiz do projeto, rod
 bash ~/.omp/agent/skills/anvil-plan/stage.sh
 ```
 
+Se a spec desta conversa nasceu numa worktree da spec, porque o operador a
+escolheu na `anvil-to-spec`, a sessão continua no checkout principal, no branch
+base, e lá o script não acha a spec. Rode-o de dentro da worktree, com o caminho
+do campo `worktree` da saída do `new-spec.sh`, numa chamada só:
+
+```bash
+cd <worktree> && bash ~/.omp/agent/skills/anvil-plan/stage.sh
+```
+
+Toda chamada do script daqui em diante, inclusive a do fim, é essa.
+
 O script lê o branch e a pasta da spec e devolve as linhas `spec`, `next`,
 `reason` e `do`. A etapa não fica gravada em lugar nenhum. Ela sai do disco, pelo
 script, e desta conversa. A linha `do` diz o que fazer, e ela vale sobre o que
@@ -117,6 +128,12 @@ acabou. Mostre ao operador a linha `handoff` do script, que diz `/clear` e depoi
 `/skill:anvil-implement-spec` com a pasta da spec, sem executar nenhum dos dois. O
 `/clear` vem antes porque a `anvil-implement-spec` lê a spec e os tickets do disco,
 e esta conversa só ocuparia a janela de quem conduz a execução.
+
+Com a spec numa worktree, a linha `handoff` diz, no lugar do `/clear`, a pasta da
+worktree onde abrir uma sessão nova do omp para chamar a
+`anvil-implement-spec`. A implementação não cabe nesta sessão: o omp aplica os
+commits dos implementers no branch da pasta da sessão, e esta está no branch base.
+Mostre a linha como ela sai, sem abrir a sessão por conta própria.
 
 ## Nunca
 

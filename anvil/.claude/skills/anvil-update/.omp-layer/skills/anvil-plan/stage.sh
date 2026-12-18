@@ -10,6 +10,8 @@
 # next, reason com o motivo, do com o que a skill faz, e, no fim, a handoff. Toda
 # etapa que o disco aponta e retomada, e retomada se propoe, nunca se carrega: o
 # do diz isso ao modelo, porque na prosa o haiku carregou a etapa sem o sim.
+# Rodado numa worktree da spec, que nao o checkout principal, a handoff diz a
+# pasta dela, onde abrir a sessao da implementacao.
 #
 # Depois da linha branch sai a base: o branch base do projeto, o que o
 # resolve-git.sh do anvil-docs da (ADR-0015), para quem compara o branch atual com
@@ -128,7 +130,14 @@ done
 if [ -f "$dir/spec.md" ]; then
     if [ "$tickets" -gt 0 ]; then
         emit end "a spec.md existe e há $tickets ticket(s) de implementação em issues/"
-        echo "handoff: /clear, e depois /skill:anvil-implement-spec $dir"
+        # Numa worktree da spec, o checkout principal, a primeira worktree da
+        # lista, e outro: a implementacao pede uma sessao aberta nesta pasta.
+        main="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
+        if [ "$(cd "$main" 2>/dev/null && pwd -P)" != "$(pwd -P)" ]; then
+            echo "handoff: abra uma sessão nova do omp em $root, e nela /skill:anvil-implement-spec $dir"
+        else
+            echo "handoff: /clear, e depois /skill:anvil-implement-spec $dir"
+        fi
     else
         emit anvil-to-tickets "a spec.md existe e não há ticket de implementação"
     fi
