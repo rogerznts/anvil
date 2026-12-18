@@ -133,6 +133,17 @@ texto extraído para `docs/discovery/<nome>.md`, que abre com uma linha dizendo 
 onde veio. Daí em diante, leia e cite a cópia em `docs/discovery/`, e nunca o
 caminho de fora. Nenhuma pergunta nem decisão do grill sai do anexo antes disso.
 
+Logo depois de gravar cada cópia, rode da raiz do projeto o script do card do Iron
+com o caminho dela:
+
+```bash
+bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/discovery/<arquivo>
+```
+
+Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe o piloto.
+Cada linha que ele imprimir vai para a sua mensagem final ao operador; sem linha
+impressa, a mensagem não menciona o card, o Iron nem o script.
+
 ### O grill
 
 Carregue o `anvil-grill` com o pedido e, havendo, o roteiro que já existe. Siga a
@@ -215,6 +226,18 @@ estava limpa na largada, então tudo o que está fora de commit veio da entrada.
 git add -A
 git commit -m "docs(roadmap): record the roadmap confirmed by the operator"
 ```
+
+Feito o commit, rode da raiz do projeto o script do card do Iron com o roteiro:
+
+```bash
+bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/roadmap.md
+```
+
+Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe o piloto.
+A linha que ele imprimir vai para a sua mensagem final ao operador; sem linha
+impressa, a mensagem não menciona o card, o Iron nem o script. A linha `Spec:`
+que a corrente acrescenta depois é edição do roteiro que já existe, e não chama
+o script.
 
 Se a entrada não mudou nenhum arquivo, não há o que commitar: o roteiro
 confirmado já está no branch base. Anote o commit dele com
@@ -736,6 +759,12 @@ git add docs/specs/<pasta>/discovery/<arquivo>
 git commit -m "docs(spec): record the research on <the round 2 P1 | the verification | ticket NN> of spec <number>"
 ```
 
+O passo do card do `anvil-research` vale também quando é você quem grava o
+arquivo: uma vez por arquivo, rode da raiz do projeto
+`bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/<pasta>/discovery/<arquivo>`.
+A linha que ele imprimir vai para a sua mensagem final ao operador; sem linha
+impressa, a mensagem não menciona o card, o Iron nem o script.
+
 #### Decidir a rodada
 
 Leia a `## Conclusão`. A rodada a mais só abre com as quatro condições, conferidas
@@ -830,6 +859,18 @@ execução substitui o da anterior, que fica no git. Commite só ele:
 git add docs/specs/report.md
 git commit -m "docs(report): record <nome da entrada> in the autopilot report"
 ```
+
+Depois de cada commit do relatório, rode da raiz do projeto o script do card do
+Iron com ele:
+
+```bash
+bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/specs/report.md
+```
+
+Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe o piloto.
+A linha que ele imprimir vai para a sua mensagem final ao operador, e não para o
+`report.md`; sem linha impressa, a mensagem não menciona o card, o Iron nem o
+script.
 
 O relatório tem esta forma, com uma seção de segundo nível por entrada tocada na
 execução, na ordem, e as seções sem conteúdo ficam com "nenhum":

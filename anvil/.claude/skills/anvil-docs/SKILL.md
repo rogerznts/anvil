@@ -186,7 +186,18 @@ confira o gatilho do `adopt`, em [Verbos](#verbos). Com gatilho, **pare e use
    `specs/archive/` e `agents/`. **Nunca sobrescrever** uma que já existe.
    `prd/`, `ui/`, `qa/`, `security/`, `project/`, `layouts/` e as seis
    corporativas não nascem agora — nascem quando alguém escrever neles.
-2. Cada pasta criada recebe um `README.md` curto dizendo quem escreve ali.
+2. Cada pasta criada recebe um `README.md` curto dizendo quem escreve ali. Logo
+   depois de criar cada um, rode da raiz do projeto o script do card do Iron com
+   o caminho dele:
+
+   ```bash
+   bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <pasta>/README.md
+   ```
+
+   Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe o
+   `scaffold`. Cada linha que ele imprimir vai para o relatório final; sem linha
+   impressa, o relatório não menciona o card, o Iron nem o script. Os perfis de
+   `docs/agents/` e o `docs/index.md` dos passos seguintes não chamam o script.
 3. Chamar o `anvil-setup` para escrever `docs/agents/issue-tracker.md` a partir
    do perfil em [templates/issue-tracker-anvil.md](templates/issue-tracker-anvil.md).
    É esse arquivo que faz as skills de fluxo publicarem em `docs/specs/` sem
