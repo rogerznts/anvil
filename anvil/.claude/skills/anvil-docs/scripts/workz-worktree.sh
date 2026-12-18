@@ -18,9 +18,11 @@
 # `create`:
 #   - o nome vem de `name`, depois `branch`, depois o nome-base de
 #     `worktree_path`, reduzido a [A-Za-z0-9._-] — o resto vira `-`;
-#   - branch `worktree-<nome>` a partir do HEAD do checkout principal, no caminho
-#     `<pai do repo>/<repo>--worktree-<nome>`, o mesmo que o `workz done` deduz do
-#     branch. Outro caminho e o `remove` não acharia o worktree;
+#   - branch `worktree-<nome>` a partir do commit atual do worktree de onde o
+#     gancho é chamado — a worktree da spec, ou o checkout principal —, no caminho
+#     `<pai do repo>/<repo>--worktree-<nome>`, ancorado no checkout principal, o
+#     mesmo que o `workz done` deduz do branch. Outro caminho e o `remove` não
+#     acharia o worktree;
 #   - roda o `provisionar:` dentro do worktree. Falhou, desfaz worktree e branch;
 #   - nome que já tem worktree é reusado: devolve o mesmo caminho, sem rodar nada.
 #
@@ -96,7 +98,7 @@ workz_done() {
 }
 
 criar() {
-    local nome slug raiz regra provisionar branch wt
+    local nome slug raiz regra provisionar branch wt origem
     exige_python
     nome="$(campo_json create)" ||
         falha "JSON do WorktreeCreate sem name, branch nem worktree_path no stdin."
@@ -129,7 +131,11 @@ criar() {
     git -C "$raiz" show-ref --verify --quiet "refs/heads/$branch" &&
         falha "o branch $branch ja existe sem worktree. Apague-o (git branch -D $branch) ou use outro nome."
 
-    git -C "$raiz" worktree add -b "$branch" "$wt" HEAD ||
+    # O commit de onde o gancho é chamado: numa worktree da spec, o worktree do
+    # implementer nasce com a spec e o trabalho já integrado nela.
+    origem="$(git rev-parse --verify 'HEAD^{commit}')" ||
+        falha "o diretorio atual nao tem commit para o worktree partir."
+    git -C "$raiz" worktree add -b "$branch" "$wt" "$origem" ||
         falha "git worktree add falhou para $wt."
 
     if ! (cd "$wt" && sh -c "$provisionar" </dev/null); then
