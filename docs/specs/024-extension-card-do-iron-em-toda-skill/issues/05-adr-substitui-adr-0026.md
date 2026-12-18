@@ -4,7 +4,7 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] O ADR novo existe em `docs/architecture/adr/`, no formato dos ADRs do repositório, com contexto, decisão, alternativas descartadas e consequências
 - [ ] O ADR-0026 diz que está substituído na parte do card pelo ADR novo, e que a parte da `minimal-spec` continua valendo
