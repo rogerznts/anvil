@@ -6,7 +6,7 @@ A spec 019 — as skills do anvil criam o card do Iron, e o poteto abre ticket o
 spec mínima — fez o anvil chamar o `iron-card.sh` depois de gravar um documento.
 Nas skills autorais, o passo ficou no texto delas; nas vendorizadas, ficou só na
 diretiva "Card do Iron", e a chamada passou a depender de a sessão lembrar dela.
-O [ADR-0026](../../architecture/adr/adr-0026-card-do-iron-sai-por-diretiva.md) —
+O [ADR-0026](../../../architecture/adr/adr-0026-card-do-iron-sai-por-diretiva.md) —
 o card do Iron sai por diretiva, e as skills vendorizadas não mudam — registrou
 esse custo como "contra". Esta spec o paga: a chamada passa a morar no texto de
 toda skill que grava ou move um documento em `docs/`, e uma checagem no comando
@@ -160,8 +160,8 @@ vê diferença: sem `.iron/`, o script não faz nada e não diz nada.
 ## Further Notes
 
 - **Origem.** A entrada `card-do-iron-em-toda-skill` do `docs/specs/roadmap.md`, que não tem documento de Discovery próprio; a
-  [spec 019](../archive/019-feature-card-do-iron-nas-skills/spec.md) — as skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima —;
-  e o [ADR-0026](../../architecture/adr/adr-0026-card-do-iron-sai-por-diretiva.md), cuja consequência "contra" é o problema desta spec.
+  [spec 019](../019-feature-card-do-iron-nas-skills/spec.md) — as skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima —;
+  e o [ADR-0026](../../../architecture/adr/adr-0026-card-do-iron-sai-por-diretiva.md), cuja consequência "contra" é o problema desta spec.
 - **Contradiz o ADR-0026, de propósito.** O ADR-0026 descartou "uma regra de catálogo por skill vendorizada, que cole a chamada no arquivo", porque daria delta permanente por um passo que a diretiva cobria. A entrada do roteiro pede a chamada "sem depender da sessão lembrar", e a diretiva depende. O delta é de um parágrafo por skill, e a checagem acusa a perda dele num merge com o upstream.
 - **"Rodada no CI do anvil".** O anvil não tem `.github/` nem outro CI hospedado. O lugar que roda em todo commit e merge é o comando de verificação do `.claude/rules/anvil.md`, executado pelo `gate.sh` e pela guarda de merge. A spec o lê como o CI da entrada.
 - **Quando o card aparece.** O script do Iron só existe depois de o Iron abrir ao menos uma vez na máquina, com `node` no PATH. Antes disso, o Importar do Iron cobre, como na spec 019.
