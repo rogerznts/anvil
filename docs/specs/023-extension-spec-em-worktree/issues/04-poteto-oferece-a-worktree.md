@@ -7,7 +7,7 @@ subagentes trabalham na pasta da sessão.
 
 **Blocked by:** 01, 03
 
-**Status:** claimed
+**Status:** resolved
 
 - [x] Na spec mínima, a `anvil-poteto` faz a pergunta do perfil de tracker
 - [x] Escolhida a worktree, a spec mínima e o ticket nascem e são commitados na worktree, e a poteto para com o handoff para a pasta, sem implementar nesta sessão
