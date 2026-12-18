@@ -238,7 +238,8 @@ do review da spec.
   (Standards). O `.claude/rules/project.md` repete o bloco do comando de
   verificação do `.claude/rules/anvil.md`, em vez de apontar para ele. Enquanto
   ninguém mexer, mudar o comando pede duas edições, e o `gate.sh` só lê a do
-  `anvil.md`.
+  `anvil.md`. Resolvido pela spec 023, que trocou a cópia por um ponteiro; o
+  merge da `main` no branch da 024 manteve o ponteiro.
 - **A43 · a linha `repointed` do archive não chegou ao chat.** Rodada 1, P3
   (Spec). Na prova 4 do ticket 06, a sessão rodou o `iron-card.sh` com o
   `spec.md` arquivado e o card foi reapontado, mas o texto final foi só a cauda

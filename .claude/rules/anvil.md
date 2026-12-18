@@ -8,13 +8,15 @@ pt-BR.
 
 A verificação é a conferência do payload, os testes `node --test` dos scripts
 do `anvil-docs`, hoje os do script do card do Iron, `iron-card.sh`, do gate,
-`gate.sh`, e da guarda de merge, `guard-spec-merge.sh`, e dos scripts do
+`gate.sh`, da guarda de merge, `guard-spec-merge.sh`, do validador,
+`validate.sh`, e do gancho de worktree do implementer, `workz-worktree.sh`, o
+do script de spec nova do `anvil-to-spec`, `new-spec.sh`, os dos scripts do
 `anvil-sync`, hoje o da checagem do card do Iron, `iron-card-check.py`, e a
 própria checagem do card do Iron sobre as skills do payload:
 
 ```bash
 bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify &&
-node --test anvil/.claude/skills/anvil-docs/scripts/*.test.cjs &&
+node --test anvil/.claude/skills/anvil-docs/scripts/*.test.cjs anvil/.claude/skills/anvil-to-spec/scripts/*.test.cjs &&
 node --test .claude/skills/anvil-sync/scripts/*.test.cjs &&
 python3 .claude/skills/anvil-sync/scripts/iron-card-check.py
 ```

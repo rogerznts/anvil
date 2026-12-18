@@ -1,6 +1,6 @@
 ---
 name: anvil-auto
-description: Piloto automático do anvil no omp. Recusa a largada indevida, conduz o grill sobre o plano inteiro de várias specs, escreve o roteiro em docs/specs/roadmap.md e o commita no branch base com o único sim do operador. Depois, sem pausa, leva cada entrada do roteiro da spec ao fechamento, por merge local ou PR. A spec que não fecha fica aberta no branch dela, e a corrente segue pelo que não depende dela, com relatório em docs/specs/report.md. Chamado no branch de uma spec aberta do roteiro, retoma a spec e segue a corrente.
+description: Piloto automático do anvil no omp. Recusa a largada indevida, conduz o grill sobre o plano inteiro de várias specs, escreve o roteiro em docs/specs/roadmap.md e o commita no branch base com o único sim do operador, que diz também se as specs nascem em worktrees. Depois, sem pausa, leva cada entrada do roteiro da spec ao fechamento, por merge local ou PR; com worktrees, cada spec para antes do despacho, com a pasta no relatório. A spec que não fecha fica aberta no branch dela, e a corrente segue pelo que não depende dela, com relatório em docs/specs/report.md. Chamado no branch de uma spec aberta do roteiro, retoma a spec e segue a corrente; numa worktree da spec, fecha só ela e termina.
 argument-hint: "o pedido, que vai para o grill"
 disable-model-invocation: true
 ---
@@ -14,8 +14,16 @@ escrito é o único sim da execução. Depois do sim, você conduz a **corrente*
 pausa: cada entrada do roteiro vira uma spec, que vai da spec ao fechamento. A spec
 que não fecha sozinha fica aberta no branch dela, e a corrente segue pelas entradas
 que não dependem dela. A execução termina oferecendo um grill novo. Chamado no
-branch de uma spec aberta, você retoma a spec e depois segue a corrente. Carregar
-uma skill é lê-la com o `read` em `skill://<nome>` e segui-la.
+branch de uma spec aberta, você retoma a spec e depois segue a corrente.
+
+Junto do sim, o operador diz onde as specs da corrente nascem: cada uma na sua
+**worktree da spec**, a recomendada, com o **checkout principal** no branch base,
+ou no checkout atual, como descrito acima. Com worktree, a spec nasce na worktree,
+recebe a spec e os tickets e para antes do despacho, com a pasta no relatório:
+implementar pede uma sessão aberta na pasta, porque o omp aplica os commits dos
+implementers isolados no branch da pasta da sessão. A sessão aberta na worktree
+chama o piloto, que retoma a spec, fecha só ela e termina. Carregar uma skill é
+lê-la com o `read` em `skill://<nome>` e segui-la.
 
 O argumento, se veio, é o pedido.
 
@@ -35,7 +43,8 @@ escreva, não commite e não se ofereça para fazer o trabalho por conta própri
 
    Com `next: refused`, a recusa é a linha `reason`, copiada como está: é o mesmo
    texto da `anvil-plan`. Senão, guarde as linhas `branch`, `base`,
-   `base_refusal`, `spec` e `next` para o passo 4.
+   `base_refusal`, `spec` e `next` para o passo 4, e a linha `principal`, que só
+   sai numa worktree da spec, para a "Retomada numa worktree".
 
 2. **Árvore limpa.** Rode `git status --porcelain`. Com qualquer linha na saída,
    recuse: o piloto commita no branch base, e o que está fora de commit entraria
@@ -212,13 +221,24 @@ Depois de escrever, rode o `roadmap.sh` de novo e confira, na ordem:
 ### Mostrar e confirmar
 
 Só o roteiro que passou nas duas conferências é mostrado. Leia o arquivo do disco e
-mostre-o inteiro, como está escrito, e termine a vez perguntando se este é o
-roteiro que o piloto vai executar. A pergunta é a última coisa da vez. A resposta
-decide:
+mostre-o inteiro, como está escrito, e termine a vez com duas perguntas juntas: se
+este é o roteiro que o piloto vai executar e onde as specs dele nascem. As opções
+da segunda, na ordem, são:
 
-- sim: siga para a seção seguinte;
+- **cada uma numa worktree da spec**, a recomendada, como no perfil de tracker:
+  cada spec recebe a spec e os tickets na sua worktree e para antes do despacho,
+  com a pasta no relatório; a implementação e o fechamento de cada uma são de uma
+  sessão aberta na pasta dela, que chama o piloto de novo;
+- **no checkout atual**: cada spec vai da spec ao fechamento nesta execução, como o
+  piloto faz sem worktree.
+
+As perguntas são a última coisa da vez. A resposta decide:
+
+- sim: siga para a seção seguinte. A resposta sobre onde as specs nascem vale para
+  a execução inteira; um sim que não a diz vale como a recomendada, cada uma numa
+  worktree da spec;
 - uma correção ou uma pergunta: responda e volte ao grill no ponto que ela abriu.
-  Depois, escreva, valide e mostre de novo, com a mesma pergunta;
+  Depois, escreva, valide e mostre de novo, com as mesmas perguntas;
 - não, sem correção: pare sem commitar. O que foi escrito fica na árvore, e o
   destino dele é escolha do operador.
 
@@ -244,8 +264,9 @@ existe, e não chama o script.
 
 Se a entrada não mudou nenhum arquivo, não há o que commitar: o roteiro
 confirmado já está no branch base. Anote o commit dele com
-`git rev-parse --short HEAD`, para o relatório, e siga para a corrente na mesma
-vez, sem esperar resposta.
+`git rev-parse --short HEAD`, para o relatório, e anote também onde as specs
+nascem, que o cabeçalho do relatório registra. Siga para a corrente na mesma vez,
+sem esperar resposta.
 
 ## Retomada
 
@@ -280,6 +301,40 @@ branch ficam como estão. Daí em diante, a spec segue os passos da corrente com
 qualquer outra, até fechar ou parar, e o relatório dela é o primeiro desta
 execução. Depois, o laço volta ao passo 1, no branch base.
 
+### Retomada numa worktree
+
+A sessão está numa worktree da spec quando o `stage.sh` da largada deu a linha
+`principal`: o script a dá só fora do checkout principal, e o caminho dela é o
+`<principal>` daqui em diante.
+Numa worktree, a retomada conduz só esta spec, e muda em três pontos:
+
+1. **O branch base fica no checkout principal.** O `git checkout <base>` falha
+   numa worktree, porque o branch base está no checkout principal. Nenhum passo
+   desta execução troca de branch: o que vai ao branch base, o merge local e o
+   relatório, roda no checkout principal por `git -C <principal>`, como dizem
+   "Merge local" e "Relatório". O PR segue como sem worktree, da própria
+   worktree.
+2. **O checkout principal pronto.** Antes de cada escrita nele, e uma vez antes do
+   archive, confira que ele está no branch base e sem nada fora de commit:
+
+   ```bash
+   git -C <principal> branch --show-current
+   git -C <principal> status --porcelain
+   ```
+
+   Pronto é a primeira saída igual a `<base>` e a segunda vazia. Antes do archive,
+   sem ele pronto, a spec não fecha nesta vez: não faça o archive, e termine a vez
+   dizendo ao operador que o checkout principal precisa estar no branch base, sem
+   nada fora de commit, e que ele chama o piloto de novo nesta pasta, que retoma
+   do review. Antes do merge local ou do relatório, sem ele pronto, a execução
+   para, como diz "Fora do caminho feliz". Em nenhum caso mexa no checkout
+   principal para aprontá-lo: ele é do operador.
+3. **A execução termina na spec.** Fechada ou parada a spec, e gravado o
+   relatório, não volte ao passo 1: termine a vez como diz "O fim", na retomada
+   numa worktree. O `roadmap.md` da worktree é o do corte do branch, sem o `Spec:`
+   das specs abertas depois, e o `next` do `roadmap.sh` rodado nela não vale. A
+   corrente segue quando o operador chama o piloto de novo no checkout principal.
+
 ## Corrente
 
 Do sim, ou da largada de uma retomada, até o fim, conduza sem pausa: não pergunte
@@ -312,7 +367,9 @@ O laço, a partir do branch base:
 8. Escreva o relatório no branch base, commite e volte ao passo 1.
 
 A spec que não chega ao fim do passo 7 fica parada no branch dela, como diz
-"Parada", e o laço segue do passo 8. Só o `roadmap.sh` escolhe a próxima entrada:
+"Parada", e o laço segue do passo 8. Com worktree, toda spec para depois do passo
+4, antes do despacho, como diz "Parada", e o laço segue do passo 8: os passos 5 a
+7 são da sessão aberta na worktree dela. Só o `roadmap.sh` escolhe a próxima entrada:
 uma entrada que depende, direta ou indiretamente, de outra que não está `closed`
 nunca sai no `next`, e você não a começa por conta própria. Os poucos passos que
 param a execução inteira estão em "Fora do caminho feliz".
@@ -341,7 +398,8 @@ são do operador, e só um grill novo os altera.
 ### Abrir a spec
 
 No branch base, rode o script de spec nova, da instalação de usuário, com o
-`Tipo:` e o nome da entrada:
+`Tipo:` e o nome da entrada. Com worktree, siga "Com worktree", abaixo, no lugar
+dos passos desta seção:
 
 ```bash
 bash ~/.claude/skills/anvil-to-spec/scripts/new-spec.sh --type <Tipo> --short-name <nome> --json
@@ -367,6 +425,38 @@ Então, nesta ordem, cada passo depois do anterior, nunca em chamadas paralelas:
    commit próprio, então o `-B` só o avança. Assim o `Spec:` está no branch base
    antes de qualquer commit da spec, e o branch o contém.
 
+#### Com worktree
+
+Rode o mesmo script com `--worktree`:
+
+```bash
+bash ~/.claude/skills/anvil-to-spec/scripts/new-spec.sh --type <Tipo> --short-name <nome> --worktree --json
+```
+
+Ele cria o branch da spec numa worktree nova, saída do branch base, e deixa o
+checkout principal no branch base. Além do `number` e do `branch`, o JSON dá o
+caminho absoluto da worktree, em `worktree`: é o `<worktree>` daqui em diante, e
+vale para esta spec. O script que falha, inclusive pelo `provisionar:` do projeto,
+é o `new-spec.sh` que falha de "Fora do caminho feliz": a execução para, e a spec
+não nasce no checkout atual por conta própria. Então, nesta ordem, cada passo
+depois do anterior, nunca em chamadas paralelas:
+
+1. No `roadmap.md` do checkout principal, acrescente a linha `Spec: <number>` à
+   seção da entrada, como no passo 2 acima.
+2. Commite só o roteiro no branch base e leve o branch da worktree até esse
+   commit, num comando só:
+
+   ```bash
+   git add docs/specs/roadmap.md && git commit -m "docs(roadmap): record spec <number> for <nome>" && git -C <worktree> checkout -B <branch> <base>
+   ```
+
+   O número só existe depois do script, então a worktree nasce antes do `Spec:`.
+   O branch dela ainda não tem commit próprio, e o `-B` só o avança até o commit
+   do roteiro, sem tocar na pasta da spec nem no registro do grill que o script
+   levou, que estão fora de commit. Assim a worktree parte do branch base já com o
+   `Spec:`, antes de qualquer commit da spec, e o checkout principal não troca de
+   branch.
+
 ### Spec e tickets
 
 No branch da spec, carregue o `anvil-to-spec` com a entrada do roteiro como
@@ -386,6 +476,20 @@ git commit -m "docs(spec): add spec <number>"
 Depois carregue o `anvil-to-tickets` sobre a spec, com o `Pronto quando:` como
 critério de aceite de algum ticket, e commite os tickets do mesmo jeito, com
 `docs(spec): add the tickets of spec <number>`.
+
+Com worktree, a sessão continua no checkout principal, no branch base, e a spec
+mora na worktree. A pasta da spec é `<worktree>/<spec_dir do JSON>`: as duas
+skills escrevem nela, por caminho absoluto, sem rodar o `new-spec.sh` de novo e
+sem a pergunta de onde a spec nasce, porque ela já nasceu. Os commits saem de
+dentro da worktree, nunca do checkout principal:
+
+```bash
+git -C <worktree> add -A
+git -C <worktree> commit -m "docs(spec): add spec <number>"
+```
+
+E os tickets, do mesmo jeito, com `docs(spec): add the tickets of spec <number>`.
+Com os tickets commitados, a spec para antes do despacho, como diz "Parada".
 
 As duas skills param para perguntar ao operador, como na checagem dos seams do
 `anvil-to-spec` e na da granularidade do `anvil-to-tickets`. Na corrente, quem
@@ -482,7 +586,8 @@ a spec fica parada, como diz "Parada".
 ### Fechamento
 
 Com `PASS`, no branch da spec, carregue o `anvil-docs` no verbo `archive` e
-commite o que ele moveu e escreveu:
+commite o que ele moveu e escreveu. Na retomada numa worktree, confira antes o
+checkout principal, como diz "Retomada numa worktree":
 
 ```bash
 git add -A
@@ -494,7 +599,8 @@ local, logo depois do commit do archive; no PR, depois do push da linha `PR:`.
 Rode `git status --porcelain`. Com qualquer linha na saída, a execução para, como
 diz "Fora do caminho feliz", com os arquivos no motivo: não volte ao branch base,
 não faça o merge e não mexa nesses arquivos. O que o archive ou o `anvil-open-pr`
-deixou fora de commit iria para o branch base com você.
+deixou fora de commit iria para o branch base com você. Numa worktree não há volta
+ao branch base, e a árvore conferida nos mesmos pontos é a da worktree.
 
 O fechamento segue as rules e o forge do projeto. Rode o resolvedor, da instalação
 de usuário, o mesmo que deu o branch base na largada:
@@ -527,6 +633,15 @@ para o branch base, como `git pull`, `git rebase`, `git reset` ou
 `git cherry-pick`, e nada de `--no-verify`.
 
 #### Merge local
+
+Na retomada numa worktree, todo comando desta seção, inclusive os de "Conferir o
+merge", roda no checkout principal: o `git checkout <base>` não roda, porque o
+checkout principal já está no branch base, conferido antes do merge, e cada outro
+comando `git` leva o `-C <principal>`, como `git -C <principal> merge --no-ff
+--no-edit <branch>`. O script do comando de verificação roda da raiz do
+repositório em que é chamado, então a conferência o chama de lá:
+`(cd <principal> && bash ~/.omp/agent/skills/anvil-auto/verification.sh run)`, e
+o mesmo para o `check`. O índice em conflito é o `<principal>/docs/index.md`.
 
 Com a árvore limpa, vá ao branch base e confira se ele tem commits que o branch
 da spec não tem:
@@ -664,7 +779,7 @@ Não faça o merge, nem o do PR nem um local: a revisão do PR é do operador. A
 entrada fica `stopped` até o merge do PR, e as que dependem dela esperam. Confira a
 árvore, como diz "Fechamento", e, limpa, volte ao branch base com
 `git checkout <base>` e siga para o relatório, com o PR em "o que ainda espera
-decisão".
+decisão". Numa worktree, siga para o relatório sem trocar de branch.
 
 ### Contradição com o roteiro
 
@@ -695,7 +810,8 @@ entrada:
   git commit -m "docs(spec): stop spec <number> at a draft"
   ```
 
-  Sem nada novo na pasta, não há o que commitar.
+  Com worktree, o mesmo commit sai de dentro dela, com `git -C <worktree>` nos
+  dois comandos. Sem nada novo na pasta, não há o que commitar.
 
 ### Pesquisa antes de travar
 
@@ -833,7 +949,9 @@ aqui a spec que:
   base: o forge que o resolvedor recusa, a recusa do resolvedor com `--pr`, antes
   do push, a parada do `anvil-open-pr`, o merge bloqueado pela guarda, o merge
   abortado por conflito fora do `docs/index.md` ou pela conferência do merge, ou o
-  PR aberto, à espera do merge do operador.
+  PR aberto, à espera do merge do operador;
+- nasceu numa worktree, com worktree na resposta do sim, e tem a spec e os tickets
+  commitados nela: ela para antes do despacho.
 
 Depois disso, não faça archive nem merge dela e não mexa no que está commitado no
 branch. Confira com `git status --porcelain` que a árvore está
@@ -843,9 +961,18 @@ nele, e siga para o relatório. Guarde para ele o passo em que a spec parou, o
 motivo, como o P1 da última rodada do review, a saída do gate ou do comando de
 verificação, e a pergunta que a destrava.
 
+A spec que nasceu numa worktree para com o checkout principal no branch base, e a
+árvore conferida é a da worktree, com `git -C <worktree> status --porcelain`: não
+há volta ao branch base. Na parada antes do despacho, guarde para o relatório a
+pasta da worktree e o handoff: abrir uma sessão do omp nessa pasta e chamar o
+`/skill:anvil-auto`, que retoma a spec, a implementa, fecha só ela e termina. Na
+retomada numa worktree, a sessão já está na worktree, e não há volta ao branch
+base.
+
 Na volta ao passo 1, o `roadmap.sh` dá a entrada como `stopped` ou `open`, e
 nenhuma entrada que depende dela entra no frontier: a corrente segue pelas que não
-dependem.
+dependem. A spec parada antes do despacho, numa worktree, sai como `open`, com
+ticket a despachar.
 
 ### Relatório
 
@@ -861,6 +988,15 @@ git add docs/specs/report.md
 git commit -m "docs(report): record <nome da entrada> in the autopilot report"
 ```
 
+Na retomada numa worktree, o relatório é o do checkout principal,
+`<principal>/docs/specs/report.md`, escrito por caminho absoluto depois de
+conferido o checkout principal, como diz "Retomada numa worktree", e commitado
+nele com `git -C <principal>` nos dois comandos acima. Ele não substitui o
+relatório que já está lá, que guarda as pastas das outras specs paradas em
+worktree: reescreva só a seção da entrada, o "Onde a corrente parou" e o "O que
+ainda espera decisão", e mantenha o resto como está. Sem relatório no checkout
+principal, escreva-o inteiro, como numa execução nova.
+
 Depois de cada commit do relatório, rode da raiz do projeto o script do card do
 Iron com ele:
 
@@ -875,11 +1011,13 @@ execução, na ordem, e as seções sem conteúdo ficam com "nenhum":
 # Relatório do piloto automático
 
 Roteiro: `docs/specs/roadmap.md`, <confirmado no commit <commit do sim> | execução retomada no branch <branch>, na etapa <next do stage.sh>>.
+Specs: <no checkout atual | cada uma na sua worktree, parada antes do despacho>.
 
 ## <nome da entrada> — spec <number>
 
-- Estado: <fechada, com merge local no `<base>` | PR aberto, <URL>, à espera do merge | parada no branch: <passo e motivo> | parada no branch, publicado em origin sem PR: <passo e motivo>>
+- Estado: <fechada, com merge local no `<base>` | PR aberto, <URL>, à espera do merge | parada no branch: <passo e motivo> | parada no branch, publicado em origin sem PR: <passo e motivo> | parada antes do despacho, na worktree>
 - Branch: `<branch>`
+- Worktree: <`<worktree>`; para implementar, abra uma sessão do omp nessa pasta e chame `/skill:anvil-auto`, que retoma a spec, fecha só ela e termina | nenhuma>
 
 ### Pausas respondidas pelo piloto
 
@@ -931,7 +1069,7 @@ exit: 0
 
 ## O que ainda espera decisão
 
-- <cada item como pergunta: o que destrava cada spec parada, cada PR aberto e cada contradição; a da parada técnica cita o arquivo da pesquisa e, havendo, o ticket; a do branch publicado em origin sem PR pergunta se o operador corrige o motivo e abre o PR ou apaga `origin/<branch>`>?
+- <cada item como pergunta: o que destrava cada spec parada, cada PR aberto e cada contradição; a da parada técnica cita o arquivo da pesquisa e, havendo, o ticket; a do branch publicado em origin sem PR pergunta se o operador corrige o motivo e abre o PR ou apaga `origin/<branch>`; a da spec parada antes do despacho, numa worktree, pergunta se o operador abre a sessão do omp na pasta dela e chama `/skill:anvil-auto`>?
 ````
 
 ## O fim
@@ -939,8 +1077,9 @@ exit: 0
 Com `next: none` no passo 1, a corrente terminou. Diga ao operador, pelo
 relatório: as specs que fecharam, cada uma com o branch e o merge no branch base;
 as que ficaram com PR aberto, com a URL; as que ficaram paradas, com o branch e o
-motivo; as entradas paradas antes de nascer; e o caminho do relatório e o commit
-dele.
+motivo; com worktree, as paradas antes do despacho, cada uma com a pasta da
+worktree e o handoff para ela; as entradas paradas antes de nascer; e o caminho do
+relatório e o commit dele.
 Termine a vez oferecendo um grill novo, com a lista de "o que ainda espera decisão"
 do relatório como pauta. A oferta é a última coisa da vez. Sem nenhuma entrada
 tocada nesta execução, não há relatório novo: diga que nenhuma entrada estava
@@ -949,15 +1088,26 @@ desbloqueada e ofereça o grill do mesmo jeito.
 Aceita a oferta, volte à entrada, no branch base, que edita o mesmo roteiro e
 começa uma execução nova. Recusada, pare.
 
+### Na retomada numa worktree
+
+A execução termina com o relatório da spec gravado no checkout principal, sem
+voltar ao passo 1 e sem oferecer grill. Diga ao operador como a spec terminou:
+fechada, com o merge local no branch base feito no checkout principal; com o PR
+aberto, com a URL; ou parada, com o motivo. Diga o caminho do relatório e o commit
+dele, e que a corrente segue quando ele chama o piloto de novo no checkout
+principal, `<principal>`. A worktree fica no disco: removê-la é escolha do
+operador. Essa é a última coisa da vez.
+
 ## Fora do caminho feliz
 
 Poucos passos param a execução inteira, porque depois deles o estado que a
 corrente leria não é confiável: uma recusa do `roadmap.sh`, o `new-spec.sh` que
-falha, caminho fora de commit quando a spec para ou fecha, e a volta ao branch
-base que não sai. Nesse caso, não faça archive nem merge, não contorne a guarda e
-não mexa no que ficou fora de commit. Termine a vez dizendo ao operador a
-entrada, o passo, o motivo, o branch em que a execução ficou e o que está
-commitado nele.
+falha, caminho fora de commit quando a spec para ou fecha, a volta ao branch
+base que não sai e, na retomada numa worktree, o checkout principal fora do branch
+base ou com algo fora de commit, antes do merge local ou do relatório. Nesse caso,
+não faça archive nem merge, não contorne a guarda e não mexa no que ficou fora de
+commit. Termine a vez dizendo ao operador a entrada, o passo, o motivo, o branch
+em que a execução ficou e o que está commitado nele.
 
 ## Nunca
 
@@ -990,7 +1140,13 @@ commitado nele.
   travar", quando a impossibilidade é afirmação de fato público.
 - Resolver conflito de merge fora do `docs/index.md`, ou fazer o merge de um PR.
 - Trocar de branch fora dos passos da corrente: a volta ao branch base depois do
-  `new-spec.sh`, o `git checkout -B` do branch recém-criado, a ida ao branch base
-  para o merge e a volta ao branch base depois de uma parada ou do PR aberto.
+  `new-spec.sh`, o `git checkout -B` do branch recém-criado, ou o
+  `git -C <worktree> checkout -B` dele, com worktree, a ida ao branch base para o
+  merge e a volta ao branch base depois de uma parada ou do PR aberto. Numa
+  worktree, nenhum desses passos troca o branch do checkout principal.
+- Com worktree, despachar implementers na sessão do checkout principal, ou
+  escrever e commitar a spec e os tickets fora da worktree da spec.
+- Na retomada numa worktree, seguir a corrente depois do fechamento da spec, ou
+  mexer no checkout principal para aprontá-lo.
 - Apagar o branch remoto, com `git push --delete` ou outro comando, nem o da spec
   parada com o branch publicado em `origin` sem PR.

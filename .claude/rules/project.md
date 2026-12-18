@@ -100,15 +100,8 @@ edita direto no payload.
 ## Como se verifica
 
 O repositório não é um pacote de código, e não existe `package.json`. A
-verificação, que roda antes de commitar, é o comando do
-`.claude/rules/anvil.md`:
-
-```bash
-bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify &&
-node --test anvil/.claude/skills/anvil-docs/scripts/*.test.cjs &&
-node --test .claude/skills/anvil-sync/scripts/*.test.cjs &&
-python3 .claude/skills/anvil-sync/scripts/iron-card-check.py
-```
+verificação, que roda antes de commitar, é o comando da seção
+`## Comando de verificação` do `.claude/rules/anvil.md`, que é o único lugar dele.
 
 Os cenários de infraestrutura — degit, corrida do `new-spec.sh`,
 `reset-install.sh`, guarda de merge, boot, adopt, scaffold, lock — são manuais e
