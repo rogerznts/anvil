@@ -1,5 +1,23 @@
 # Roteiro
 
+## spec-em-worktree
+
+Tipo: extension
+Depende de:
+
+Entra: o `anvil-to-spec`, ao criar o branch da spec pelo `new-spec.sh`, oferece sempre criá-lo numa worktree nova, pela convenção do workz quando o projeto tem `## Worktrees` no `.claude/rules/anvil.md`, deixando o checkout principal no branch base; a pessoa escolhe entre a worktree e o checkout atual.
+Fica de fora: mover para uma worktree uma spec que já existe; remover a worktree no fim da spec.
+Pronto quando: num projeto com `## Worktrees`, a pessoa escolhe a worktree, e a spec nasce no branch dela numa worktree provisionada, com o checkout principal ainda no branch base; escolhendo o checkout atual, o comportamento é o de hoje.
+
+## card-do-iron-em-toda-skill
+
+Tipo: extension
+Depende de:
+
+Entra: num projeto com `.iron/`, toda skill do anvil que grava ou move um documento em `docs/` chama o `iron-card.sh` com ele, sem depender da sessão lembrar: roteiro, spec, ticket, discovery, ADR, glossário, QA e o arquivamento; uma checagem que, a partir das skills, lista cada caminho que uma skill grava sem chamar o script, rodada no CI do anvil.
+Fica de fora: decidir quais documentos ganham card, que é do script do Iron; o Iron ler `issues/` como card.
+Pronto quando: a checagem sai 0 sobre as skills do anvil; num projeto do Iron, criar um discovery, uma spec, um ADR e mover uma spec para `archive/` deixam cada documento com o seu card apontando para o caminho certo.
+
 ## security-audit-vendor
 
 Tipo: feature
