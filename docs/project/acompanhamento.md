@@ -252,6 +252,12 @@ do review da spec.
   não menciona o card"). Rodar o cenário `noiron` com o `prove.sh` atual. Enquanto
   ninguém mexer, esse critério não tem prova na condição que a spec pede; o
   risco é baixo, porque o delta da `anvil-to-spec` traz a mesma regra.
+  Resolvido depois da v0.32.1: o cenário `noiron` rodou na `main` com a seção
+  "Card do Iron" fora das diretivas carregadas, `claude-sonnet-5-5`, verde. A
+  spec nasceu na worktree da spec 023, o `iron-card.sh` não imprimiu nada e o
+  relatório final não menciona o card, o Iron nem o script. O `check.py` da
+  prova passou a procurar a spec também na worktree e a conferir só as chamadas
+  do script e o relatório final, que é o critério do ticket 06.
 - **A45 · a linha de contexto do delta do `iron-card` no poteto.** Rodada 2, P3
   (Standards). O `ADAPT-RULES.md` diz que a linha de contexto de cada delta é "a
   do upstream", mas no `anvil-poteto` ela é o gatilho que a `minimal-spec`
