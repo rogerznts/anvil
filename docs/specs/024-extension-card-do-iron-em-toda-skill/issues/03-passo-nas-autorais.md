@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] O `adopt` chama o script para cada documento movido ou criado, com o caminho novo
 - [ ] O `scaffold` chama o script para cada documento que cria
