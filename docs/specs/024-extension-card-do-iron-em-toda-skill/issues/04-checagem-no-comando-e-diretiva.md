@@ -4,7 +4,7 @@
 
 **Blocked by:** 02, 03
 
-**Status:** claimed
+**Status:** resolved
 
 - [x] A checagem sobre as skills do payload sai `0`
 - [x] A checagem entra no comando de verificação do `.claude/rules/anvil.md`, com o custo medido no mesmo commit
