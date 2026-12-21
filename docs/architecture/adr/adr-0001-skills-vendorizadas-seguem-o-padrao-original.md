@@ -6,6 +6,7 @@
 - Exceção nomeada no [ADR-0021](./adr-0021-grill-pergunta-pela-ferramenta-do-harness.md): o formato da rodada do `anvil-grilling` muda no arquivo da skill, pela regra `ask-rounds`
 - Exceção nomeada no [ADR-0026](./adr-0026-card-do-iron-sai-por-diretiva.md): o `anvil-poteto` muda a primeira mensagem e o fechamento no arquivo da skill, pela regra `minimal-spec`
 - Exceção nomeada no [ADR-0027](./adr-0027-card-do-iron-sai-da-propria-skill.md): as sete skills vendorizadas que gravam um documento em `docs/` ganham, no ponto da gravação, a chamada do card do Iron, pela regra `iron-card`
+- Exceção nomeada no [ADR-0028](./adr-0028-motion-design-vendorizada-com-correcoes.md): o `anvil-motion-design` perde a divulgação do Creator MCP e ganha três correções, pelas regras `drop-promo` e `upstream-fix`
 
 ## Contexto
 

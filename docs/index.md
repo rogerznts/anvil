@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-18T10:00:00Z
+Last updated: 2026-12-21T22:35:14Z
 
 ## Visão geral
 
@@ -138,6 +138,8 @@ Relatório da execução: [report.md](./specs/report.md)
     — o card do Iron sai por uma diretiva e pela costura única do `iron-card.sh`; as skills vendorizadas não mudam, e só o poteto, que muda de fluxo, ganha a regra `minimal-spec`; exceção nomeada ao adr-0001; **revisto em parte pelo adr-0027**, na parte do card; a parte da `minimal-spec` continua valendo
   - [adr-0027](./architecture/adr/adr-0027-card-do-iron-sai-da-propria-skill.md)
     — o card do Iron sai da própria skill, no ponto da gravação, e a checagem `iron-card-check.py` guarda a chamada no comando de verificação; as vendorizadas ganham a regra `iron-card`, exceção nomeada ao adr-0001; revê em parte o adr-0026, na parte do card
+  - [adr-0028](./architecture/adr/adr-0028-motion-design-vendorizada-com-correcoes.md)
+    — a motion-design da LottieFiles entra vendorizada, sem o Creator MCP e com três correções, pelas regras `drop-promo` e `upstream-fix`, exceção nomeada ao adr-0001; o roteador manda para ela só movimento em interface existente; revê em parte o adr-0022
 
 ### Project
 

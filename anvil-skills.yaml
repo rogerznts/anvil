@@ -30,6 +30,9 @@ sources:
   cloudflare:
     submodule: references/security-audit-skill
     url: https://github.com/cloudflare/security-audit-skill.git
+  lottiefiles:
+    submodule: references/motion-design-skill
+    url: https://github.com/LottieFiles/motion-design-skill.git
 
 # state: vendored (já no payload, com pin) | planned (ainda não copiada)
 #
@@ -51,6 +54,11 @@ sources:
 #               com a spec mínima numa worktree, para com o handoff para a pasta
 #   iron-card   julgamento — a skill aplica, o script sinaliza; a skill chama o
 #               card do Iron no ponto em que grava o documento
+#   drop-promo  julgamento — a skill aplica, o script sinaliza; tira a divulgação
+#               de serviço hospedado do autor
+#   upstream-fix
+#               julgamento — a skill aplica, o script sinaliza; corrige falha do
+#               upstream nomeada, uma a uma, no ADAPT-RULES.md
 #   invocable   mecânica — o script aplica; tira a trava disable-model-invocation
 #
 # keep: arquivos do anvil DENTRO da skill vendorizada. O sync não os toca, não
@@ -175,6 +183,18 @@ skills:
   # testar a skill contra um baseline, e o README.md da pasta, a página de
   # instalação para humanos. O SKILL.md não carrega nenhum dos dois.
   - { name: anvil-ui-taste, source: taste, path: skills/taste-skill, pin: 952435f63acece7d2fcb4b4d3c1786c1c43603e0, state: vendored, adapt: [rename], strip: [evals, README.md] }
+
+  # ---- lottiefiles ---------------------------------------------------------
+  # Fora: o reference/export-and-render.md, que só divulga o Creator MCP, o
+  # serviço hospedado da LottieFiles (ADR-0028).
+  - name: anvil-motion-design
+    source: lottiefiles
+    path: skills/motion-design
+    pin: d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb
+    state: vendored
+    adapt: [rename, drop-promo, upstream-fix]
+    keep: [VENDOR.md]
+    strip: [reference/export-and-render.md]
 
   # ---- cloudflare ----------------------------------------------------------
   # A pasta inteira, testes e validadores inclusos (ADR-0019). O README.md e o

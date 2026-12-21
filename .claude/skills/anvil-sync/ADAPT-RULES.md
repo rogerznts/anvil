@@ -18,6 +18,8 @@ O catálogo é fechado de propósito. Regra nova exige entrada aqui e um motivo.
 | `iron-grill` | julgamento | você, lendo o arquivo |
 | `minimal-spec` | julgamento | você, lendo o arquivo |
 | `iron-card` | julgamento | você, lendo o arquivo |
+| `drop-promo` | julgamento | você, lendo o arquivo |
+| `upstream-fix` | julgamento | você, lendo o arquivo |
 | `keep` / `strip` | declarativa | o script, pelo manifesto |
 
 ---
@@ -596,6 +598,51 @@ sai da skill e do manifesto.
 
 ---
 
+## `drop-promo` — julgamento
+
+Só no `anvil-motion-design`. Tira a divulgação do Creator MCP, o serviço
+hospedado da LottieFiles: o `strip` deixa fora o `reference/export-and-render.md`,
+que só trata dele, e esta regra tira do `SKILL.md` o que aponta para esse arquivo.
+
+São dois trechos, e só eles: a seção "Rendered File Exports (Creator MCP)"
+inteira, com o `---` que a fecha, e a linha do `export-and-render.md` na "File
+Reference".
+
+**Por que existe.** A skill mandava sugerir a instalação de um servidor remoto do
+autor em todo projeto que usasse o anvil. E o `strip` sozinho não basta: sem o
+arquivo, os dois links do `SKILL.md` quebram, e o `verify` reprova.
+
+**Estreita.** Só sai texto que oferece serviço hospedado do autor. Menção a Lottie
+como formato ou biblioteca de animação fica. O `verify` acusa pelo link quebrado
+se um merge trouxer os trechos de volta. Num merge em que o upstream mexa neles, a
+versão do anvil ganha. Decidida no `adr-0028` — o anvil vendoriza a motion-design
+sem o Creator MCP e com três correções.
+
+---
+
+## `upstream-fix` — julgamento
+
+Só no `anvil-motion-design`. Corrige na cópia uma falha do upstream que o
+operador mandou corrigir. **Cada falha é listada aqui, com o texto que muda;** sem
+a entrada na lista, a correção não é adaptação e vale o "nunca" do fim deste
+arquivo.
+
+| Falha | Correção | Onde |
+|---|---|---|
+| O `SKILL.md` não traz a regra de `prefers-reduced-motion`, e o checklist a trata como HIGH | vira a regra 5 das CRITICAL, com link para o `context-adaptation.md`, e a falta dela sobe para CRITICAL no checklist | `SKILL.md`, `reference/quality-checklist.md` |
+| O stagger "Dramatic" vai até 600ms, e o limite geral é 500ms | `<600ms` vira `<500ms` | `SKILL.md`, `reference/timing-easing-tables.md` |
+| A camada ambient é obrigatória num arquivo e só MEDIUM noutro | a primary é a obrigatória, a falta da secondary é HIGH, e a ambient é opcional, só onde serve ao contexto | `SKILL.md`, `reference/quality-checklist.md`, `director/core-philosophy.md`, `director/decision-framework.md` |
+
+**Por que existe.** As três são contradições internas: o agente recebe duas ordens
+opostas conforme o arquivo que carrega, e a de acessibilidade só aparece se ele
+abrir um arquivo de apoio.
+
+**Estreita.** Nada além da tabela muda. Quando o upstream corrigir uma das falhas,
+a versão dele ganha, e a linha sai da tabela; vazia a tabela, a regra sai do
+manifesto. Decidida no mesmo `adr-0028`.
+
+---
+
 ## `keep` e `strip` — declarativas
 
 Vivem no manifesto, e o script obedece.
@@ -631,6 +678,7 @@ não haver dúvida no calor do momento:
   deliberado — o `SKILL.md` é a porta de entrada que evita carregar tudo.
 - **Uniformizar vocabulário** entre skills adotadas. `issues/` convivendo com
   outra palavra é o preço do merge limpo.
-- **Corrigir erro do upstream.** Reporte lá. A correção volta no próximo sync e
-  beneficia todo mundo; corrigir aqui cria divergência num arquivo que o autor vai
-  consertar de qualquer jeito. Registre no `VENDOR.md` para quem esbarrar.
+- **Corrigir erro do upstream**, fora da lista da `upstream-fix`. Reporte lá. A
+  correção volta no próximo sync e beneficia todo mundo; corrigir aqui cria
+  divergência num arquivo que o autor vai consertar de qualquer jeito. Registre no
+  `VENDOR.md` para quem esbarrar.

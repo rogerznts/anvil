@@ -2,6 +2,7 @@
 
 - Status: aceito
 - Data: 2026-11-04
+- Revisto em parte pelo [ADR-0028](./adr-0028-motion-design-vendorizada-com-correcoes.md): os métodos continuam dois, e o roteador ganha uma linha para o pedido que é só de movimento
 - Revê em parte o [ADR-0005](./adr-0005-ui-com-roteador.md): o roteador continua, e só escolhe entre `anvil-ui-hallmark` e `anvil-ui-taste`
 
 ## Contexto

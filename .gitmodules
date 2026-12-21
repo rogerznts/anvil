@@ -22,3 +22,6 @@
 [submodule "references/workz"]
 	path = references/workz
 	url = https://github.com/rohansx/workz
+[submodule "references/motion-design-skill"]
+	path = references/motion-design-skill
+	url = https://github.com/LottieFiles/motion-design-skill.git

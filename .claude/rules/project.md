@@ -82,11 +82,12 @@ do launcher atualiza os projetos sem tocar na fonte dev.
 A cópia no payload não é arquivo livre: tem pin e registro de adaptação. O
 catálogo é **fechado** — `rename`, `invocable`, `docs-remap`, `decursor`,
 `tracker-profile`, `verification-profile`, `ask-rounds`, `minimal-spec`,
-`iron-card`, `keep`, `strip`, `extra`. Mudança que não cabe em nenhuma dessas não
-deveria estar sendo feita.
+`iron-card`, `drop-promo`, `upstream-fix`, `keep`, `strip`, `extra`. Mudança que
+não cabe em nenhuma dessas não deveria estar sendo feita.
 
 Nunca são adaptação: traduzir, enxugar, uniformizar vocabulário entre skills,
-corrigir erro do upstream.
+corrigir erro do upstream fora da `upstream-fix`, que só cobre falha listada uma a
+uma no catálogo e decidida pelo operador.
 
 O julgamento está em `.claude/skills/anvil-sync/SKILL.md`, o catálogo em
 `ADAPT-RULES.md` ao lado dele, e o registro em `anvil-skills.yaml`. Não duplique

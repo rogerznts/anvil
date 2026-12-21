@@ -1,0 +1,9 @@
+{
+  "id": "adr-0028-motion-design-vendorizada-com-correcoes-0d06109c",
+  "title": "ADR-0028 — A motion-design da LottieFiles entra vendorizada, sem o Creator MCP e com três correções",
+  "category": "architecture",
+  "view": "document",
+  "path": "docs/architecture/adr/adr-0028-motion-design-vendorizada-com-correcoes.md",
+  "rank": "z9",
+  "created": "2026-12-21"
+}

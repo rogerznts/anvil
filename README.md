@@ -3,8 +3,8 @@
 Toolkit de skills para Claude Code. Sucede o [mosk](https://github.com/rogerznts/mosk),
 trocando agentes-como-persona por um conjunto curado de skills de terceiros.
 
-**O anvil não escreve as próprias skills de trabalho.** Ele curadoriza 38 skills
-de seis repositórios upstream, mantidos como submodules em `references/`, e as
+**O anvil não escreve as próprias skills de trabalho.** Ele curadoriza 42 skills
+de sete repositórios upstream, mantidos como submodules em `references/`, e as
 vendoriza com adaptação registrada num manifesto — de forma que continuem
 atualizáveis quando o upstream andar.
 
@@ -83,17 +83,17 @@ Isso é possível porque as skills do Matt Pocock não têm caminho fixo: elas l
 documental do anvil é um perfil de tracker** — ao lado de github, gitlab e local
 — e não um alvo de reescrita.
 
-O resultado, medido em 2026-11-24 com
+O resultado, medido em 2026-12-21 com
 `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh stats`:
 
 | | |
 |---|---|
-| skills `vendored` no manifesto | 38 entradas, as 38 skills curadas. 37 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
-| linhas dos arquivos que existem no pin e no payload | 284.024 |
-| **linhas nossas que diferem do upstream** | **213 — 0,07%** |
-| arquivos deixados de fora (`strip`) | 58 |
-| arquivos do anvil dentro de skill vendorizada (`keep`) | 5 arquivos · 458 linhas |
-| material trazido de fora da árvore da skill (`extra`) | 24 arquivos · 337 linhas · 1 nossa |
+| skills `vendored` no manifesto | 42 entradas, as 42 skills curadas. 41 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
+| linhas dos arquivos que existem no pin e no payload | 309.074 |
+| **linhas nossas que diferem do upstream** | **292 — 0,09%** |
+| arquivos deixados de fora (`strip`) | 57 |
+| arquivos do anvil dentro de skill vendorizada (`keep`) | 7 arquivos · 732 linhas |
+| material trazido de fora da árvore da skill (`extra`) | 25 arquivos · 369 linhas · 2 nossas |
 | arquivo sem par, fora da conta | 0 |
 
 *Linha nossa* é a que está no payload e não está na versão do pin. A definição
@@ -262,7 +262,9 @@ merge` passa sem mensagem. Num projeto anvil, ela lê a spec do projeto e chama 
 O `anvil-ui` é **roteador**: escolhe um método e só um, porque `hallmark` e
 `taste` são rivais — um entrega um tema como material, o outro parte do tipo de
 negócio e mede o site num navegador real. Tela de app fica com o hallmark. Quem parte de uma
-referência passa antes pelo `anvil-ui-study`, que entrega ao hallmark.
+referência passa antes pelo `anvil-ui-study`, que entrega ao hallmark. Quem só quer
+animar uma interface que já existe, fora de um build dos dois, vai para o
+`anvil-motion-design`.
 
 | skill | para quê | origem |
 |---|---|---|
@@ -270,6 +272,7 @@ referência passa antes pelo `anvil-ui-study`, que entrega ao hallmark.
 | `anvil-ui-hallmark` | página nova a partir de um tema sorteado de um catálogo de 50 e de uma forma entre 21 macroestruturas; escopo próprio de componente, com os oito estados; `redesign` e `audit` só quando nomeado | hallmark |
 | `anvil-ui-taste` | site de empresa no padrão de figma.com e x.ai: o tipo de negócio decide tudo, fotografia e produto reais, um momento por página e um gate de acabamento que confere tudo num navegador real. Pede Node 22+ e Chrome | taste |
 | `anvil-ui-study` | extrai o DNA de design de uma URL ou screenshot de referência, recusa cópia e template pago, e grava um `design.md` que o hallmark lê como sistema travado | autoral |
+| `anvil-motion-design` | movimento numa interface que já existe: duração, easing, coreografia e estados de feedback, para CSS, Framer Motion, GSAP, Lottie ou spring; nunca junto de um build do hallmark ou do taste | lottiefiles |
 | `anvil-cognitive-ux` | desenha, implementa, audita e valida a experiência de produto digital por cinco lentes de psicologia cognitiva — coerência, habituação, previsibilidade, tempo percebido e complexidade de decisão —, com gates de acessibilidade, integridade e desempenho e critério de aceite testável | autoral |
 
 ### Escrita e comunicação
@@ -454,10 +457,12 @@ ours   = anvil/.claude/skills/<nome>/<arquivo>
 
 O catálogo de adaptações é **fechado**: `rename`, `invocable`, `docs-remap`,
 `decursor`, `tracker-profile`, `verification-profile`, `ask-rounds`,
-`minimal-spec`, `iron-card`, `keep`/`strip`/`extra`. Se uma mudança não cabe em
-nenhuma, ela não deveria estar sendo feita.
+`minimal-spec`, `iron-card`, `drop-promo`, `upstream-fix`,
+`keep`/`strip`/`extra`. Se uma mudança não cabe em nenhuma, ela não deveria estar
+sendo feita.
 E há uma lista do que **nunca** é adaptação: traduzir, enxugar,
-uniformizar vocabulário entre skills, corrigir erro do upstream.
+uniformizar vocabulário entre skills, corrigir erro do upstream que a
+`upstream-fix` não liste.
 
 ### Desenvolver sem afetar os outros projetos
 
@@ -506,6 +511,7 @@ references/                   submodules — os pins são a base do merge
   taste/       Leonxlnx/taste-skill
   payload-skills/  payloadcms/skills
   security-audit-skill/  cloudflare/security-audit-skill
+  motion-design-skill/  LottieFiles/motion-design-skill
   mosk/        rogerznts/mosk (herança)
 anvil/                        o payload que a instalação de usuário copia
 docs/                         a documentação do próprio anvil
@@ -523,4 +529,5 @@ O trabalho está nos repositórios upstream. O anvil é curadoria.
 [Nutlope/hallmark](https://github.com/Nutlope/hallmark) ·
 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) ·
 [payloadcms/skills](https://github.com/payloadcms/skills) ·
-[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)
+[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) ·
+[LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill)
