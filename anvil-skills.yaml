@@ -36,6 +36,9 @@ sources:
   greensock:
     submodule: references/gsap-skills
     url: https://github.com/greensock/gsap-skills.git
+  bento:
+    submodule: references/bento
+    url: https://github.com/nyblnet/bento.git
 
 # state: vendored (já no payload, com pin) | planned (ainda não copiada)
 #
@@ -211,6 +214,12 @@ skills:
   - { name: anvil-gsap-react,        source: greensock, path: skills/gsap-react,        pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
   - { name: anvil-gsap-performance,  source: greensock, path: skills/gsap-performance,  pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
   - { name: anvil-gsap-frameworks,   source: greensock, path: skills/gsap-frameworks,   pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
+
+  # ---- bento ---------------------------------------------------------------
+  # A skill oficial de autoria de decks do Bento (ADR-0030). Só o rename: o deck
+  # é um .bento.html na pasta de trabalho, fora de docs/, e a description fica
+  # verbatim. O monorepo inteiro vem no submodule; só o path da skill é vendorizado.
+  - { name: anvil-slides, source: bento, path: plugins/bento-slides/skills/bento-slides, pin: 2fffc69df1bbd25415813eef452e0ec7d082498f, state: vendored, adapt: [rename], keep: [VENDOR.md] }
 
   # ---- cloudflare ----------------------------------------------------------
   # A pasta inteira, testes e validadores inclusos (ADR-0019). O README.md e o

@@ -28,3 +28,6 @@
 [submodule "references/gsap-skills"]
 	path = references/gsap-skills
 	url = https://github.com/greensock/gsap-skills.git
+[submodule "references/bento"]
+	path = references/bento
+	url = https://github.com/nyblnet/bento.git

@@ -142,6 +142,8 @@ Relatório da execução: [report.md](./specs/report.md)
     — a motion-design da LottieFiles entra vendorizada, sem o Creator MCP e com três correções, pelas regras `drop-promo` e `upstream-fix`, exceção nomeada ao adr-0001; o roteador manda para ela só movimento em interface existente; revê em parte o adr-0022
   - [adr-0029](./architecture/adr/adr-0029-gsap-skills-como-camada-de-codigo-do-motion.md)
     — as oito skills oficiais do GSAP entram como `anvil-gsap-*`, só com o `rename`, ao lado da motion-design: ela decide o movimento, elas escrevem o código quando a animação é em GSAP; complementa o adr-0028
+  - [adr-0030](./architecture/adr/adr-0030-slides-vendorizada-do-bento.md)
+    — a skill de apresentação é a `bento-slides` do próprio Bento, vendorizada como `anvil-slides` só com o `rename`; o deck é um `.bento.html` fora de `docs/`
 
 ### Project
 

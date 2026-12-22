@@ -1,0 +1,9 @@
+{
+  "id": "adr-0030-slides-vendorizada-do-bento-f788d8f0",
+  "title": "ADR-0030 — A skill de apresentação é a do Bento, vendorizada como `anvil-slides`",
+  "category": "architecture",
+  "view": "document",
+  "path": "docs/architecture/adr/adr-0030-slides-vendorizada-do-bento.md",
+  "rank": "zB",
+  "created": "2026-12-22"
+}

@@ -3,8 +3,8 @@
 Toolkit de skills para Claude Code. Sucede o [mosk](https://github.com/rogerznts/mosk),
 trocando agentes-como-persona por um conjunto curado de skills de terceiros.
 
-**O anvil não escreve as próprias skills de trabalho.** Ele curadoriza 50 skills
-de oito repositórios upstream, mantidos como submodules em `references/`, e as
+**O anvil não escreve as próprias skills de trabalho.** Ele curadoriza 51 skills
+de nove repositórios upstream, mantidos como submodules em `references/`, e as
 vendoriza com adaptação registrada num manifesto — de forma que continuem
 atualizáveis quando o upstream andar.
 
@@ -88,11 +88,11 @@ O resultado, medido em 2026-12-22 com
 
 | | |
 |---|---|
-| skills `vendored` no manifesto | 50 entradas, as 50 skills curadas. 49 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
-| linhas dos arquivos que existem no pin e no payload | 310.929 |
-| **linhas nossas que diferem do upstream** | **312 — 0,10%** |
+| skills `vendored` no manifesto | 51 entradas, as 51 skills curadas. 50 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
+| linhas dos arquivos que existem no pin e no payload | 311.080 |
+| **linhas nossas que diferem do upstream** | **313 — 0,10%** |
 | arquivos deixados de fora (`strip`) | 57 |
-| arquivos do anvil dentro de skill vendorizada (`keep`) | 7 arquivos · 732 linhas |
+| arquivos do anvil dentro de skill vendorizada (`keep`) | 8 arquivos · 792 linhas |
 | material trazido de fora da árvore da skill (`extra`) | 25 arquivos · 369 linhas · 2 nossas |
 | arquivo sem par, fora da conta | 0 |
 
@@ -289,6 +289,7 @@ animar uma interface que já existe, fora de um build dos dois, vai para o
 | `anvil-to-questionnaire` | vira o que você não sabe responder num questionário para outra pessoa | mattpocock |
 | `anvil-teach` | ensina um conceito, com aulas em HTML e registro de aprendizado | mattpocock |
 | `anvil-handoff` | compacta a sessão num documento para outro agente continuar | mattpocock |
+| `anvil-slides` | deck de apresentação num `.bento.html` de arquivo único: baixa o app de `bento.page` quando não há deck, mapeia o material para gráfico, tabela, morph e slide de estado, e confere cada slide aberto antes de dar por pronto | bento |
 | `anvil-retro` | retrospectiva de uma sessão: sugere melhorias no ambiente do agente — navegação, checks, padrões, economia de ferramenta | mattpocock |
 | `anvil-next` | escolhe a próxima rota e gera um prompt curto para continuar em outra sessão | autoral |
 
@@ -514,6 +515,7 @@ references/                   submodules — os pins são a base do merge
   security-audit-skill/  cloudflare/security-audit-skill
   motion-design-skill/  LottieFiles/motion-design-skill
   gsap-skills/  greensock/gsap-skills
+  bento/       nyblnet/bento
   mosk/        rogerznts/mosk (herança)
 anvil/                        o payload que a instalação de usuário copia
 docs/                         a documentação do próprio anvil
@@ -533,4 +535,5 @@ O trabalho está nos repositórios upstream. O anvil é curadoria.
 [payloadcms/skills](https://github.com/payloadcms/skills) ·
 [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) ·
 [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) ·
-[greensock/gsap-skills](https://github.com/greensock/gsap-skills)
+[greensock/gsap-skills](https://github.com/greensock/gsap-skills) ·
+[nyblnet/bento](https://github.com/nyblnet/bento)
