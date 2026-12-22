@@ -3,8 +3,8 @@
 Toolkit de skills para Claude Code. Sucede o [mosk](https://github.com/rogerznts/mosk),
 trocando agentes-como-persona por um conjunto curado de skills de terceiros.
 
-**O anvil não escreve as próprias skills de trabalho.** Ele curadoriza 42 skills
-de sete repositórios upstream, mantidos como submodules em `references/`, e as
+**O anvil não escreve as próprias skills de trabalho.** Ele curadoriza 50 skills
+de oito repositórios upstream, mantidos como submodules em `references/`, e as
 vendoriza com adaptação registrada num manifesto — de forma que continuem
 atualizáveis quando o upstream andar.
 
@@ -83,14 +83,14 @@ Isso é possível porque as skills do Matt Pocock não têm caminho fixo: elas l
 documental do anvil é um perfil de tracker** — ao lado de github, gitlab e local
 — e não um alvo de reescrita.
 
-O resultado, medido em 2026-12-21 com
+O resultado, medido em 2026-12-22 com
 `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh stats`:
 
 | | |
 |---|---|
-| skills `vendored` no manifesto | 42 entradas, as 42 skills curadas. 41 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
-| linhas dos arquivos que existem no pin e no payload | 309.074 |
-| **linhas nossas que diferem do upstream** | **292 — 0,09%** |
+| skills `vendored` no manifesto | 50 entradas, as 50 skills curadas. 49 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
+| linhas dos arquivos que existem no pin e no payload | 310.929 |
+| **linhas nossas que diferem do upstream** | **312 — 0,10%** |
 | arquivos deixados de fora (`strip`) | 57 |
 | arquivos do anvil dentro de skill vendorizada (`keep`) | 7 arquivos · 732 linhas |
 | material trazido de fora da árvore da skill (`extra`) | 25 arquivos · 369 linhas · 2 nossas |
@@ -264,7 +264,7 @@ O `anvil-ui` é **roteador**: escolhe um método e só um, porque `hallmark` e
 negócio e mede o site num navegador real. Tela de app fica com o hallmark. Quem parte de uma
 referência passa antes pelo `anvil-ui-study`, que entrega ao hallmark. Quem só quer
 animar uma interface que já existe, fora de um build dos dois, vai para o
-`anvil-motion-design`.
+`anvil-motion-design`, e o código em GSAP sai pelas `anvil-gsap-*`.
 
 | skill | para quê | origem |
 |---|---|---|
@@ -273,6 +273,7 @@ animar uma interface que já existe, fora de um build dos dois, vai para o
 | `anvil-ui-taste` | site de empresa no padrão de figma.com e x.ai: o tipo de negócio decide tudo, fotografia e produto reais, um momento por página e um gate de acabamento que confere tudo num navegador real. Pede Node 22+ e Chrome | taste |
 | `anvil-ui-study` | extrai o DNA de design de uma URL ou screenshot de referência, recusa cópia e template pago, e grava um `design.md` que o hallmark lê como sistema travado | autoral |
 | `anvil-motion-design` | movimento numa interface que já existe: duração, easing, coreografia e estados de feedback, para CSS, Framer Motion, GSAP, Lottie ou spring; nunca junto de um build do hallmark ou do taste | lottiefiles |
+| `anvil-gsap-*` | as oito skills oficiais do GSAP — `core`, `timeline`, `scrolltrigger`, `plugins`, `utils`, `react`, `frameworks` e `performance` —: a API, a limpeza por framework e o `prefers-reduced-motion` por `gsap.matchMedia()`. Escrevem o código quando a animação é em GSAP; quem decide o movimento é a `anvil-motion-design` | greensock |
 | `anvil-cognitive-ux` | desenha, implementa, audita e valida a experiência de produto digital por cinco lentes de psicologia cognitiva — coerência, habituação, previsibilidade, tempo percebido e complexidade de decisão —, com gates de acessibilidade, integridade e desempenho e critério de aceite testável | autoral |
 
 ### Escrita e comunicação
@@ -512,6 +513,7 @@ references/                   submodules — os pins são a base do merge
   payload-skills/  payloadcms/skills
   security-audit-skill/  cloudflare/security-audit-skill
   motion-design-skill/  LottieFiles/motion-design-skill
+  gsap-skills/  greensock/gsap-skills
   mosk/        rogerznts/mosk (herança)
 anvil/                        o payload que a instalação de usuário copia
 docs/                         a documentação do próprio anvil
@@ -530,4 +532,5 @@ O trabalho está nos repositórios upstream. O anvil é curadoria.
 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) ·
 [payloadcms/skills](https://github.com/payloadcms/skills) ·
 [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) ·
-[LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill)
+[LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) ·
+[greensock/gsap-skills](https://github.com/greensock/gsap-skills)

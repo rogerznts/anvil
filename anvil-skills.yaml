@@ -33,6 +33,9 @@ sources:
   lottiefiles:
     submodule: references/motion-design-skill
     url: https://github.com/LottieFiles/motion-design-skill.git
+  greensock:
+    submodule: references/gsap-skills
+    url: https://github.com/greensock/gsap-skills.git
 
 # state: vendored (já no payload, com pin) | planned (ainda não copiada)
 #
@@ -195,6 +198,19 @@ skills:
     adapt: [rename, drop-promo, upstream-fix]
     keep: [VENDOR.md]
     strip: [reference/export-and-render.md]
+
+  # ---- greensock -----------------------------------------------------------
+  # As oito skills oficiais do GSAP, a camada de código que a anvil-motion-design
+  # não cobre (ADR-0029). Só o rename: a description fica verbatim, com a
+  # recomendação do GSAP, e quem a contém é o roteador anvil-ui.
+  - { name: anvil-gsap-core,         source: greensock, path: skills/gsap-core,         pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
+  - { name: anvil-gsap-timeline,     source: greensock, path: skills/gsap-timeline,     pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
+  - { name: anvil-gsap-scrolltrigger, source: greensock, path: skills/gsap-scrolltrigger, pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
+  - { name: anvil-gsap-plugins,      source: greensock, path: skills/gsap-plugins,      pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
+  - { name: anvil-gsap-utils,        source: greensock, path: skills/gsap-utils,        pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
+  - { name: anvil-gsap-react,        source: greensock, path: skills/gsap-react,        pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
+  - { name: anvil-gsap-performance,  source: greensock, path: skills/gsap-performance,  pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
+  - { name: anvil-gsap-frameworks,   source: greensock, path: skills/gsap-frameworks,   pin: aed9cfd3277740755f6bfc1155c7aa645403b760, state: vendored, adapt: [rename] }
 
   # ---- cloudflare ----------------------------------------------------------
   # A pasta inteira, testes e validadores inclusos (ADR-0019). O README.md e o

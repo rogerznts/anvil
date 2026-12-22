@@ -18,6 +18,14 @@ skill: anvil-domain-modeling
 skill: anvil-grill-me
 skill: anvil-grill
 skill: anvil-grilling
+skill: anvil-gsap-core
+skill: anvil-gsap-frameworks
+skill: anvil-gsap-performance
+skill: anvil-gsap-plugins
+skill: anvil-gsap-react
+skill: anvil-gsap-scrolltrigger
+skill: anvil-gsap-timeline
+skill: anvil-gsap-utils
 skill: anvil-handoff
 skill: anvil-how
 skill: anvil-implement-spec

@@ -1,0 +1,9 @@
+{
+  "id": "adr-0029-gsap-skills-como-camada-de-codigo-do-motion-307cbac5",
+  "title": "ADR-0029 — As skills oficiais do GSAP entram como a camada de código do movimento, ao lado da motion-design",
+  "category": "architecture",
+  "view": "document",
+  "path": "docs/architecture/adr/adr-0029-gsap-skills-como-camada-de-codigo-do-motion.md",
+  "rank": "zA",
+  "created": "2026-12-22"
+}

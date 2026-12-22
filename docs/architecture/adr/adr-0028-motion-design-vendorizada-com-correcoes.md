@@ -4,6 +4,7 @@
 - Data: 2026-12-21
 - Exceção nomeada ao [ADR-0001](./adr-0001-skills-vendorizadas-seguem-o-padrao-original.md), pelas regras `drop-promo` e `upstream-fix`
 - Revê em parte o [ADR-0022](./adr-0022-ui-so-com-hallmark-e-taste.md): os métodos continuam dois, e o roteador ganha uma linha para o pedido que é só de movimento
+- Complementado pelo [ADR-0029](./adr-0029-gsap-skills-como-camada-de-codigo-do-motion.md): as `anvil-gsap-*` escrevem o código quando a animação é em GSAP
 
 ## Contexto
 

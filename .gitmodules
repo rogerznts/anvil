@@ -25,3 +25,6 @@
 [submodule "references/motion-design-skill"]
 	path = references/motion-design-skill
 	url = https://github.com/LottieFiles/motion-design-skill.git
+[submodule "references/gsap-skills"]
+	path = references/gsap-skills
+	url = https://github.com/greensock/gsap-skills.git

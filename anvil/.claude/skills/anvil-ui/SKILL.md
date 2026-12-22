@@ -18,7 +18,7 @@ A primeira linha que casar decide.
 | # | O pedido | Método | Por quê |
 |---|---|---|---|
 | 1 | O usuário nomeia um dos dois: Hallmark, `/hallmark`, um tema do catálogo do hallmark, taste ou tasteskill | **o nomeado** | o pedido já escolheu. É também a única porta para o `redesign` e o `audit` do hallmark, que ele só roda quando nomeado |
-| 2 | Só movimento numa interface que já existe, sem mudar layout nem visual: animação, transição, microinteração, estado de loading, sucesso ou erro | **anvil-motion-design** | não há design a decidir, e ela serve a qualquer stack de animação. Com `.hallmark/` ou `.taste-skill/` na raiz, o movimento é do método que construiu: siga só as regras de motion dele — `references/craft.md` § 5 e `references/microinteractions.md` no hallmark, `references/motion.md` no taste — e não carregue a anvil-motion-design |
+| 2 | Só movimento numa interface que já existe, sem mudar layout nem visual: animação, transição, microinteração, estado de loading, sucesso ou erro | **anvil-motion-design**, e o código pelas **anvil-gsap-\*** quando a animação é em GSAP | não há design a decidir, e ela serve a qualquer stack de animação. Ela decide o movimento; quando o projeto já usa GSAP, ou o pedido pede timeline, scroll ou sequência sem biblioteca escolhida, o código sai pela `anvil-gsap-core` e pela do assunto — timeline, scrolltrigger, plugins, utils, react, frameworks, performance. Projeto em CSS, Framer Motion ou outra biblioteca fica nela. Com `.hallmark/` ou `.taste-skill/` na raiz, o movimento é do método que construiu: siga só as regras de motion dele — `references/craft.md` § 5 e `references/microinteractions.md` no hallmark, `references/motion.md` no taste — e não carregue a anvil-motion-design |
 | 3 | Mexe num site ou página que já existe: redesenhar, restyle, polir, revisar | **anvil-ui-taste** | o hallmark manda não rodar em design existente sem ser nomeado. O taste declara redesign, restyle, polimento e review de site como caso próprio, e o gate mede o resultado num navegador real |
 | 4 | Um componente isolado e novo: botão, input, card, modal, nav, footer | **anvil-ui-hallmark** | tem escopo próprio de componente: entrega o componente e um preview que mostra os oito estados. O taste só constrói site |
 | 5 | Tela de app, nova ou existente: dashboard, admin, configurações, ferramenta | **anvil-ui-hallmark** | o hallmark trata tela de app em `flow.md` § App screens. O taste 2.5 é skill de site de empresa: mostra a UI do produto dentro do site, mas não constrói a tela |
@@ -33,6 +33,11 @@ nunca é "os dois".
 A linha 2 não é um terceiro método. A **anvil-motion-design** nunca roda junto de um
 build do hallmark ou do taste: ela aceita overshoot, parallax e camada ambient, que
 os dois proíbem ou limitam. Num build, o movimento é do método escolhido.
+As **anvil-gsap-\*** também não decidem movimento: ensinam a API do GSAP. Num
+build, só entram quando o método já escolheu GSAP — o hallmark, quando a timeline
+é o produto; o taste, o ScrollTrigger sem pin numa página de tecnologia —, e a
+proibição do método ganha da skill, como o smooth-scroll, que o taste veta e a
+`anvil-gsap-plugins` ensina.
 
 A linha 8 também não é um terceiro método. O study termina entregando ao hallmark: grava
 o DNA como `design.md` na raiz do projeto e chama o **anvil-ui-hallmark**, que lê
