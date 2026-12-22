@@ -264,7 +264,8 @@ O `anvil-ui` é **roteador**: escolhe um método e só um, porque `hallmark` e
 negócio e mede o site num navegador real. Tela de app fica com o hallmark. Quem parte de uma
 referência passa antes pelo `anvil-ui-study`, que entrega ao hallmark. Quem só quer
 animar uma interface que já existe, fora de um build dos dois, vai para o
-`anvil-motion-design`, e o código em GSAP sai pelas `anvil-gsap-*`.
+`anvil-motion-design`, e o código em GSAP sai pelas `anvil-gsap-*`. Pedido de
+apresentação vai para a `anvil-slides`, antes da tabela de métodos.
 
 | skill | para quê | origem |
 |---|---|---|

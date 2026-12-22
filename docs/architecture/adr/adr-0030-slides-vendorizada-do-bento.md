@@ -32,6 +32,9 @@ slide antes de dar por pronto.
   esquema que a skill precisa para funcionar.
 - **Com `VENDOR.md`.** O `SKILL.md` não declara licença no frontmatter, e o
   `LICENSE` fica na raiz do monorepo, fora do caminho de origem.
+- **O roteador `anvil-ui` manda para ela** o pedido de apresentação, antes da
+  tabela de métodos e sem renumerá-la: deck não é página, e nem o hallmark nem o
+  taste constroem slides. Página web que apresenta algo continua na tabela.
 
 ## Alternativas descartadas
 

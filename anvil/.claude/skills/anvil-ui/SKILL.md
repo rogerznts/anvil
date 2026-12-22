@@ -1,6 +1,6 @@
 ---
 name: anvil-ui
-description: "Roteador da camada de interface: decide QUAL método de design usar antes de qualquer código. Use ao construir ou redesenhar página, site, tela de app ou componente, ou ao animar uma interface que já existe — e sempre que houver dúvida entre hallmark e taste, que são métodos rivais e não podem rodar juntos."
+description: "Roteador da camada de interface: decide QUAL método de design usar antes de qualquer código. Use ao construir ou redesenhar página, site, tela de app ou componente, ao animar uma interface que já existe, ou ao pedir uma apresentação, deck ou slides — e sempre que houver dúvida entre hallmark e taste, que são métodos rivais e não podem rodar juntos."
 ---
 
 # Roteador de interface
@@ -10,6 +10,18 @@ não parece gerada por LLM — por caminhos **incompatíveis**. Rodar os dois no
 mesmo pedido produz instrução contraditória.
 
 Esta skill escolhe **um**, e só um.
+
+## Apresentação
+
+Antes da tabela: um pedido de apresentação — deck, slides, "uma apresentação
+sobre X", ou um `.bento.html` para criar ou editar — vai para a **anvil-slides**,
+e a tabela não se aplica. Deck não é página: a skill escreve o documento de um
+app de slides de arquivo único, e nem o hallmark nem o taste constroem slides. Os
+dois também não entram por cima dela: o visual do deck é o da própria skill — uma
+cor de destaque, duas fontes no máximo, margens de 96 px.
+
+Uma página web que apresenta alguma coisa — landing de lançamento, página de
+evento — não é deck: segue pela tabela.
 
 ## O despacho
 
