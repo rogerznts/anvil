@@ -93,16 +93,5 @@ A stack do projeto fica fora dele e fora do que você diz ao usuário: você nã
 lê, nem a repassa da rule que tem no contexto — quem a lê, do código, é o
 subagente.
 
-Siga com o usuário enquanto ele trabalha. Quando ele voltar com o caminho, rode
-da raiz do projeto o script do card do Iron com esse caminho:
-
-```bash
-bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh <caminho da destilação>
-```
-
-Num projeto aberto no Iron, a destilação ganha o seu card no Workspace. Sem
-`.iron/` o script não diz nada, e uma falha dele nunca interrompe a destilação.
-
-Depois mostre o caminho, o resumo de três linhas que ele devolveu e a linha do
-script do card, se ele imprimiu uma; sem linha impressa, não mencione o card, o
-Iron nem o script.
+Siga com o usuário enquanto ele trabalha. Quando ele voltar, mostre o caminho e o
+resumo de três linhas que ele devolveu.

@@ -17,7 +17,6 @@ O catálogo é fechado de propósito. Regra nova exige entrada aqui e um motivo.
 | `ask-rounds` | julgamento | você, lendo o arquivo |
 | `iron-grill` | julgamento | você, lendo o arquivo |
 | `minimal-spec` | julgamento | você, lendo o arquivo |
-| `iron-card` | julgamento | você, lendo o arquivo |
 | `drop-promo` | julgamento | você, lendo o arquivo |
 | `upstream-fix` | julgamento | você, lendo o arquivo |
 | `keep` / `strip` | declarativa | o script, pelo manifesto |
@@ -401,15 +400,12 @@ here", dois logo depois do gatilho da primeira mensagem e um logo antes do
 poteto abre ticket ou spec mínima — decide que o hotfix, o bugfix e a tarefa
 curta feitos pelo poteto deixam trilha em `docs/specs/`, com um custo à altura do
 trabalho: o "Why", a trilha de decisões e um ticket, sem `anvil-to-tickets` nem
-`anvil-implement`. O `adr-0026` — o card do Iron sai por diretiva, e as skills
-vendorizadas não mudam — registra por que o poteto ganha regra própria: ele muda
-de fluxo justo na primeira mensagem e no fechamento, que a skill prescreve. Uma
-diretiva que pedisse outra coisa nesses dois pontos disputaria com o gatilho
-colado na skill, e diretiva que a skill contradiz perde: é o argumento do
-`verification-profile` e do `ask-rounds`. O passo do card nas skills que gravam
-documento, o poteto inclusive, não é desta regra: desde o `adr-0027` — o card do
-Iron sai da própria skill, e uma checagem guarda a chamada —, ele vem da regra
-`iron-card`.
+`anvil-implement`. O `adr-0031` — o documento gravado já é o card do Iron, e a
+chamada sai do anvil —, que herdou esta regra do `adr-0026`, registra por que o
+poteto ganha regra própria: ele muda de fluxo justo na primeira mensagem e no
+fechamento, que a skill prescreve. Uma diretiva que pedisse outra coisa nesses
+dois pontos disputaria com o gatilho colado na skill, e diretiva que a skill
+contradiz perde: é o argumento do `verification-profile` e do `ask-rounds`.
 
 A spec 023 — a spec pode nascer numa worktree própria — estende a regra. O
 perfil de tracker passa a perguntar onde a spec nasce, e o poteto, que já segue o
@@ -424,7 +420,7 @@ spec que já é dela. A retomada vale só para o objetivo que o ticket aberto
 registra: no branch de uma spec mínima, outro objetivo continua ganhando o seu
 ticket novo, como antes.
 
-A parada no meio do fluxo é um terceiro ponto, além dos dois que o `adr-0026`
+A parada no meio do fluxo é um terceiro ponto, além dos dois que o `adr-0031`
 nomeia, a primeira mensagem e o fechamento. O argumento é o mesmo: o poteto
 segue para implementar depois de criar a trilha, e uma diretiva que mandasse
 parar ali disputaria com a skill. A spec 023 não abriu ADR para isso; o registro
@@ -440,161 +436,8 @@ outros gatilhos, os princípios, a autonomia, os subagentes e os playbooks ficam
 verbatim, e o resto do arquivo também. O efeito vai além do texto num caso: com
 a spec mínima numa worktree, o gatilho "Minimal spec born in a worktree" suspende
 a autonomia e os subagentes da sessão, que não implementa nada e para. Quem
-recusa a trilha usa o poteto como o upstream escreveu. O gatilho do card do Iron,
-logo depois do "First message, also", é da regra `iron-card`, não desta. Num
-merge em que o upstream mexa nesse trecho, a versão do anvil ganha.
-
----
-
-## `iron-card` — julgamento
-
-Nas skills vendorizadas que gravam um documento: `anvil-to-spec`,
-`anvil-to-tickets`, `anvil-wayfinder`, `anvil-grilling`, `anvil-domain-modeling`,
-`anvil-research` e `anvil-poteto`. Cada uma ganha, no ponto em que grava o
-documento, a chamada do script do card do Iron com o caminho do documento e a
-regra da linha que ele imprime.
-
-O delta é um parágrafo por skill, e só ele. O texto exato de cada um vem
-abaixo; no arquivo, cada parágrafo é uma linha só, e a linha de contexto, sem
-`+`, é a que fica logo acima dele na skill já adaptada: a do upstream, menos no
-`anvil-poteto`, em que é o gatilho "First message, also" da `minimal-spec`:
-
-`anvil-to-spec`:
-
-```diff
- 3. Write the spec using the template below, …
- 
-+When publishing writes the spec as a file in the repo, run, right after
-+writing it and from the project root, `bash
-+"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <spec file>`. A line it
-+prints goes into your final report; when it prints nothing, the report doesn't
-+mention the card, Iron or the script.
-+
-```
-
-`anvil-to-tickets`:
-
-```diff
- - **A real issue tracker (GitHub, Linear, …)** …
- 
-+When publishing writes the tickets as files in the repo, run, right after
-+writing each file and from the project root, `bash
-+"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <ticket file>`. A line
-+it prints goes into your final report; when it prints nothing, the report
-+doesn't mention the card, Iron or the script.
-+
-```
-
-`anvil-wayfinder`:
-
-```diff
- Two modes. Either way, **never resolve more than …
- 
-+Either way, whenever the tracker keeps the map or a ticket as a file in the
-+repo, run, right after creating that file and from the project root, `bash
-+"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <file>`. A line it
-+prints goes into your final report; when it prints nothing, the report doesn't
-+mention the card, Iron or the script.
-+
-```
-
-`anvil-grilling`:
-
-```diff
- After each block, record its decisions on disk, …
- 
-+Right after a record's first block is written, by you or by Iron's grill
-+script, run, from the project root, `bash
-+"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <record path>`, once
-+per record. A line it prints goes into your final report; when it prints
-+nothing, the report doesn't mention the card, Iron or the script.
-+
-```
-
-`anvil-domain-modeling`:
-
-```diff
- Create files lazily: only when you have something …
- 
-+Right after creating a glossary file, and after writing each ADR, run, from
-+the project root, `bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh"
-+<file>`; later edits to the glossary don't run it. A line it prints goes into
-+your final report; when it prints nothing, the report doesn't mention the
-+card, Iron or the script.
-+
-```
-
-`anvil-research`:
-
-```diff
- 3. Save it where the repo already keeps …
-+
-+When the agent returns the file's path, run, from the project root, `bash
-+"$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <path>`. A line it
-+prints goes into your final report; when it prints nothing, the report doesn't
-+mention the card, Iron or the script.
-```
-
-`anvil-poteto`:
-
-```diff
- - First message, also → propose where the …
-+- Trail created → right after you write the minimal spec's `spec.md`, or a new
-+  ticket in an open spec, run, from the project root, `bash
-+  "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <that file>`. A line it
-+  prints goes into your final report; when it prints nothing, the report doesn't
-+  mention the card, Iron or the script.
-```
-
-| Skill | Onde fica o parágrafo | Quando chama |
-|---|---|---|
-| `anvil-to-spec` | passo 3, depois da publicação | depois de gravar a spec como arquivo |
-| `anvil-to-tickets` | passo 5, depois das duas formas de publicar | depois de gravar cada ticket como arquivo |
-| `anvil-wayfinder` | "Invocation", depois da frase dos dois modos | depois de criar o mapa e cada ticket como arquivo |
-| `anvil-grilling` | depois do parágrafo do registro em disco | depois do primeiro bloco do registro, gravado pela skill ou pelo script do Iron |
-| `anvil-domain-modeling` | `SKILL.md`, depois de "Create files lazily" | na criação do glossário e depois de cada ADR |
-| `anvil-research` | depois da lista do trabalho do agente | quando o agente devolve o caminho |
-| `anvil-poteto` | gatilho logo depois do "First message, also" | depois de gravar o `spec.md` da spec mínima, ou o ticket novo na spec aberta |
-
-Onde a skill grava pelo perfil do tracker, o parágrafo condiciona a chamada a o
-tracker gravar arquivo no repositório: num tracker remoto, não há documento.
-Quem decide o que ganha card é o script do Iron; o anvil chama para todo
-documento gravado. Editar um documento que já existe, sem mudá-lo de lugar, não
-chama; a exceção é o `append` do `archive` num destino que já existe, que muda o
-conteúdo que o card mostra.
-
-**Por que existe.** A spec 024 — toda skill que grava ou move um documento em
-`docs/` chama o card do Iron — paga a consequência "contra" do `adr-0026` — o
-card do Iron sai por diretiva, e as skills vendorizadas não mudam —, e o
-`adr-0027` — o card do Iron sai da própria skill, e uma checagem guarda a
-chamada — o revê na parte do card e registra esta regra como exceção nomeada
-ao `adr-0001` — as skills vendorizadas seguem o padrão original. Na diretiva, a
-chamada fica longe do ponto da gravação e depende de a sessão lembrar dela: uma
-sessão longa, um subagente ou um harness que corte o contexto a perdem. A skill
-prescreve a gravação, e o passo do card mora ao lado dela. A checagem
-`scripts/iron-card-check.py` lê o `adapt:` do manifesto e acusa a skill com
-`iron-card` sem a chamada, inclusive depois de um merge com o upstream que a
-apague.
-
-**Por que não é outra regra.** O `docs-remap` muda onde o arquivo mora, e aqui o
-caminho fica o mesmo. O `tracker-profile` e o `verification-profile` apontam a
-skill para um perfil do projeto; um passo no perfil do tracker não chegaria ao
-grill, à pesquisa nem ao glossário, que não o leem, e voltaria a depender de a
-sessão ligar o perfil ao momento da gravação. A `minimal-spec` muda o fluxo do
-poteto, não o que acontece depois de um documento gravado.
-
-**Convivência.** No `anvil-grilling`, o parágrafo fica por cima do `ask-rounds` e
-do `iron-grill`: vale pelos dois caminhos, porque num Chat do Iron quem grava o
-bloco é o script do grill. No `anvil-poteto`, fica ao lado dos gatilhos da
-`minimal-spec`, e o card da spec mínima sai por esta regra.
-
-**Estreita.** O parágrafo é o delta inteiro: nada mais muda nas skills. No
-`anvil-domain-modeling`, o `ADR-FORMAT.md` e o `GLOSSARY-FORMAT.md` descrevem o
-formato e não ganham a chamada; as menções a `docs/` deles ficam na lista de
-exceções da checagem, presas a cada um desses dois arquivos, porque o `SKILL.md`
-grava os mesmos caminhos. Num merge em que o upstream mexa no trecho, o
-parágrafo do anvil ganha. Se o upstream deixar de gravar o documento, a regra
-sai da skill e do manifesto.
+recusa a trilha usa o poteto como o upstream escreveu. Num merge em que o
+upstream mexa nesse trecho, a versão do anvil ganha.
 
 ---
 

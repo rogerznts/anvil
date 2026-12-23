@@ -22,7 +22,7 @@
 # O script faz o que é MECÂNICO: mover bytes, rodar merge-file, aplicar o
 # `rename` e o `invocable`. As regras de julgamento (`docs-remap`, `decursor`,
 # `tracker-profile`, `verification-profile`, `ask-rounds`, `minimal-spec`,
-# `iron-card`, `drop-promo`, `upstream-fix`) ele apenas SINALIZA; quem aplica é a
+# `drop-promo`, `upstream-fix`) ele apenas SINALIZA; quem aplica é a
 # skill anvil-sync, que sabe ler o que mudou.
 
 set -uo pipefail
@@ -205,7 +205,7 @@ apply_invocable() {  # <dir-da-skill>
 
 # As regras de julgamento do catálogo, numa lista só: o `vendor` e o `update` as
 # sinalizam, e quem as aplica é a skill anvil-sync.
-JUDGMENT_RULES="docs-remap decursor tracker-profile verification-profile ask-rounds minimal-spec iron-card drop-promo upstream-fix"
+JUDGMENT_RULES="docs-remap decursor tracker-profile verification-profile ask-rounds minimal-spec drop-promo upstream-fix"
 
 judgment_rules() {  # <adapt-csv> — as declaradas, cada uma precedida de espaço
     local r j=""

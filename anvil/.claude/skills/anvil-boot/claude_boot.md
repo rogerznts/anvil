@@ -157,26 +157,6 @@ por exemplo —, o `anvil-next` roda só a pedido do usuário, e a skill termina
 prompt nem sugestão de próxima sessão. Esta lista é o único lugar a editar para
 mudar quais skills têm cauda.
 
-## Card do Iron
-
-Num projeto aberto no Iron, o documento que uma skill do anvil grava ou move em
-`docs/` ganha o seu card no Workspace do Iron. Quem cria o card é o script do
-Iron, que decide sozinho o que ganha card; o anvil só o chama, pelo script
-`iron-card.sh` do `anvil-docs`, da raiz do projeto, com o caminho do documento.
-
-Cada skill que grava ou move um documento traz a chamada no próprio texto, no
-ponto da gravação, com o comando e o momento. Quem guarda isso é a verificação
-do próprio anvil, que acusa a skill que grava sem chamar.
-
-Quem roda é a sessão principal, no momento que a skill dá. Num documento gravado
-por subagente, ela roda quando recebe o caminho dele.
-
-O script sai `0` em todo caso, e a skill segue como sempre: sem `.iron/` no
-projeto ele não imprime nada; com o Iron, imprime uma linha, o resultado do card
-ou o motivo de ele não ter sido criado. A linha vai para o relatório final da
-skill. Sem linha impressa, o relatório final não menciona o card, o Iron nem o
-script: nem que ele rodou, nem que ficou em silêncio, nem por quê.
-
 ## Specs em paralelo
 
 O anvil não trava várias specs abertas ao mesmo tempo. A guarda de merge confere

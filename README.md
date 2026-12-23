@@ -89,8 +89,8 @@ O resultado, medido em 2026-12-22 com
 | | |
 |---|---|
 | skills `vendored` no manifesto | 51 entradas, as 51 skills curadas. 50 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
-| linhas dos arquivos que existem no pin e no payload | 311.080 |
-| **linhas nossas que diferem do upstream** | **313 — 0,10%** |
+| linhas dos arquivos que existem no pin e no payload | 311.067 |
+| **linhas nossas que diferem do upstream** | **300 — 0,10%** |
 | arquivos deixados de fora (`strip`) | 57 |
 | arquivos do anvil dentro de skill vendorizada (`keep`) | 8 arquivos · 792 linhas |
 | material trazido de fora da árvore da skill (`extra`) | 25 arquivos · 369 linhas · 2 nossas |
@@ -460,7 +460,7 @@ ours   = anvil/.claude/skills/<nome>/<arquivo>
 
 O catálogo de adaptações é **fechado**: `rename`, `invocable`, `docs-remap`,
 `decursor`, `tracker-profile`, `verification-profile`, `ask-rounds`,
-`minimal-spec`, `iron-card`, `drop-promo`, `upstream-fix`,
+`minimal-spec`, `drop-promo`, `upstream-fix`,
 `keep`/`strip`/`extra`. Se uma mudança não cabe em nenhuma, ela não deveria estar
 sendo feita.
 E há uma lista do que **nunca** é adaptação: traduzir, enxugar,
