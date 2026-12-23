@@ -52,7 +52,11 @@ docs/
 ├── architecture/               ●  desenho do sistema
 │   ├── glossary.md                glossário ubíquo (anvil-domain-modeling)
 │   ├── glossary-map.md            só em repositório multi-contexto
-│   └── adr/                       decisões, uma por arquivo
+│   └── adr/                       decisões, lado a lado
+│       ├── {NNNN}-{slug}.md          uma por arquivo, solta
+│       └── {NNNN}-{slug}/            só a composta ou com complementares
+│           ├── {NNNN}-{slug}.md         a decisão
+│           └── {documento}.md …         os complementares dela
 ├── discovery/                  ●  pesquisa e notas (anvil-grill, anvil-research, anvil-distill)
 │   ├── {documento}.md             assunto com um documento só: solto
 │   └── {assunto}/                 assunto com mais de um: pai+pasta
@@ -124,6 +128,19 @@ cada subpasta também. Por isso os documentos de um mesmo assunto moram juntos, 
 As skills que gravam em `discovery/` seguem esta forma. Nos domínios que você
 escreve à mão ela também vale, menos em `specs/`, `architecture/adr/`, `agents/` e
 `layouts/`, que têm forma própria.
+
+### ADR solto ou em pasta
+
+Cada ADR é um card do Iron, ao lado dos outros, e a pasta `adr/` não é um card. O
+ADR é **um arquivo solto**, `adr/0007-slug.md`, e continua solto mesmo que trate do
+mesmo assunto de outro: ADRs relacionados se ligam por link, nunca por pasta.
+
+- **Vira `adr/0007-slug/0007-slug.md`** só quando é composto, com a decisão em
+  partes, ou ganha um documento complementar, como a medição que a sustenta. Os
+  complementares ficam ao lado dele, na mesma pasta.
+- **Mover é `git mv`** com os links corrigidos, como em qualquer assunto.
+- **O próximo número** sai dos arquivos **e das pastas** de `adr/`: a pasta
+  `0007-slug/` ocupa o número 7. O índice também entra nelas.
 
 ### O `.iron/ignore`
 

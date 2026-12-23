@@ -342,9 +342,10 @@ em que o upstream mexa nesse seam, a versão do anvil ganha.
 
 ## `subject-folder` — julgamento
 
-Só no `anvil-grilling` e no `anvil-research`. Manda gravar em
-`docs/discovery/<assunto>/` quando o assunto já tem outro documento, e mover para
-lá, com `git mv` e os links corrigidos, o que estava solto.
+Só no `anvil-grilling`, no `anvil-research` e no `anvil-domain-modeling`. Nos dois
+primeiros, manda gravar em `docs/discovery/<assunto>/` quando o assunto já tem outro
+documento, e mover para lá, com `git mv` e os links corrigidos, o que estava solto.
+No terceiro, diz quando um ADR ganha pasta.
 
 No `anvil-grilling`, o delta é um trecho na frase que diz onde o registro mora e o
 parágrafo "Under `docs/discovery/`…", logo depois do parágrafo do registro, que já
@@ -356,6 +357,11 @@ parágrafo "Under `docs/discovery/`…", logo depois do parágrafo do registro, 
 +together in `docs/discovery/<subject>/`. …
 ```
 
+No `anvil-domain-modeling`, o delta fica no `ADR-FORMAT.md`: o parágrafo "An ADR is a
+single file beside the others…", logo depois do que dá o caminho, e o trecho "in the
+names of its files and of its folders" na seção Numbering, para o número de um ADR em
+pasta não ser usado de novo.
+
 O nome `grill-<slug>.md` não muda dentro da pasta, porque é por ele que o Iron
 reconhece o grill, e a `discovery/` de uma spec continua plana.
 
@@ -363,15 +369,15 @@ reconhece o grill, e a `discovery/` de uma spec continua plana.
 pai+pasta — decide que o agrupamento está nas pastas, porque o Workspace do Iron as
 lê. Quem escolhe o caminho no momento da gravação são estas duas skills: o
 `anvil-grilling` o prescreve no texto, e o `anvil-research` despacha um subagente
-que só recebe a lista dele.
+que só recebe a lista dele. O caminho do ADR é o `ADR-FORMAT.md` que dá.
 
 **Por que não é `docs-remap`.** O `docs-remap` troca um caminho fixo do upstream
 por outro. Aqui o caminho depende do que já existe, e a skill move arquivo.
 
-**Estreita.** A forma inteira mora na seção "Assunto com mais de um documento" do
-`anvil-docs`; as duas skills levam só o necessário para gravar. O resto de cada
-arquivo fica verbatim. Num merge em que o upstream mexa nesses seams, a versão do
-anvil ganha.
+**Estreita.** A forma inteira mora nas seções "Assunto com mais de um documento" e
+"ADR solto ou em pasta" do `anvil-docs`; as três skills levam só o necessário
+para gravar. O resto de cada arquivo fica verbatim. Num merge em que o upstream mexa
+nesses seams, a versão do anvil ganha.
 
 ---
 

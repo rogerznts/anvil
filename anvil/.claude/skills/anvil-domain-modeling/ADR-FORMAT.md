@@ -2,6 +2,8 @@
 
 ADRs live in `docs/architecture/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
+An ADR is a single file beside the others, even when several are related. Only when it is made of parts or gains supporting documents does it get a folder of its own, `0001-slug/0001-slug.md`, with those documents beside it: move the file with `git mv` and fix the relative links in it and those that lead to it. Never put one ADR in another's folder.
+
 Create the `docs/architecture/adr/` directory lazily: only when the first ADR is needed.
 
 ## Template
@@ -27,7 +29,7 @@ The code says _what_ the app does, and stays the source of truth for it. An ADR 
 
 ## Numbering
 
-Scan `docs/architecture/adr/` for the highest existing number and increment by one.
+Scan `docs/architecture/adr/` for the highest existing number, in the names of its files and of its folders, and increment by one.
 
 ## When to offer an ADR
 

@@ -91,7 +91,7 @@ O resultado, medido em 2026-12-22 com
 |---|---|
 | skills `vendored` no manifesto | 51 entradas, as 51 skills curadas. 50 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
 | linhas dos arquivos que existem no pin e no payload | 311.070 |
-| **linhas nossas que diferem do upstream** | **303 — 0,10%** |
+| **linhas nossas que diferem do upstream** | **305 — 0,10%** |
 | arquivos deixados de fora (`strip`) | 57 |
 | arquivos do anvil dentro de skill vendorizada (`keep`) | 8 arquivos · 794 linhas |
 | material trazido de fora da árvore da skill (`extra`) | 25 arquivos · 369 linhas · 2 nossas |

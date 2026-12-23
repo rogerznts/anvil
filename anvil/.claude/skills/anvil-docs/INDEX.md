@@ -101,7 +101,9 @@ Só fale se encontrar link quebrado ou entrada obsoleta.
    de subpasta em qualquer nível inclusive, em ordem alfabética do caminho, um por
    linha, com o caminho completo (`./project/subplans/plan-001.md`), o título
    tirado do primeiro `#` e uma descrição de uma ou duas linhas tirada do próprio
-   conteúdo. Um link para uma subpasta não substitui os arquivos dela: a linha de
+   conteúdo. O ADR em pasta, `./architecture/adr/0007-slug/0007-slug.md`, entra
+   assim, com os complementares dele. Um link para uma subpasta não substitui os
+   arquivos dela: a linha de
    pasta que um índice anterior trazia sai na regeneração, e entram os arquivos.
    `README.md` de qualquer pasta não entra na lista — ele já é a descrição da
    pasta. `layouts/` ou pasta corporativa sem nenhum `.md` não ganha seção, nem

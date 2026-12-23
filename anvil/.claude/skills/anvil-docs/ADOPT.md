@@ -90,7 +90,8 @@ Para cada artefato, decida **lendo**:
 `<domínio>/<assunto>/`, com `<assunto>.md` como principal, pela seção "Assunto com
 mais de um documento" do [SKILL.md](SKILL.md). Um documento só fica solto. Que dois
 documentos são do mesmo assunto se decide lendo, e o grupo entra no plano como
-qualquer outro destino.
+qualquer outro destino. ADRs não se agrupam: cada um fica solto em `adr/`, e só o
+composto ou com complementares tem pasta própria.
 
 **Monolito só é fatiado se for genuinamente vários documentos grampeados.** Um
 `prd.md` coeso continua sendo um arquivo. Não se fatia por fatiar.
