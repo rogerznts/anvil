@@ -42,8 +42,8 @@ bash $S stats               # a métrica do README: linhas nossas contra o pin
 
 O script faz o **mecânico**: mover bytes, rodar `merge-file`, aplicar o `rename`,
 gravar o pin. Você faz o **julgamento**: `docs-remap`, `decursor`,
-`tracker-profile`, `verification-profile`, `ask-rounds`, `minimal-spec`,
-`drop-promo` e `upstream-fix`, e resolver conflito. O script
+`tracker-profile`, `verification-profile`, `ask-rounds`, `subject-folder`,
+`minimal-spec`, `drop-promo` e `upstream-fix`, e resolver conflito. O script
 sinaliza o que falta, sempre.
 
 ## Helper de prova

@@ -51,7 +51,10 @@ Classifique cada entrada como **conforme** ou **não-conforme**:
   `ui/`, `qa/`, `security/`, `project/`, `specs/`, `agents/`, `layouts/` e as
   seis corporativas: `meetings/`, `processes/`, `presentations/`, `finance/`,
   `marketing/`, `people/`), ou é
-  `index.md`, ou é um `README.md` de domínio.
+  `index.md`, ou é um `README.md` de domínio. **Pasta de assunto dentro de um
+  domínio é conforme**, como `discovery/cupom/`, com `cupom.md`, `index.md`,
+  `README.md` ou nenhum documento principal: não a desfaça nem renomeie o que está
+  nela.
 - Não-conforme: tudo o mais — arquivo solto na raiz de `docs/`, monolito
   (`docs/prd.md`, `docs/architecture.md`), `docs/stories/`, `docs/epics/`, pasta
   fora dos domínios.
@@ -59,6 +62,14 @@ Classifique cada entrada como **conforme** ou **não-conforme**:
 ## 2. Scaffold
 
 Crie **só o que falta**. Pasta que já existe não é tocada.
+
+Garanta também o `.iron/ignore`, que entra no plano mostrado antes:
+
+```bash
+bash ~/.claude/skills/anvil-docs/scripts/iron-ignore.sh
+```
+
+Ele cria o arquivo com `docs/agents/` ou acrescenta só essa linha ao que existe.
 
 ## 3. Colocar o conteúdo
 
@@ -74,6 +85,12 @@ Para cada artefato, decida **lendo**:
 | estratégia de teste, gates, avaliação de NFR | `docs/qa/` |
 | plano não-técnico, acompanhamento datado | `docs/project/` |
 | qualquer coisa no escopo de uma mudança pendente | `docs/specs/{id}/<domínio>/` |
+
+**Dois ou mais documentos do mesmo assunto** no mesmo domínio vão juntos para
+`<domínio>/<assunto>/`, com `<assunto>.md` como principal, pela seção "Assunto com
+mais de um documento" do [SKILL.md](SKILL.md). Um documento só fica solto. Que dois
+documentos são do mesmo assunto se decide lendo, e o grupo entra no plano como
+qualquer outro destino.
 
 **Monolito só é fatiado se for genuinamente vários documentos grampeados.** Um
 `prd.md` coeso continua sendo um arquivo. Não se fatia por fatiar.

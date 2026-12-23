@@ -8,9 +8,9 @@ pt-BR.
 
 A verificação é a conferência do payload, os testes `node --test` dos scripts
 do `anvil-docs`, hoje os do gate, `gate.sh`, da guarda de merge,
-`guard-spec-merge.sh`, do validador, `validate.sh`, e do gancho de worktree do
-implementer, `workz-worktree.sh`, e o do script de spec nova do `anvil-to-spec`,
-`new-spec.sh`:
+`guard-spec-merge.sh`, do validador, `validate.sh`, do `.iron/ignore`,
+`iron-ignore.sh`, e do gancho de worktree do implementer, `workz-worktree.sh`, e o
+do script de spec nova do `anvil-to-spec`, `new-spec.sh`:
 
 ```bash
 bash .claude/skills/anvil-sync/scripts/vendor-sync.sh verify &&

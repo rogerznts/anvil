@@ -47,6 +47,22 @@ test("docs-paths accepts the visual catalog and the six corporate folders", (t) 
   assert.equal(r.status, 0, r.stdout);
 });
 
+test("docs-paths and index-coverage accept a subject folder, whatever its main document", (t) => {
+  const files = [
+    "discovery/solto.md",
+    "discovery/cupom/cupom.md", "discovery/cupom/grill-cupom.md",
+    "discovery/frete/index.md", "discovery/frete/grill-frete.md",
+    "discovery/estoque/README.md", "discovery/estoque/grill-estoque.md",
+    "discovery/preco/grill-preco.md", "discovery/preco/distill-erp.md",
+  ];
+  const links = files.filter((file) => !file.endsWith("README.md")).map((file) => `- [x](./${file})\n`).join("");
+  const dir = indexed(t, files, links);
+  for (const r of [docsPaths(dir), indexCoverage(dir)]) {
+    assert.equal(r.stdout, "");
+    assert.equal(r.status, 0);
+  }
+});
+
 test("docs-paths still warns about a folder outside the domains", (t) => {
   const r = docsPaths(project(t, [...catalogAndCorporate, "stories/x.md"]));
   assert.match(r.stdout, /pasta fora dos domínios: docs\/stories\//);

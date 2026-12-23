@@ -16,6 +16,7 @@ O catálogo é fechado de propósito. Regra nova exige entrada aqui e um motivo.
 | `verification-profile` | julgamento | você, lendo o arquivo |
 | `ask-rounds` | julgamento | você, lendo o arquivo |
 | `iron-grill` | julgamento | você, lendo o arquivo |
+| `subject-folder` | julgamento | você, lendo o arquivo |
 | `minimal-spec` | julgamento | você, lendo o arquivo |
 | `drop-promo` | julgamento | você, lendo o arquivo |
 | `upstream-fix` | julgamento | você, lendo o arquivo |
@@ -336,6 +337,41 @@ recebe as perguntas.
 **Estreita.** O `ask-rounds` continua inteiro fora do Iron, e a árvore, a
 frontier, o formato das linhas de decisão e o término ficam verbatim. Num merge
 em que o upstream mexa nesse seam, a versão do anvil ganha.
+
+---
+
+## `subject-folder` — julgamento
+
+Só no `anvil-grilling` e no `anvil-research`. Manda gravar em
+`docs/discovery/<assunto>/` quando o assunto já tem outro documento, e mover para
+lá, com `git mv` e os links corrigidos, o que estava solto.
+
+No `anvil-grilling`, o delta é um trecho na frase que diz onde o registro mora e o
+parágrafo "Under `docs/discovery/`…", logo depois do parágrafo do registro, que já
+é do `ask-rounds`. No `anvil-research`, é o item 4 da lista:
+
+```diff
+ 3. Save it where the repo already keeps such notes; match the existing convention, …
++4. When that place is `docs/discovery/`, the documents of one subject live
++together in `docs/discovery/<subject>/`. …
+```
+
+O nome `grill-<slug>.md` não muda dentro da pasta, porque é por ele que o Iron
+reconhece o grill, e a `discovery/` de uma spec continua plana.
+
+**Por que existe.** O `adr-0032` — os documentos de um mesmo assunto moram em
+pai+pasta — decide que o agrupamento está nas pastas, porque o Workspace do Iron as
+lê. Quem escolhe o caminho no momento da gravação são estas duas skills: o
+`anvil-grilling` o prescreve no texto, e o `anvil-research` despacha um subagente
+que só recebe a lista dele.
+
+**Por que não é `docs-remap`.** O `docs-remap` troca um caminho fixo do upstream
+por outro. Aqui o caminho depende do que já existe, e a skill move arquivo.
+
+**Estreita.** A forma inteira mora na seção "Assunto com mais de um documento" do
+`anvil-docs`; as duas skills levam só o necessário para gravar. O resto de cada
+arquivo fica verbatim. Num merge em que o upstream mexa nesses seams, a versão do
+anvil ganha.
 
 ---
 

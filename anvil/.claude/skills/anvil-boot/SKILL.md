@@ -11,12 +11,13 @@ passo é idempotente e nada é sobrescrito sem aviso.
 O toolkit não é copiado para o projeto: ele mora na instalação de usuário, que
 vale para todos os projetos da máquina e que o passo 2 garante, com a guarda de
 merge inclusive. O projeto recebe o que é dele: `.claude/rules/`, os perfis em
-`docs/agents/` e a árvore de `docs/`. Um projeto instalado do jeito antigo, com
-cópia do toolkit nele, é migrado no mesmo passo 2.
+`docs/agents/`, a árvore de `docs/` e o `.iron/ignore`. Um projeto instalado do
+jeito antigo, com cópia do toolkit nele, é migrado no mesmo passo 2.
 
-**Nada é escrito sem aprovação**, exceto a árvore vazia de `docs/`. Todo o resto
-— instalação de usuário, migração, rules, perfil de tracker, rule de stack,
-`.gitattributes` — é proposto e espera confirmação.
+**Nada é escrito sem aprovação**, exceto a árvore vazia de `docs/` e a linha
+`docs/agents/` do `.iron/ignore`. Todo o resto — instalação de usuário, migração,
+rules, perfil de tracker, rule de stack, `.gitattributes` — é proposto e espera
+confirmação.
 
 ## 1. Vindo do mosk?
 
@@ -511,6 +512,11 @@ usuário a aprovar sem ler.
 Chame a Skill tool com **anvil-docs**, sem verbo. Quem escolhe entre `scaffold` e
 `adopt` é a regra "Sem verbo explícito" dele, que olha também o glossário e os
 ADRs do layout antigo, fora de `docs/`.
+
+Os dois verbos deixam o `.iron/ignore` na raiz do projeto com a linha
+`docs/agents/`, que tira os perfis das skills do Workspace do Iron: criam o arquivo
+quando ele falta e, quando existe, acrescentam só essa linha. O arquivo é
+versionado e entra no relatório do passo 10.
 
 As rules do passo 4 foram escritas antes da movimentação do `adopt`. Se ele moveu
 glossário ou ADR, as rules que citam o caminho antigo entram na lista de

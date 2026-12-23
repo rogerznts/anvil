@@ -6,8 +6,8 @@ Leia o código, escreva o documento e devolva o caminho e três linhas.
 
 ## Invariante: política de escrita
 
-Você escreve um arquivo: o documento, dentro de `docs/`, criando a pasta
-`discovery/` se ela faltar.
+Você escreve um arquivo: o documento, dentro de `docs/`, criando a pasta dele se
+ela faltar. Mover outro documento do assunto é da sessão principal.
 
 Quando o sistema vem de uma URL, a pasta dele em `references/` — com a linha de
 exclusão local do git ou o `.gitmodules` e o pin — a sessão principal pode ter

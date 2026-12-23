@@ -66,7 +66,7 @@ function sandbox(t, rules, { discovery = true } = {}) {
   git(project, "commit", "-qm", "init");
   git(project, "remote", "add", "origin", origin);
   git(project, "push", "-q", "origin", "main");
-  if (discovery) write(project, { "docs/discovery/grill-cupom.md": "untracked grill\n" });
+  if (discovery) write(project, { "docs/discovery/grill-cupom.md": "untracked grill\n", "docs/discovery/frete/grill-frete.md": "grill in a folder\n" });
   return { dir, origin, project, env: cleanEnv({ PATH: `${bin}${path.delimiter}${process.env.PATH}` }) };
 }
 
@@ -102,7 +102,8 @@ test("--worktree creates the spec branch in the sibling worktree and leaves the 
   assert.ok(!fs.existsSync(path.join(wt, "provisioned")));
   assert.ok(!fs.existsSync(path.join(box.project, "provisioned")));
 
-  // The untracked grill record moves; the tracked one stays.
+  // The untracked grill records move, loose or in a subject's folder; the tracked one stays.
+  assert.equal(fs.readFileSync(path.join(wt, "docs/discovery/frete/grill-frete.md"), "utf8"), "grill in a folder\n");
   assert.equal(fs.readFileSync(path.join(wt, "docs/discovery/grill-cupom.md"), "utf8"), "untracked grill\n");
   assert.ok(!fs.existsSync(path.join(box.project, "docs/discovery/grill-cupom.md")));
   assert.equal(fs.readFileSync(path.join(box.project, "docs/discovery/grill-tracked.md"), "utf8"), "tracked\n");
