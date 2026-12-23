@@ -1,6 +1,6 @@
 # ADR-0027 — O card do Iron sai da própria skill, e uma checagem guarda a chamada
 
-- Status: aceito
+- Status: substituído pelo [ADR-0031](./adr-0031-documento-gravado-ja-e-o-card-do-iron.md) em 2026-12-22 — o documento gravado já é o card do Iron, e a chamada e a checagem saíram
 - Data: 2026-12-18
 - Origem: [spec 024](../../specs/archive/024-extension-card-do-iron-em-toda-skill/spec.md), toda skill que grava ou move um documento em `docs/` chama o card do Iron
 - Revê em parte o [ADR-0026](./adr-0026-card-do-iron-sai-por-diretiva.md) — o card do Iron sai por diretiva, e as skills vendorizadas não mudam —: a chamada do card sai da própria skill; a parte da `minimal-spec` do poteto continua valendo

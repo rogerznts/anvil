@@ -245,7 +245,8 @@ do review da spec.
   `spec.md` arquivado e o card foi reapontado, mas o texto final foi só a cauda
   do `anvil-next`, sem a linha impressa, que o `ARCHIVE.md` já pede no relatório.
   É falha do modelo, não da chamada. Enquanto ninguém mexer, quem arquiva pode
-  não ver no chat que o card foi reapontado.
+  não ver no chat que o card foi reapontado. Resolvido pelo ADR-0031 — o
+  documento gravado já é o card do Iron —, que tirou a chamada.
 - **A44 · a prova sem `.iron/` rodou com a diretiva carregada.** Rodada 2, P3
   (Spec). A prova 5 do ticket 06 não foi refeita sem a seção "Card do Iron", e a
   seção encolhida diz o mesmo que a prova afirma ("sem linha impressa, o relatório
@@ -288,10 +289,11 @@ do review da spec.
   do documento, fica em silêncio: a spec mínima não ganha card. Num projeto que
   rastreia o `.iron/cards/`, como este, o card nasce na worktree. Enquanto
   ninguém mexer, num projeto com o `.iron/` fora do git o card da spec nascida
-  numa worktree só aparece pelo Importar do Iron.
+  numa worktree só aparece pelo Importar do Iron. Resolvido pelo ADR-0031: o Iron
+  lê a pasta, sem depender do `.iron/`.
 - **A50 · a chamada do card para o `report.md` não cria card.** Diagnóstico das
   specs 023 e 024. O Iron não dá card a `docs/specs/report.md` (regra
   `cardlessDocument`), e o `anvil-auto` o chama por contrato, porque quem decide
   o que ganha card é o Iron. Enquanto ninguém mexer, a chamada só devolve
   `unchanged`; se o Iron passar a dar card ao relatório, ele já chega ao checkout
-  certo.
+  certo. Resolvido pelo ADR-0031, que tirou a chamada.

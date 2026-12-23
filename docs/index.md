@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-22T21:30:00Z
+Last updated: 2026-12-23T00:14:58Z
 
 ## Visão geral
 
@@ -85,7 +85,7 @@ Relatório da execução: [report.md](./specs/report.md)
   piloto automático, e a herança do mosk.
 - **ADRs**
   - [adr-0001](./architecture/adr/adr-0001-skills-vendorizadas-seguem-o-padrao-original.md)
-    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021, no adr-0026 e no adr-0027**
+    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021, no adr-0028, no adr-0031 e no adr-0032**
   - [adr-0002](./architecture/adr/adr-0002-organizacao-documental-e-um-perfil-de-tracker.md)
     — a organização documental é um perfil de issue tracker
   - [adr-0003](./architecture/adr/adr-0003-sem-maquina-de-fases.md)
@@ -135,15 +135,19 @@ Relatório da execução: [report.md](./specs/report.md)
   - [adr-0025](./architecture/adr/adr-0025-gancho-de-worktree-por-projeto.md)
     — o gancho de worktree do workz fica no `.claude/settings.json` do projeto, só no projeto que usa o workz; revê em parte o adr-0013
   - [adr-0026](./architecture/adr/adr-0026-card-do-iron-sai-por-diretiva.md)
-    — o card do Iron sai por uma diretiva e pela costura única do `iron-card.sh`; as skills vendorizadas não mudam, e só o poteto, que muda de fluxo, ganha a regra `minimal-spec`; exceção nomeada ao adr-0001; **revisto em parte pelo adr-0027**, na parte do card; a parte da `minimal-spec` continua valendo
+    — o card do Iron sai por uma diretiva e pela costura única do `iron-card.sh`; as skills vendorizadas não mudam, e só o poteto, que muda de fluxo, ganha a regra `minimal-spec`; exceção nomeada ao adr-0001; **substituído pelo adr-0031**, que mantém a `minimal-spec`
   - [adr-0027](./architecture/adr/adr-0027-card-do-iron-sai-da-propria-skill.md)
-    — o card do Iron sai da própria skill, no ponto da gravação, e a checagem `iron-card-check.py` guarda a chamada no comando de verificação; as vendorizadas ganham a regra `iron-card`, exceção nomeada ao adr-0001; revê em parte o adr-0026, na parte do card
+    — o card do Iron sai da própria skill, no ponto da gravação, e a checagem `iron-card-check.py` guarda a chamada no comando de verificação; as vendorizadas ganham a regra `iron-card`, exceção nomeada ao adr-0001; revê em parte o adr-0026, na parte do card; **substituído pelo adr-0031**
   - [adr-0028](./architecture/adr/adr-0028-motion-design-vendorizada-com-correcoes.md)
     — a motion-design da LottieFiles entra vendorizada, sem o Creator MCP e com três correções, pelas regras `drop-promo` e `upstream-fix`, exceção nomeada ao adr-0001; o roteador manda para ela só movimento em interface existente; revê em parte o adr-0022
   - [adr-0029](./architecture/adr/adr-0029-gsap-skills-como-camada-de-codigo-do-motion.md)
     — as oito skills oficiais do GSAP entram como `anvil-gsap-*`, só com o `rename`, ao lado da motion-design: ela decide o movimento, elas escrevem o código quando a animação é em GSAP; complementa o adr-0028
   - [adr-0030](./architecture/adr/adr-0030-slides-vendorizada-do-bento.md)
     — a skill de apresentação é a `bento-slides` do próprio Bento, vendorizada como `anvil-slides` só com o `rename`; o deck é um `.bento.html` fora de `docs/`
+  - [adr-0031](./architecture/adr/adr-0031-documento-gravado-ja-e-o-card-do-iron.md)
+    — o documento gravado em `docs/` já é o card do Iron; saem o `iron-card.sh`, a diretiva, a regra `iron-card` e a checagem; a `minimal-spec` do poteto continua, exceção nomeada ao adr-0001; substitui o adr-0026 e o adr-0027
+  - [adr-0032](./architecture/adr/adr-0032-documentos-do-mesmo-assunto-em-pasta.md)
+    — os documentos de um mesmo assunto moram em `docs/discovery/<assunto>/`, e o boot e o adopt garantem o `.iron/ignore` com `docs/agents/`; o ADR só ganha pasta quando é composto ou tem complementares; o grill, a pesquisa e o formato de ADR ganham a regra `document-folder`, exceção nomeada ao adr-0001
 
 ### Project
 

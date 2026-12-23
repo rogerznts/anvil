@@ -66,17 +66,9 @@ Checklist nova usa este formato:
 
 O formato é contrato com o card da spec no Iron: o `**Status:**` do cabeçalho (`pendente`, `em andamento`, `concluído`), os casos `### <id> — <título>` dentro de `## Casos` e a linha `- **Resultado:**` de cada um, com `pendente`, `passou`, `falhou` ou `bloqueado`. Não mude esses nomes nem esses valores.
 
-Gravada a checklist, rode da raiz do projeto o script do card do Iron com o caminho dela:
-
-```bash
-bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh <caminho da checklist>
-```
-
-Num projeto aberto no Iron, a checklist ganha o seu card no Workspace. Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe a QA. A linha que ele imprimir vai junto com o caminho da checklist, no passo 3; sem linha impressa, você informa o caminho sem mencionar o card, o Iron nem o script.
-
 ## 3. Escolha o modo
 
-Depois de escrever o arquivo, informe seu caminho, com a linha do script do card do Iron se ele imprimiu uma, e apresente um único menu. Chamada por quem conduz a spec, não há menu: o modo é **Assumir os testes**. O menu:
+Depois de escrever o arquivo, informe seu caminho e apresente um único menu. Chamada por quem conduz a spec, não há menu: o modo é **Assumir os testes**. O menu:
 
 1. **Acompanhar passo a passo** — o usuário opera o navegador; apresente um caso por vez, peça o observado e atualize resultado e evidência antes de avançar.
 2. **Assumir os testes** — controle o navegador, execute os casos e atualize o documento. Recomende esta opção quando houver um navegador controlável e o fluxo não exigir efeitos destrutivos; nos demais casos, recomende acompanhamento.

@@ -52,8 +52,16 @@ docs/
 ├── architecture/               ●  desenho do sistema
 │   ├── glossary.md                glossário ubíquo (anvil-domain-modeling)
 │   ├── glossary-map.md            só em repositório multi-contexto
-│   └── adr/                       decisões, uma por arquivo
-├── discovery/                  ●  pesquisa e notas (anvil-research, anvil-distill)
+│   └── adr/                       decisões, lado a lado
+│       ├── {NNNN}-{slug}.md          uma por arquivo, solta
+│       └── {NNNN}-{slug}/            só a composta ou com complementares
+│           ├── {NNNN}-{slug}.md         a decisão
+│           └── {documento}.md …         os complementares dela
+├── discovery/                  ●  pesquisa e notas (anvil-grill, anvil-research, anvil-distill)
+│   ├── {documento}.md             assunto com um documento só: solto
+│   └── {assunto}/                 assunto com mais de um: pai+pasta
+│       ├── {assunto}.md              o documento principal
+│       └── grill-{slug}.md …         os complementares
 ├── specs/                      ●
 │   ├── {NNN}-{tipo}-{nome}/
 │   │   ├── spec.md                anvil-to-spec — inclui as User Stories
@@ -61,7 +69,7 @@ docs/
 │   │   ├── map.md                 anvil-wayfinder, quando usado
 │   │   ├── ui/                    fluxos e comportamento desta mudança
 │   │   ├── architecture/          ADRs e modelos desta mudança
-│   │   ├── discovery/             pesquisa desta mudança
+│   │   ├── discovery/             pesquisa desta mudança, sempre plana
 │   │   └── qa/                    checklist e evidências (anvil-browser-qa)
 │   └── archive/                   specs concluídas
 │
@@ -94,12 +102,65 @@ categoria corporativa de card do Iron, com o nome da pasta em inglês.
 Duas camadas espelhadas: **base**, que é a verdade do projeto hoje, e
 **por spec**, que é o escopo de uma mudança pendente.
 
+### Assunto com mais de um documento
+
+O Workspace do Iron lê as pastas: dentro de um domínio, cada `.md` é um card, e
+cada subpasta também. Por isso os documentos de um mesmo assunto moram juntos, em
+**pai+pasta**: `docs/discovery/cupom/`, com `cupom.md` e `grill-cupom.md`.
+
+- **A pasta nasce no segundo documento.** Um documento só fica solto na pasta do
+  domínio.
+- **O documento principal é `<assunto>/<assunto>.md`.** Numa pasta que já existe,
+  `index.md` e, sem ele, `README.md` também valem; não os renomeie. Sem nenhum dos
+  três, o card leva o nome da pasta, e isso é válido.
+- **O nome da pasta** é o do documento solto que já existe, sem o prefixo `grill-`
+  ou `distill-`. O documento sem prefixo vira o principal só por mudar de lugar.
+  Os outros guardam o nome: o grill é sempre `grill-<slug>.md`, que é como o Iron o
+  reconhece.
+- **Mover é `git mv`**, ou `mv` no arquivo que o git não rastreia, e corrigir os
+  links: os relativos dentro do documento movido e todos os do repositório que
+  apontam para ele. Ache-os pelo nome do arquivo, com `git grep -nF --untracked`.
+- **O grill aberto não se move.** Sem a `## Confirmação` confirmada, a sessão dele
+  e o Iron ainda o acham pelo caminho. Se ele é o único outro documento do assunto,
+  o novo fica solto, e o próprio grill agrupa os dois quando fecha.
+- **A `discovery/` de uma spec continua plana**: a spec já é o grupo.
+
+As skills que gravam em `discovery/` seguem esta forma. Nos domínios que você
+escreve à mão ela também vale, menos em `specs/`, `architecture/adr/`, `agents/` e
+`layouts/`, que têm forma própria.
+
+### ADR solto ou em pasta
+
+Cada ADR é um card do Iron, ao lado dos outros, e a pasta `adr/` não é um card. O
+ADR é **um arquivo solto**, `adr/0007-slug.md`, e continua solto mesmo que trate do
+mesmo assunto de outro: ADRs relacionados se ligam por link, nunca por pasta.
+
+- **Vira `adr/0007-slug/0007-slug.md`** só quando é composto, com a decisão em
+  partes, ou ganha um documento complementar, como a medição que a sustenta. Os
+  complementares ficam ao lado dele, na mesma pasta.
+- **Mover é `git mv`** com os links corrigidos, como em qualquer assunto.
+- **O próximo número** sai dos arquivos **e das pastas** de `adr/`: a pasta
+  `0007-slug/` ocupa o número 7. O índice também entra nelas.
+
+### O `.iron/ignore`
+
+O Iron mostra todo `.md` de `docs/`, menos o que o `.iron/ignore` tira. O arquivo
+é versionado, fica na raiz do projeto e tem a sintaxe do `.gitignore`. O `scaffold`
+e o `adopt` garantem nele a linha `docs/agents/`, os perfis que só as skills leem:
+
+```bash
+bash ~/.claude/skills/anvil-docs/scripts/iron-ignore.sh
+```
+
+O script cria o arquivo quando ele falta e, quando existe, acrescenta só a linha
+que falta, sem tocar nas outras. Rodar de novo não muda nada.
+
 ## Quem escreve onde
 
 | domínio | quem |
 |---|---|
 | `architecture/glossary.md` e `adr/` | `anvil-grill` e `anvil-domain-modeling`, enquanto decidem |
-| `discovery/` | `anvil-research` — ele diz *"salve onde o repositório já guarda essas notas"*, então escreve aqui se a pasta existir. E `anvil-distill`, que destila um sistema de referência: aqui fora de branch de spec; num branch de spec, em `specs/{id}/discovery/` |
+| `discovery/` | `anvil-research` — ele diz *"salve onde o repositório já guarda essas notas"*, então escreve aqui se a pasta existir. `anvil-grill`, com o registro das decisões, e `anvil-distill`, que destila um sistema de referência: aqui fora de branch de spec; num branch de spec, em `specs/{id}/discovery/`. Aqui, o assunto com mais de um documento mora em pasta própria |
 | `specs/{id}/spec.md` | `anvil-to-spec`. **Inclui as User Stories** — no anvil a spec é a unidade, e absorve o que num PRD seria épico e story |
 | `specs/{id}/issues/` | `anvil-to-tickets` |
 | `specs/{id}/ui/` | `anvil-grill`. Fluxo de usuário, comportamento de interface e wireframe são decisão que vira artefato — a mesma natureza de um ADR. Quando a pergunta só se responde vendo rodar, o `anvil-prototype` gera as variantes, você escolhe, e **a decisão volta para o documento**; o protótipo em si é descartável e vive fora da main |
@@ -186,18 +247,7 @@ confira o gatilho do `adopt`, em [Verbos](#verbos). Com gatilho, **pare e use
    `specs/archive/` e `agents/`. **Nunca sobrescrever** uma que já existe.
    `prd/`, `ui/`, `qa/`, `security/`, `project/`, `layouts/` e as seis
    corporativas não nascem agora — nascem quando alguém escrever neles.
-2. Cada pasta criada recebe um `README.md` curto dizendo quem escreve ali. Logo
-   depois de criar cada um, rode da raiz do projeto o script do card do Iron com
-   o caminho dele:
-
-   ```bash
-   bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" docs/<pasta>/README.md
-   ```
-
-   Sem `.iron/` o script não diz nada, e uma falha dele nunca interrompe o
-   `scaffold`. Cada linha que ele imprimir vai para o relatório final; sem linha
-   impressa, o relatório não menciona o card, o Iron nem o script. Os perfis de
-   `docs/agents/` e o `docs/index.md` dos passos seguintes não chamam o script.
+2. Cada pasta criada recebe um `README.md` curto dizendo quem escreve ali.
 3. Chamar o `anvil-setup` para escrever `docs/agents/issue-tracker.md` a partir
    do perfil em [templates/issue-tracker-anvil.md](templates/issue-tracker-anvil.md).
    É esse arquivo que faz as skills de fluxo publicarem em `docs/specs/` sem
@@ -210,7 +260,8 @@ confira o gatilho do `adopt`, em [Verbos](#verbos). Com gatilho, **pare e use
    espera aprovação; **nunca sobrescrever** um perfil que o projeto pode ter
    ajustado. É dele que `anvil-code-review` e `anvil-implement` tiram classe,
    orçamento e escopo diff-only.
-5. Rodar o verbo `index`.
+5. Rodar o `iron-ignore.sh`, de [O `.iron/ignore`](#o-ironignore).
+6. Rodar o verbo `index`.
 
 ## Contrato de stack
 

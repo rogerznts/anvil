@@ -138,9 +138,14 @@ _Avoid_: port, análise, estudo
 ### Iron
 
 **Card do Iron**:
-A entrada do Workspace do Iron para um documento de `docs/`, criada pelo script
-do Iron, que o anvil chama e nunca escreve.
+Um documento de `docs/` como o Workspace do Iron o mostra, lido direto das
+pastas. O anvil só grava o documento.
 _Avoid_: cartão, card do anvil
+
+**Pasta de assunto**:
+A pasta que reúne os documentos de um mesmo assunto dentro de um domínio de
+`docs/`, com o documento principal de mesmo nome. Nasce no segundo documento.
+_Avoid_: grupo, categoria, coleção
 
 ### Segurança
 

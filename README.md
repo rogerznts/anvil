@@ -27,10 +27,11 @@ claude
 ```
 
 O boot escreve no projeto só o que é dele: `.claude/rules/`, os perfis em
-`docs/agents/` e a árvore de `docs/`, e **propõe** um `.gitattributes` na raiz
-quando acha arquivo gerado pesando no diff da revisão. Sem instalação de usuário,
-ele mesmo a faz, com o mesmo dry-run. Para trocar de versão, `/anvil-update`, de
-qualquer diretório: um update atualiza todos os projetos da máquina de uma vez.
+`docs/agents/`, a árvore de `docs/` e o `.iron/ignore`, que tira os perfis do
+Workspace do Iron, e **propõe** um `.gitattributes` na raiz quando acha arquivo
+gerado pesando no diff da revisão. Sem instalação de usuário, ele mesmo a faz, com
+o mesmo dry-run. Para trocar de versão, `/anvil-update`, de qualquer diretório: um
+update atualiza todos os projetos da máquina de uma vez.
 
 ### Windows
 
@@ -83,25 +84,25 @@ Isso é possível porque as skills do Matt Pocock não têm caminho fixo: elas l
 documental do anvil é um perfil de tracker** — ao lado de github, gitlab e local
 — e não um alvo de reescrita.
 
-O resultado, medido em 2026-12-22 com
+O resultado, medido em 2026-12-23 com
 `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh stats`:
 
 | | |
 |---|---|
 | skills `vendored` no manifesto | 51 entradas, as 51 skills curadas. 50 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
-| linhas dos arquivos que existem no pin e no payload | 311.080 |
-| **linhas nossas que diferem do upstream** | **313 — 0,10%** |
+| linhas dos arquivos que existem no pin e no payload | 311.072 |
+| **linhas nossas que diferem do upstream** | **305 — 0,10%** |
 | arquivos deixados de fora (`strip`) | 57 |
-| arquivos do anvil dentro de skill vendorizada (`keep`) | 8 arquivos · 792 linhas |
+| arquivos do anvil dentro de skill vendorizada (`keep`) | 8 arquivos · 794 linhas |
 | material trazido de fora da árvore da skill (`extra`) | 25 arquivos · 369 linhas · 2 nossas |
 | arquivo sem par, fora da conta | 0 |
 
 *Linha nossa* é a que está no payload e não está na versão do pin. A definição
 inteira, com o que conta à parte, está no próprio script.
 
-Em quinze dessas skills, os arquivos pareados têm **uma linha** de delta: o
+Em dezesseis dessas skills, os arquivos pareados têm **uma linha** de delta: o
 `name:` do frontmatter. O que conta à parte fica fora dessa linha — o
-`anvil-stack-payload` está entre as quinze e carrega 2 arquivos `keep`.
+`anvil-stack-payload` está entre as dezesseis e carrega 2 arquivos `keep`.
 
 ---
 
@@ -342,7 +343,10 @@ docs/
 ├── index.md                       auto-gerado
 ├── agents/issue-tracker.md     ●  o perfil que o fluxo lê
 ├── architecture/               ●  glossary.md · adr/
-├── discovery/                  ●  anvil-research
+├── discovery/                  ●  anvil-grill · anvil-research · anvil-distill
+│   └── cupom/                         assunto com mais de um documento
+│       ├── cupom.md                     o principal
+│       └── grill-cupom.md               os complementares
 ├── specs/                      ●
 │   ├── 012-feature-checkout-coupon/     ← só a PASTA é do anvil
 │   │   ├── spec.md                        anvil-to-spec, com as User Stories
@@ -460,7 +464,7 @@ ours   = anvil/.claude/skills/<nome>/<arquivo>
 
 O catálogo de adaptações é **fechado**: `rename`, `invocable`, `docs-remap`,
 `decursor`, `tracker-profile`, `verification-profile`, `ask-rounds`,
-`minimal-spec`, `iron-card`, `drop-promo`, `upstream-fix`,
+`document-folder`, `minimal-spec`, `drop-promo`, `upstream-fix`,
 `keep`/`strip`/`extra`. Se uma mudança não cabe em nenhuma, ela não deveria estar
 sendo feita.
 E há uma lista do que **nunca** é adaptação: traduzir, enxugar,

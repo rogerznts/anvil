@@ -12,7 +12,8 @@
 # worktree; o JSON traz o caminho dela em `worktree`. Com `## Worktrees` e a
 # linha `provisionar:` no .claude/rules/anvil.md, o comando roda dentro dela; se
 # falha, worktree e branch são desfeitos e o número fica reservado. Os
-# docs/discovery/grill-*.md não rastreados vão para o mesmo caminho na worktree.
+# grill-*.md não rastreados de docs/discovery/, soltos ou na pasta de um assunto,
+# vão para o mesmo caminho na worktree.
 #
 # Por que isto é um script e não um prompt: a reserva do número é uma CORRIDA
 # CONTRA OUTRO PROCESSO NO REMOTO. Duas pessoas criando spec ao mesmo tempo
@@ -195,7 +196,7 @@ else
     # rastreado já está no branch base, e portanto na worktree. Sem a pasta, não há
     # registro, e o git avisaria que não a abre.
     [ ! -d "$ROOT/docs/discovery" ] \
-        || git -C "$ROOT" ls-files -z --others --exclude-standard -- ':(glob)docs/discovery/grill-*.md' \
+        || git -C "$ROOT" ls-files -z --others --exclude-standard -- ':(glob)docs/discovery/**/grill-*.md' \
         | while IFS= read -r -d '' grill; do
             mkdir -p "$(dirname "$WT/$grill")" && mv "$ROOT/$grill" "$WT/$grill"
         done

@@ -51,7 +51,10 @@ Classifique cada entrada como **conforme** ou **não-conforme**:
   `ui/`, `qa/`, `security/`, `project/`, `specs/`, `agents/`, `layouts/` e as
   seis corporativas: `meetings/`, `processes/`, `presentations/`, `finance/`,
   `marketing/`, `people/`), ou é
-  `index.md`, ou é um `README.md` de domínio.
+  `index.md`, ou é um `README.md` de domínio. **Pasta de assunto dentro de um
+  domínio é conforme**, como `discovery/cupom/`, com `cupom.md`, `index.md`,
+  `README.md` ou nenhum documento principal: não a desfaça nem renomeie o que está
+  nela.
 - Não-conforme: tudo o mais — arquivo solto na raiz de `docs/`, monolito
   (`docs/prd.md`, `docs/architecture.md`), `docs/stories/`, `docs/epics/`, pasta
   fora dos domínios.
@@ -59,6 +62,14 @@ Classifique cada entrada como **conforme** ou **não-conforme**:
 ## 2. Scaffold
 
 Crie **só o que falta**. Pasta que já existe não é tocada.
+
+Garanta também o `.iron/ignore`, que entra no plano mostrado antes:
+
+```bash
+bash ~/.claude/skills/anvil-docs/scripts/iron-ignore.sh
+```
+
+Ele cria o arquivo com `docs/agents/` ou acrescenta só essa linha ao que existe.
 
 ## 3. Colocar o conteúdo
 
@@ -74,6 +85,13 @@ Para cada artefato, decida **lendo**:
 | estratégia de teste, gates, avaliação de NFR | `docs/qa/` |
 | plano não-técnico, acompanhamento datado | `docs/project/` |
 | qualquer coisa no escopo de uma mudança pendente | `docs/specs/{id}/<domínio>/` |
+
+**Dois ou mais documentos do mesmo assunto** no mesmo domínio vão juntos para
+`<domínio>/<assunto>/`, com `<assunto>.md` como principal, pela seção "Assunto com
+mais de um documento" do [SKILL.md](SKILL.md). Um documento só fica solto. Que dois
+documentos são do mesmo assunto se decide lendo, e o grupo entra no plano como
+qualquer outro destino. ADRs não se agrupam: cada um fica solto em `adr/`, e só o
+composto ou com complementares tem pasta própria.
 
 **Monolito só é fatiado se for genuinamente vários documentos grampeados.** Um
 `prd.md` coeso continua sendo um arquivo. Não se fatia por fatiar.
@@ -124,22 +142,6 @@ Para cada pasta de spec encontrada em layout antigo:
 
 O que sobrou sem classificação confiável vira pergunta, com um destino proposto e
 uma linha dizendo por que aquele destino.
-
-## 6. Card do Iron
-
-Depois dos moves, rode da raiz do projeto o script do card do Iron para cada
-documento que os passos 2 a 5 moveram ou criaram, um por arquivo e com o caminho
-novo, inclusive cada arquivo de uma pasta movida inteira, como a `docs/adr/`:
-
-```bash
-bash "$HOME/.claude/skills/anvil-docs/scripts/iron-card.sh" <caminho novo>
-```
-
-Num projeto aberto no Iron, o Workspace passa a ver a árvore adotada pelos
-caminhos novos; o que ganha card é decisão do script do Iron. Sem `.iron/` o
-script não diz nada, e uma falha dele nunca interrompe o `adopt`. Cada linha que
-ele imprimir vai para o relatório final; sem linha impressa, o relatório não
-menciona o card, o Iron nem o script.
 
 ## Saída
 

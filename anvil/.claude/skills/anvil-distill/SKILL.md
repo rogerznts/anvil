@@ -54,8 +54,22 @@ find docs/specs -maxdepth 2 -type d -name '{NNN}-*'   # ativa ou em archive/
   or directory`: `docs/discovery/`.
 
 O arquivo é `distill-{sistema}.md` ou `distill-{sistema}-{funcionalidade}.md`,
-em kebab-case, com `{sistema}` o nome da pasta. Se ele já existe, pergunte ao
-usuário se substitui ou se a funcionalidade ganha outro nome.
+em kebab-case, com `{sistema}` o nome da pasta. Se ele já existe, na raiz do
+destino ou na pasta de um assunto, pergunte ao usuário se substitui ou se a
+funcionalidade ganha outro nome.
+
+Em `docs/discovery/`, procure antes outro documento do mesmo assunto, como a
+pesquisa ou o grill do que se quer portar:
+
+- **O assunto já tem pasta**: o destino é `docs/discovery/<assunto>/`.
+- **Há um documento solto do assunto**: crie a pasta e mova-o para dentro dela,
+  você mesmo e antes do despacho, como manda a seção "Assunto com mais de um
+  documento" do `anvil-docs`: `git mv` e links corrigidos. O destino é a pasta.
+- **Não há outro, ou o único é um grill ainda aberto**: o documento fica solto em
+  `docs/discovery/`.
+
+O nome `distill-…` não muda dentro da pasta. A `discovery/` de uma spec continua
+plana, sem pasta de assunto.
 
 ## 3. Despacho
 
@@ -93,16 +107,5 @@ A stack do projeto fica fora dele e fora do que você diz ao usuário: você nã
 lê, nem a repassa da rule que tem no contexto — quem a lê, do código, é o
 subagente.
 
-Siga com o usuário enquanto ele trabalha. Quando ele voltar com o caminho, rode
-da raiz do projeto o script do card do Iron com esse caminho:
-
-```bash
-bash ~/.claude/skills/anvil-docs/scripts/iron-card.sh <caminho da destilação>
-```
-
-Num projeto aberto no Iron, a destilação ganha o seu card no Workspace. Sem
-`.iron/` o script não diz nada, e uma falha dele nunca interrompe a destilação.
-
-Depois mostre o caminho, o resumo de três linhas que ele devolveu e a linha do
-script do card, se ele imprimiu uma; sem linha impressa, não mencione o card, o
-Iron nem o script.
+Siga com o usuário enquanto ele trabalha. Quando ele voltar, mostre o caminho e o
+resumo de três linhas que ele devolveu.

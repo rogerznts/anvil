@@ -54,7 +54,7 @@ const rule = (ran) => [
 
 const ticket = (status) => `# 01: A\n\n**Status:** ${status}\n\n- [${status === "resolved" ? "x" : " "}] done\n`;
 
-// main; chore/iron-cards, green and without spec; chore/red, red; feature/062-x,
+// main; chore/cleanup, green and without spec; chore/red, red; feature/062-x,
 // with an open ticket; feature/063-y, resolved and archived. The checkout ends on
 // `checkout`.
 function sandbox(t, { section = true, checkout = "main" } = {}) {
@@ -69,8 +69,8 @@ function sandbox(t, { section = true, checkout = "main" } = {}) {
     "README.md": "# X\n",
   }, "init");
   const tips = {};
-  git(project, "checkout", "-q", "-b", "chore/iron-cards");
-  tips.chore = commit(project, { "cards.md": "cards\n" }, "cards");
+  git(project, "checkout", "-q", "-b", "chore/cleanup");
+  tips.chore = commit(project, { "cleanup.md": "cleanup\n" }, "cleanup");
   git(project, "checkout", "-q", "-b", "chore/red", "main");
   tips.red = commit(project, { RED: "" }, "red");
   git(project, "checkout", "-q", "-b", "feature/062-x", "main");
@@ -105,10 +105,10 @@ const recorded = (project, sha) =>
 test("a PR with --head of a branch without spec passes from the checkout of an open spec", (t) => {
   const { project, tips } = sandbox(t, { checkout: "feature/062-x" });
   for (const command of [
-    "gh pr create --head chore/iron-cards --title x --body y",
-    "gh pr create -H rogerznts:chore/iron-cards --fill",
-    "tea pr create --head chore/iron-cards --title x",
-    "gh api -X POST repos/o/r/pulls -f head=chore/iron-cards -f base=main -f title=x",
+    "gh pr create --head chore/cleanup --title x --body y",
+    "gh pr create -H rogerznts:chore/cleanup --fill",
+    "tea pr create --head chore/cleanup --title x",
+    "gh api -X POST repos/o/r/pulls -f head=chore/cleanup -f base=main -f title=x",
   ]) {
     const r = guard(project, command);
     assert.equal(r.status, 0, `${command}\n${r.stderr}`);
@@ -174,7 +174,7 @@ test("on the base branch, rebase, reset and pull . of the open spec are blocked;
 test("rebase, reset and pull off the base branch, or of a branch without spec on it, are not checked", (t) => {
   for (const [checkout, commands] of [
     ["feature/062-x", ["git rebase main", "git rebase -i HEAD~1", "git pull . main", "git reset --hard main"]],
-    ["chore/iron-cards", ["git rebase feature/062-x", "git reset --hard feature/062-x", "git pull . feature/062-x"]],
+    ["chore/cleanup", ["git rebase feature/062-x", "git reset --hard feature/062-x", "git pull . feature/062-x"]],
     ["main", ["git rebase main feature/062-x", "git rebase chore/red", "git reset --hard chore/red", "git pull . chore/red",
       "git reset feature/062-x -- README.md", "git pull origin feature/062-x"]],
   ]) {
@@ -192,7 +192,7 @@ test("read-only gh commands pass without checking anything, even with the python
   const { project, ran } = sandbox(t, { checkout: "feature/062-x" });
   for (const extraEnv of [{}, LEAKED_PYTHON]) {
     for (const command of [
-      "gh pr list --head chore/iron-cards --state all",
+      "gh pr list --head chore/cleanup --state all",
       "gh pr view 12 --json state",
       "gh pr checks 12",
       "gh pr diff 12",
@@ -235,13 +235,13 @@ test("text that only quotes gh pr create passes, and the seven known bypasses ar
 });
 
 test("a merge of a green SHA passes without running the suite", (t) => {
-  const { project, ran, tips } = sandbox(t, { checkout: "chore/iron-cards" });
+  const { project, ran, tips } = sandbox(t, { checkout: "chore/cleanup" });
   const gate = spawnSync(BASH, [GATE, "run"], { cwd: project, env: cleanEnv(), encoding: "utf8" });
   assert.equal(gate.status, 0, gate.stdout + gate.stderr);
   assert.ok(recorded(project, tips.chore));
   git(project, "checkout", "-q", "main");
   const before = runs(ran);
-  const r = guard(project, "git merge --no-ff chore/iron-cards");
+  const r = guard(project, "git merge --no-ff chore/cleanup");
   assert.equal(r.status, 0, r.stderr);
   assert.equal(runs(ran), before);
 });
