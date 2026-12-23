@@ -1,6 +1,6 @@
 # ADR-0026 — O card do Iron sai por diretiva; as skills vendorizadas não mudam
 
-- Status: aceito
+- Status: substituído pelo [ADR-0031](./adr-0031-documento-gravado-ja-e-o-card-do-iron.md) em 2026-12-22 — o documento gravado já é o card do Iron; a parte da `minimal-spec` do `anvil-poteto` continua valendo, registrada nele
 - Data: 2026-12-02
 - Origem: [spec 019](../../specs/archive/019-feature-card-do-iron-nas-skills/spec.md), as skills do anvil criam o card do Iron, e o poteto abre ticket ou spec mínima
 - Consome o ADR 0009 do [Iron](https://github.com/rogerznts/iron-workspace) — o Iron entrega o script do card, e as skills do anvil só o chamam —, sem reimplementar nada dele
