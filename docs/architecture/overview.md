@@ -75,7 +75,9 @@ docs/
 ├── index.md                    auto-gerado
 ├── agents/issue-tracker.md     o perfil que as skills de fluxo leem
 ├── architecture/               glossary.md · glossary-map.md · adr/
-├── discovery/                  ●  anvil-research
+├── discovery/                  ●  anvil-grill · anvil-research · anvil-distill
+│   └── {assunto}/                 assunto com mais de um documento:
+│                                  {assunto}.md e os complementares
 ├── specs/                      ●
 │   ├── {NNN}-{tipo}-{nome}/       ← só a PASTA é do anvil
 │   │   ├── spec.md                  to-spec, com as User Stories

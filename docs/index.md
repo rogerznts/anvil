@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Last updated: 2026-12-23T00:06:40Z
+Last updated: 2026-12-23T00:14:58Z
 
 ## Visão geral
 
@@ -85,7 +85,7 @@ Relatório da execução: [report.md](./specs/report.md)
   piloto automático, e a herança do mosk.
 - **ADRs**
   - [adr-0001](./architecture/adr/adr-0001-skills-vendorizadas-seguem-o-padrao-original.md)
-    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021, no adr-0028 e no adr-0031**
+    — skills vendorizadas seguem o padrão original; o anvil impõe só o caminho em `docs/`; **exceção nomeada no adr-0021, no adr-0028, no adr-0031 e no adr-0032**
   - [adr-0002](./architecture/adr/adr-0002-organizacao-documental-e-um-perfil-de-tracker.md)
     — a organização documental é um perfil de issue tracker
   - [adr-0003](./architecture/adr/adr-0003-sem-maquina-de-fases.md)
@@ -146,6 +146,8 @@ Relatório da execução: [report.md](./specs/report.md)
     — a skill de apresentação é a `bento-slides` do próprio Bento, vendorizada como `anvil-slides` só com o `rename`; o deck é um `.bento.html` fora de `docs/`
   - [adr-0031](./architecture/adr/adr-0031-documento-gravado-ja-e-o-card-do-iron.md)
     — o documento gravado em `docs/` já é o card do Iron; saem o `iron-card.sh`, a diretiva, a regra `iron-card` e a checagem; a `minimal-spec` do poteto continua, exceção nomeada ao adr-0001; substitui o adr-0026 e o adr-0027
+  - [adr-0032](./architecture/adr/adr-0032-documentos-do-mesmo-assunto-em-pasta.md)
+    — os documentos de um mesmo assunto moram em `docs/discovery/<assunto>/`, e o boot e o adopt garantem o `.iron/ignore` com `docs/agents/`; o grill e a pesquisa ganham a regra `subject-folder`, exceção nomeada ao adr-0001
 
 ### Project
 
