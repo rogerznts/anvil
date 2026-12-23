@@ -147,7 +147,7 @@ Relatório da execução: [report.md](./specs/report.md)
   - [adr-0031](./architecture/adr/adr-0031-documento-gravado-ja-e-o-card-do-iron.md)
     — o documento gravado em `docs/` já é o card do Iron; saem o `iron-card.sh`, a diretiva, a regra `iron-card` e a checagem; a `minimal-spec` do poteto continua, exceção nomeada ao adr-0001; substitui o adr-0026 e o adr-0027
   - [adr-0032](./architecture/adr/adr-0032-documentos-do-mesmo-assunto-em-pasta.md)
-    — os documentos de um mesmo assunto moram em `docs/discovery/<assunto>/`, e o boot e o adopt garantem o `.iron/ignore` com `docs/agents/`; o ADR só ganha pasta quando é composto ou tem complementares; o grill, a pesquisa e o formato de ADR ganham a regra `subject-folder`, exceção nomeada ao adr-0001
+    — os documentos de um mesmo assunto moram em `docs/discovery/<assunto>/`, e o boot e o adopt garantem o `.iron/ignore` com `docs/agents/`; o ADR só ganha pasta quando é composto ou tem complementares; o grill, a pesquisa e o formato de ADR ganham a regra `document-folder`, exceção nomeada ao adr-0001
 
 ### Project
 

@@ -84,13 +84,13 @@ Isso é possível porque as skills do Matt Pocock não têm caminho fixo: elas l
 documental do anvil é um perfil de tracker** — ao lado de github, gitlab e local
 — e não um alvo de reescrita.
 
-O resultado, medido em 2026-12-22 com
+O resultado, medido em 2026-12-23 com
 `bash .claude/skills/anvil-sync/scripts/vendor-sync.sh stats`:
 
 | | |
 |---|---|
 | skills `vendored` no manifesto | 51 entradas, as 51 skills curadas. 50 têm árvore no upstream; `anvil-principles` é só `keep` e `extra` |
-| linhas dos arquivos que existem no pin e no payload | 311.070 |
+| linhas dos arquivos que existem no pin e no payload | 311.072 |
 | **linhas nossas que diferem do upstream** | **305 — 0,10%** |
 | arquivos deixados de fora (`strip`) | 57 |
 | arquivos do anvil dentro de skill vendorizada (`keep`) | 8 arquivos · 794 linhas |
@@ -464,7 +464,7 @@ ours   = anvil/.claude/skills/<nome>/<arquivo>
 
 O catálogo de adaptações é **fechado**: `rename`, `invocable`, `docs-remap`,
 `decursor`, `tracker-profile`, `verification-profile`, `ask-rounds`,
-`subject-folder`, `minimal-spec`, `drop-promo`, `upstream-fix`,
+`document-folder`, `minimal-spec`, `drop-promo`, `upstream-fix`,
 `keep`/`strip`/`extra`. Se uma mudança não cabe em nenhuma, ela não deveria estar
 sendo feita.
 E há uma lista do que **nunca** é adaptação: traduzir, enxugar,

@@ -7,7 +7,7 @@
 - Exceção nomeada no [ADR-0031](./adr-0031-documento-gravado-ja-e-o-card-do-iron.md), que a herdou do ADR-0026: o `anvil-poteto` muda a primeira mensagem e o fechamento no arquivo da skill, pela regra `minimal-spec`
 - A exceção do [ADR-0027](./adr-0027-card-do-iron-sai-da-propria-skill.md), a regra `iron-card` em sete skills vendorizadas, acabou com o ADR-0031
 - Exceção nomeada no [ADR-0028](./adr-0028-motion-design-vendorizada-com-correcoes.md): o `anvil-motion-design` perde a divulgação do Creator MCP e ganha três correções, pelas regras `drop-promo` e `upstream-fix`
-- Exceção nomeada no [ADR-0032](./adr-0032-documentos-do-mesmo-assunto-em-pasta.md): o `anvil-grilling` e o `anvil-research` gravam na pasta do assunto, e o `anvil-domain-modeling` diz quando um ADR ganha pasta, pela regra `subject-folder`
+- Exceção nomeada no [ADR-0032](./adr-0032-documentos-do-mesmo-assunto-em-pasta.md): o `anvil-grilling` e o `anvil-research` gravam na pasta do assunto, e o `anvil-domain-modeling` diz quando um ADR ganha pasta, pela regra `document-folder`
 
 ## Contexto
 

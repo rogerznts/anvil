@@ -16,7 +16,7 @@ O catálogo é fechado de propósito. Regra nova exige entrada aqui e um motivo.
 | `verification-profile` | julgamento | você, lendo o arquivo |
 | `ask-rounds` | julgamento | você, lendo o arquivo |
 | `iron-grill` | julgamento | você, lendo o arquivo |
-| `subject-folder` | julgamento | você, lendo o arquivo |
+| `document-folder` | julgamento | você, lendo o arquivo |
 | `minimal-spec` | julgamento | você, lendo o arquivo |
 | `drop-promo` | julgamento | você, lendo o arquivo |
 | `upstream-fix` | julgamento | você, lendo o arquivo |
@@ -340,7 +340,7 @@ em que o upstream mexa nesse seam, a versão do anvil ganha.
 
 ---
 
-## `subject-folder` — julgamento
+## `document-folder` — julgamento
 
 Só no `anvil-grilling`, no `anvil-research` e no `anvil-domain-modeling`. Nos dois
 primeiros, manda gravar em `docs/discovery/<assunto>/` quando o assunto já tem outro
